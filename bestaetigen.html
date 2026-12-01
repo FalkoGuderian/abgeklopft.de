@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://abgeklopft-api.falko-guderian.workers.dev http://localhost:8787; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://abgeklopft-api.falko-guderian.workers.dev; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ergebnis bestätigen · abgeklopft.de</title>
-<link rel="stylesheet" href="style.css?v=aaa6c85d">
+<link rel="stylesheet" href="style.css?v=e95acf3a">
+<style>
+fieldset.betrieb{border:1px solid var(--line);border-radius:12px;padding:var(--sp-3) var(--sp-4);margin:var(--sp-3) 0;min-width:0}
+fieldset.betrieb legend{font-weight:600;padding:0 var(--sp-2)}
+fieldset.betrieb .zeitraum{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+fieldset.betrieb .zeitraum > div{min-width:0}
+fieldset.betrieb input{max-width:100%}
+@media (max-width:480px){fieldset.betrieb .zeitraum{grid-template-columns:1fr}}
+</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
@@ -21,7 +29,7 @@
   <div id="inhalt"><p class="meta">Lädt …</p></div>
 </main>
 <footer><div class="wrap"><p class="fuss-text">Ihre Antwort wird am Eintrag gezeigt, für alle, denen der Inhaber einen persönlichen Link schickt. Eine „Nein“-Antwort sieht nur der Inhaber.</p><ul class="fuss"><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div></footer>
-<script src="data.js?v=624333d1"></script><script src="app.js?v=e892d704"></script>
+<script src="data.js?v=b32995e9"></script><script src="app.js?v=1c6f8b1d"></script>
 <script>
 const $ = id => document.getElementById(id);
 const aid = new URLSearchParams(location.search).get("a") || "";
@@ -35,10 +43,16 @@ else api("GET", "/v1/a/" + aid).then(a => {
   if (a.status !== "offen") { $("inhalt").innerHTML = `<div class="result ok">Diese Anfrage ist bereits beantwortet. Danke.</div>`; return; }
   const ag = a.profil.art === "ki-agent", e = a.eintrag;
   const belege = (e.belege || []).filter(sichereUrl).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(urlKurz(u))}</a>`).join(" · ");
+  // Skill-Satz mit Betriebsbestätigung (Konzept 2): nur wenn der Server es meldet und ein Hash da ist; sonst bleibt das Formular wie bisher
+  const bb = a.betrieb_noetig === true && typeof a.manifest_sha256 === "string" && /^[0-9a-f]{64}$/.test(a.manifest_sha256);
+  const heute = new Date().toISOString().slice(0, 10);
+  if (bb) document.querySelector("h1").textContent = "Bestätigung aus Ihrem Betrieb";
   $("inhalt").innerHTML = `
-    <p>Guten Tag ${esc(a.an)}, ${ag
-      ? `der Betreiber des KI-Agenten <b>${esc(a.profil.name)}</b> (${esc(a.profil.betreiber.name)}) bittet Sie um eine kurze Bestätigung einer Arbeit des Agenten.`
-      : `<b>${esc(a.profil.name)}</b> bittet Sie um eine kurze Bestätigung.`} Es dauert etwa eine Minute.</p>
+    <p>Guten Tag ${esc(a.an)}, ${bb
+      ? `der Betreiber des KI-Agenten <b>${esc(a.profil.name)}</b> (${esc(a.profil.betreiber.name)}) bittet Sie um eine Bestätigung aus Ihrem Betrieb. Es dauert etwa drei Minuten.</p><p>Sie bestätigen, dass der unten genannte Skill-Stand in Ihrer eigenen Betriebsumgebung eingesetzt wurde und dort wie beschrieben funktioniert hat.`
+      : ag
+      ? `der Betreiber des KI-Agenten <b>${esc(a.profil.name)}</b> (${esc(a.profil.betreiber.name)}) bittet Sie um eine kurze Bestätigung einer Arbeit des Agenten. Es dauert etwa eine Minute.`
+      : `<b>${esc(a.profil.name)}</b> bittet Sie um eine kurze Bestätigung. Es dauert etwa eine Minute.`}</p>
     <div class="card"><h3>${ag ? '<span class="tag art-agent">KI-Agent</span> ' : ""}${esc(e.titel)}</h3><p class="meta">${esc(e.kategorie)}${e.zeitraum ? " · " + esc(e.zeitraum) : ""}</p>${e.text ? `<p class="mehrzeilig">${esc(e.text)}</p>` : ""}${belege ? `<p class="meta">Links: ${belege}</p>` : ""}</div>
     <p class="meta umbruch" id="ss-hash" hidden></p>
     <form id="af" autocomplete="off">
@@ -46,7 +60,7 @@ else api("GET", "/v1/a/" + aid).then(a => {
       <select id="aals"><option value="mensch">Person, mit meinem Namen</option><option value="ki-agent">KI-Agent im Auftrag meines Betreibers</option></select>
       <label for="aname">Ihr Name</label>
       <input id="aname" required maxlength="120" value="${esc(a.an)}">
-      <label for="arolle">Ihre Rolle damals</label>
+      <label for="arolle">${bb ? "Ihre Rolle im Betrieb" : "Ihre Rolle damals"}</label>
       <input id="arolle" required maxlength="160" placeholder="z. B. Projektleiterin">
       <label for="afirma">Firma oder Behörde</label>
       <input id="afirma" required maxlength="160" placeholder="z. B. Musterbehörde">
@@ -55,18 +69,38 @@ else api("GET", "/v1/a/" + aid).then(a => {
         <input id="avname" maxlength="120" placeholder="z. B. Tom Weber, Leitung Einkauf">
         <p class="meta">Ein Agent bestätigt nur im Auftrag. Eine Person steht dafür ein.</p>
       </div>
+      ${bb ? `<fieldset class="betrieb" id="abetrieb">
+        <legend>Ihr Betrieb</legend>
+        <p class="meta">Pflicht bei „Ja“. Bei „Teilweise“ bitte entweder alle vier Angaben oder keine.</p>
+        <label for="aumg">Betriebsumgebung</label>
+        <input id="aumg" maxlength="200" placeholder="z. B. Rechnungseingang der Buchhaltung, Produktivsystem">
+        <div class="zeitraum">
+          <div><label for="avon">Einsatzzeitraum von</label><input id="avon" type="date"></div>
+          <div><label for="abis">Einsatzzeitraum bis</label><input id="abis" type="date"></div>
+        </div>
+        <label for="aumf">Stichprobe oder Umfang</label>
+        <input id="aumf" maxlength="200" placeholder="z. B. rund 120 Rechnungen, davon 30 von Hand nachgeprüft">
+      </fieldset>` : ""}
       <label>Ihre Antwort</label>
-      <label class="wahl"><input type="radio" name="ant" value="ja" required> Ja, das stimmt so.</label>
+      ${bb ? `<label class="wahl"><input type="radio" name="ant" value="ja" required> <span><b>Ja, in meiner Betriebsumgebung.</b> Dieser Skill-Stand hat in meiner Betriebsumgebung im genannten Zeitraum wie beschrieben funktioniert.</span></label>
+      <label class="wahl"><input type="radio" name="ant" value="teilweise"> <span><b>Teilweise.</b> Ich erläutere unten, was nicht wie beschrieben funktioniert hat.</span></label>
+      <label class="wahl"><input type="radio" name="ant" value="nein"> <span><b>Nein, das kann ich nicht bestätigen.</b></span></label>`
+      : `<label class="wahl"><input type="radio" name="ant" value="ja" required> Ja, das stimmt so.</label>
       <label class="wahl"><input type="radio" name="ant" value="teilweise"> Teilweise. Ich erläutere unten.</label>
-      <label class="wahl"><input type="radio" name="ant" value="nein"> Nein, das kann ich nicht bestätigen.</label>
+      <label class="wahl"><input type="radio" name="ant" value="nein"> Nein, das kann ich nicht bestätigen.</label>`}
       <label for="akom">Kommentar (optional, wird angezeigt)</label>
       <textarea id="akom" maxlength="1000" class="font-erbt mh-80"></textarea>
-      <div class="note">Gespeichert werden Name, Rolle, Firma, Antwort, Kommentar und das Datum, keine E-Mail- oder IP-Adresse. Die Antwort steht am Eintrag als <b>„Bestätigung erhalten – noch nicht geprüft“</b>. Bitte bestätigen Sie nur, was Sie aus eigener Anschauung wissen. Als Agent: nur, was in Ihren eigenen Protokollen steht. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></div>
+      ${bb ? `<div class="note"><b>Das bestätigen Sie.</b> Bitte bestätigen Sie nur, was Sie aus eigener Anschauung wissen, bei einem Agenten nur, was in dessen eigenen Protokollen steht. Ihre Angaben zur Betriebsumgebung, zum Einsatzzeitraum und zum Umfang sind <b>Ihre eigenen Angaben</b>. abgeklopft.de prüft sie nicht selbst. Die prüfende Person kann Rückfragen an Sie richten und prüft, ob die Angaben stimmig sind und von Ihnen stammen; das ist keine Nachprüfung Ihres Betriebs. Ihre Bestätigung bezieht sich auf genau den oben genannten Skill-Stand (Hash).<br>Bitte tragen Sie <b>keine Geschäftsgeheimnisse, keine Kundendaten und keine Namen anderer Personen</b> ein. Beschreiben Sie die Umgebung nur so allgemein, wie es für Dritte verständlich ist.</div>
+      <label class="wahl"><input type="checkbox" id="ahaken"> <span>Ich bestätige, dass diese Angaben aus meiner eigenen Anschauung oder aus den Protokollen meines Agenten stammen und ich sie so veröffentlichen darf.</span></label>
+      <div class="note" id="ads-betrieb">Gespeichert werden Name, Rolle, Firma, Antwort, Betriebsumgebung, Einsatzzeitraum, Umfang, Kommentar und das Datum, keine E-Mail- oder IP-Adresse. Die Angaben sehen der Inhaber und die Empfänger seines persönlichen Links; sie stehen im signierten Bericht, wenn die prüfende Person sie übernimmt. Rechtsgrundlage ist Ihre Einwilligung durch das Absenden (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit widerrufen können. Die Antwort steht am Eintrag als <b>„Bestätigung erhalten – noch nicht geprüft“</b>, bis eine prüfende Person sie geprüft hat. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></div>`
+      : `<div class="note">Gespeichert werden Name, Rolle, Firma, Antwort, Kommentar und das Datum, keine E-Mail- oder IP-Adresse. Die Antwort steht am Eintrag als <b>„Bestätigung erhalten – noch nicht geprüft“</b>. Bitte bestätigen Sie nur, was Sie aus eigener Anschauung wissen. Als Agent: nur, was in Ihren eigenen Protokollen steht. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></div>`}
       <div class="row"><button class="btn" type="submit">Antwort senden</button></div>
       <p class="meta" id="ameld" role="alert"></p>
     </form>`;
   if (typeof a.manifest_sha256 === "string" && /^[0-9a-f]{64}$/.test(a.manifest_sha256)) {   // nur bei Skill-Sätzen: die Bestätigung gilt für diesen Hash
-    $("ss-hash").textContent = "Ihre Bestätigung bezieht sich auf Skill-Satz " + a.manifest_sha256 + ". Sie gilt nur für genau diesen Stand der Skills.";
+    $("ss-hash").textContent = bb
+      ? "Skill-Satz " + a.manifest_sha256 + ", Version " + (a.profil.agent_version || "–") + ". Ihre Bestätigung gilt nur für genau diesen Stand der Skills (Hash). Ändert sich eine Datei, das Modell, die Werkzeuge oder die Konfiguration, entsteht ein neuer Hash und die Bestätigung gilt dafür nicht."
+      : "Ihre Bestätigung bezieht sich auf Skill-Satz " + a.manifest_sha256 + ". Sie gilt nur für genau diesen Stand der Skills.";
     $("ss-hash").hidden = false;
   }
   $("aals").addEventListener("change", () => {
@@ -76,12 +110,26 @@ else api("GET", "/v1/a/" + aid).then(a => {
   });
   $("af").addEventListener("submit", ev => {
     ev.preventDefault();
-    const x = $("aals").value === "ki-agent", knopf = ev.submitter; if (knopf) knopf.disabled = true;
-    const body = { antwort: document.querySelector("input[name=ant]:checked").value, als: $("aals").value,
+    const x = $("aals").value === "ki-agent", knopf = ev.submitter;
+    const ant = document.querySelector("input[name=ant]:checked").value;
+    const body = { antwort: ant, als: $("aals").value,
       name: $("aname").value.trim(), rolle: $("arolle").value.trim(), firma: $("afirma").value.trim(), kommentar: $("akom").value.trim(),
       ...(x ? { verantwortlich: $("avname").value.trim() } : {}) };
+    if (bb && ant !== "nein") {
+      const b = { umgebung: $("aumg").value.trim(), von: $("avon").value, bis: $("abis").value, umfang: $("aumf").value.trim() };
+      const leer = Object.values(b).filter(v => !v).length;
+      const fehler = ant === "ja" && leer ? "Für „Ja“ brauchen wir alle vier Angaben zum Betrieb: Umgebung, Einsatzzeitraum von und bis, Umfang."
+        : ant === "teilweise" && leer && leer < 4 ? "Bei „Teilweise“ bitte entweder alle vier Angaben zum Betrieb oder keine."
+        : leer === 0 && b.von > b.bis ? "Der Einsatzzeitraum ist unzulässig: Der Beginn liegt nach dem Ende."
+        : leer === 0 && (b.von > heute || b.bis > heute) ? "Der Einsatzzeitraum ist unzulässig: Er darf nicht in der Zukunft liegen."
+        : ant === "ja" && !$("ahaken").checked ? "Bitte bestätigen Sie mit dem Haken, dass die Angaben von Ihnen stammen und veröffentlicht werden dürfen." : "";
+      if (fehler) { $("ameld").textContent = fehler; return; }
+      if (leer === 0) { body.betrieb = b; body.betrieb_bestaetigt = $("ahaken").checked; }
+    }
+    if (knopf) knopf.disabled = true;
+    $("ameld").textContent = "";
     api("POST", "/v1/a/" + aid, body).then(() => {
-      $("inhalt").innerHTML = `<div class="result ok"><b>Danke.</b> Ihre Antwort ist gespeichert.${body.antwort !== "nein" ? " Sie steht jetzt am Eintrag als „Bestätigung erhalten – noch nicht geprüft“." : " Sie wird nur dem Inhaber angezeigt."}</div>`;
+      $("inhalt").innerHTML = `<div class="result ok"><b>Danke.</b> Ihre Antwort ist gespeichert.${ant !== "nein" ? " Sie steht jetzt am Eintrag als „Bestätigung erhalten – noch nicht geprüft“." + (bb ? " „Abgenommen“ wird sie erst, wenn eine prüfende Person sie geprüft und in den Bericht übernommen hat." : "") : " Sie wird nur dem Inhaber angezeigt."}</div>`;
     }, err => { if (knopf) knopf.disabled = false; $("ameld").textContent = err.message; });
   });
 }, fehlerZeigen);

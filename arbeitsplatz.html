@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://abgeklopft-api.falko-guderian.workers.dev; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Arbeitsplatz · abgeklopft.de</title>
+<link rel="stylesheet" href="style.css?v=e95acf3a">
+<link rel="stylesheet" href="arbeitsplatz.css?v=18420f33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="proto"><span class="proto-voll">Prototyp · nur lesend · Formulare werden noch nicht gesendet · kein amtliches oder notarielles Verfahren</span></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">abge<span>klopft</span><small class="claim">Nachprüfbare Ergebnisse</small></a>
+  <nav aria-label="Hauptmenü"><a href="index.html">Start</a><a href="teilen.html">Einreichen</a><a href="gutachter.html">Prüfen</a><a href="abnehmer.html">Abnehmen</a><a href="so-gehts.html">So geht's</a></nav>
+</div></header>
+<main id="inhalt" tabindex="-1" class="wrap">
+  <h1>Arbeitsplatz</h1>
+  <p class="c-muted">Diese Seite baut ihre Ansichten aus dem Katalog der API. Sie liest nur. Formulare zeigt sie an und prüft deine Eingaben, abgeschickt wird nichts.</p>
+
+  <section class="ap-zugang" aria-labelledby="zugang_titel">
+    <h2 id="zugang_titel">Zugang</h2>
+    <form id="zugang_form" class="ap-form ap-zugangform" autocomplete="off">
+      <div class="ap-feld"><label for="zugang_profil">Profil-ID</label><input id="zugang_profil" name="profil" type="text" autocomplete="off" spellcheck="false"></div>
+      <div class="ap-feld"><label for="zugang_schluessel">Bearbeitungsschlüssel</label><input id="zugang_schluessel" name="schluessel" type="password" autocomplete="off" spellcheck="false"></div>
+      <div class="ap-knoepfe"><button type="submit" class="btn">Anmelden</button><button type="button" id="zugang_ab" class="btn ghost" disabled>Abmelden</button></div>
+    </form>
+    <p class="ap-tipp">Der Schlüssel bleibt nur in diesem Tab. Er wird nicht dauerhaft gespeichert und verschwindet beim Schließen des Tabs oder mit „Abmelden“.</p>
+    <p id="zugang_status" class="ap-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <nav id="rollen" class="ap-rollen" aria-label="Rolle wählen"></nav>
+  <div class="ap-raster">
+    <aside id="menue" class="ap-menue" aria-label="Ansichten und Abläufe"></aside>
+    <div id="flaeche" class="ap-flaeche"><p class="ap-leer">Lade Katalog …</p></div>
+  </div>
+</main>
+<footer><div class="wrap"><p class="fuss-text">Pilotphase. Keine Rechtsberatung.</p><ul class="fuss"><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div></footer>
+<script src="arbeitsplatz-renderer.js?v=1c9d5f01"></script>
+<script src="arbeitsplatz.js?v=7d331ae3"></script>
+</body>
+</html>

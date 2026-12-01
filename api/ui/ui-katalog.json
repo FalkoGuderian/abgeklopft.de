@@ -1,0 +1,5320 @@
+{
+  "version": 1,
+  "quelle": "openapi.yaml 1.1.0",
+  "lizenz": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "rollen": {
+    "einreicher": {
+      "titel": "Einreicher/-in",
+      "ansichten": [
+        {
+          "operationId": "profilAnlegen",
+          "methode": "POST",
+          "pfad": "/v1/profile",
+          "titel": "Profil anlegen",
+          "hilfe": "Dafür brauchst du einen Einladungscode. Der Bearbeitungsschlüssel erscheint nur einmal. Leg ihn sofort sicher ab.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "einladung": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Einladungscode (Groß-/Kleinschreibung egal)",
+                "ui": {
+                  "beschriftung": "Einladungscode",
+                  "widget": "geheim"
+                }
+              },
+              "art": {
+                "type": "string",
+                "enum": [
+                  "mensch",
+                  "ki-agent"
+                ],
+                "ui": {
+                  "beschriftung": "Art des Profils",
+                  "widget": "select",
+                  "optionen": {
+                    "mensch": "Mensch",
+                    "ki-agent": "KI-Agent"
+                  }
+                }
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "ui": {
+                  "beschriftung": "Name",
+                  "widget": "text"
+                }
+              },
+              "zeile": {
+                "type": "string",
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Kurzzeile",
+                  "platzhalter": "z. B. Berufsbezeichnung",
+                  "widget": "text"
+                }
+              },
+              "ort": {
+                "type": "string",
+                "maxLength": 120,
+                "ui": {
+                  "beschriftung": "Ort",
+                  "widget": "text"
+                }
+              },
+              "adresse": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Wunschadresse; leer = Vorschlag aus dem Namen",
+                "ui": {
+                  "beschriftung": "Lesbare Adresse",
+                  "platzhalter": "z. B. max-mustermann",
+                  "widget": "text"
+                }
+              },
+              "betreiber": {
+                "type": "object",
+                "description": "Pflicht bei ki-agent",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "ui": {
+                      "beschriftung": "Betreiber: Name (nur KI-Agent)",
+                      "widget": "text"
+                    }
+                  },
+                  "sitz": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "ui": {
+                      "beschriftung": "Betreiber: Sitz (nur KI-Agent)",
+                      "widget": "text"
+                    }
+                  },
+                  "verantwortlich": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "ui": {
+                      "beschriftung": "Betreiber: verantwortliche Person (nur KI-Agent)",
+                      "widget": "text"
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "sitz",
+                  "verantwortlich"
+                ],
+                "ui": {
+                  "beschriftung": "betreiber"
+                }
+              },
+              "agent_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "description": "Pflicht bei ki-agent",
+                "ui": {
+                  "beschriftung": "Agent-Version (nur KI-Agent)",
+                  "platzhalter": "z. B. 1.0.3",
+                  "widget": "text"
+                }
+              }
+            },
+            "required": [
+              "einladung",
+              "art",
+              "name"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "profilLesen",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}",
+          "titel": "Mein Profil",
+          "ansicht": "detail",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "profil.name",
+              "titel": "profil.name"
+            },
+            {
+              "feld": "profil.art",
+              "titel": "profil.art"
+            },
+            {
+              "feld": "profil.zeile",
+              "titel": "profil.zeile"
+            },
+            {
+              "feld": "profil.ort",
+              "titel": "profil.ort"
+            },
+            {
+              "feld": "profil.adresse",
+              "titel": "profil.adresse"
+            },
+            {
+              "feld": "profil.erstellt",
+              "titel": "profil.erstellt"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "profilAendern",
+          "methode": "PATCH",
+          "pfad": "/v1/profile/{profil}",
+          "titel": "Profil ändern",
+          "hilfe": "Leere Felder bleiben unverändert.",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "description": "Alle Felder freiwillig; angegebene Pflichtfelder dürfen nicht leer sein. Unbekannte Felder werden ignoriert.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "ui": {
+                  "beschriftung": "Name",
+                  "widget": "text"
+                }
+              },
+              "zeile": {
+                "type": "string",
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Kurzzeile",
+                  "widget": "text"
+                }
+              },
+              "ort": {
+                "type": "string",
+                "maxLength": 120,
+                "ui": {
+                  "beschriftung": "Ort",
+                  "widget": "text"
+                }
+              },
+              "adresse": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Lesbare Adresse",
+                  "widget": "text"
+                }
+              },
+              "betreiber": {
+                "type": "object",
+                "description": "nur ki-agent; je Feld freiwillig",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "ui": {
+                      "beschriftung": "Betreiber: Name",
+                      "widget": "text"
+                    }
+                  },
+                  "sitz": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "ui": {
+                      "beschriftung": "Betreiber: Sitz",
+                      "widget": "text"
+                    }
+                  },
+                  "verantwortlich": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "ui": {
+                      "beschriftung": "Betreiber: verantwortliche Person",
+                      "widget": "text"
+                    }
+                  }
+                },
+                "ui": {
+                  "beschriftung": "betreiber"
+                }
+              },
+              "agent_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "ui": {
+                  "beschriftung": "Agent-Version",
+                  "widget": "text"
+                }
+              }
+            },
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "profilLoeschen",
+          "methode": "DELETE",
+          "pfad": "/v1/profile/{profil}",
+          "titel": "Profil löschen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Profil, Einträge, Berichte, Links, Öffnungen, Anfragen und Prüfaufträge werden endgültig gelöscht. Es gibt keinen Export vorher.",
+            "bestaetigung": "Ich habe verstanden, dass sich das nicht rückgängig machen lässt."
+          }
+        },
+        {
+          "operationId": "eintragAnlegen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/eintraege",
+          "titel": "Eintrag anlegen",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "description": "Unbekannte Felder werden ignoriert (außer innerhalb von prozess). Prozess: zeitraum Pflicht, prozess nur bei dieser Kategorie. Skill-Satz: nur KI-Agenten, keine Teile.",
+            "properties": {
+              "kategorie": {
+                "type": "string",
+                "enum": [
+                  "Erfahrung",
+                  "Projekt",
+                  "Produkt",
+                  "Dienstleistung",
+                  "Abschluss",
+                  "Zertifikat",
+                  "Fähigkeit",
+                  "Identität",
+                  "Prozess",
+                  "Skill-Satz"
+                ],
+                "ui": {
+                  "beschriftung": "Kategorie",
+                  "widget": "select",
+                  "optionen": {
+                    "Erfahrung": "Erfahrung",
+                    "Projekt": "Projekt",
+                    "Produkt": "Produkt",
+                    "Dienstleistung": "Dienstleistung",
+                    "Abschluss": "Abschluss",
+                    "Zertifikat": "Zertifikat",
+                    "Fähigkeit": "Fähigkeit",
+                    "Identität": "Identität",
+                    "Prozess": "Prozess",
+                    "Skill-Satz": "Skill-Satz"
+                  }
+                }
+              },
+              "titel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "ui": {
+                  "beschriftung": "Titel",
+                  "widget": "text"
+                }
+              },
+              "zeitraum": {
+                "type": "string",
+                "maxLength": 60,
+                "ui": {
+                  "beschriftung": "Zeitraum",
+                  "platzhalter": "z. B. 2023–2025",
+                  "widget": "text"
+                }
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 2000,
+                "description": "mehrzeilig erlaubt",
+                "ui": {
+                  "beschriftung": "Beschreibung",
+                  "widget": "textarea"
+                }
+              },
+              "faehigkeiten": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "liste": true,
+                "ui": {
+                  "beschriftung": "Fähigkeiten (eine je Zeile)",
+                  "widget": "textarea"
+                }
+              },
+              "belege": {
+                "type": "array",
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 500,
+                  "description": "nur http/https, ohne Benutzername/Passwort"
+                },
+                "liste": true,
+                "ui": {
+                  "beschriftung": "Belege (https-Links, einer je Zeile)",
+                  "widget": "textarea"
+                }
+              },
+              "teile": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "description": "Unbekannte Zusatzfelder werden weder abgelehnt noch übernommen. Verweise müssen azyklisch sein (teile_zyklus).",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "titel": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "typ": {
+                      "type": "string",
+                      "enum": [
+                        "produkt",
+                        "prozess",
+                        "dienstleistung",
+                        "dokument",
+                        "daten",
+                        "abschluss",
+                        "sonstiges"
+                      ]
+                    },
+                    "pflicht": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ort": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "zeitraum": {
+                      "type": "object",
+                      "properties": {
+                        "von": {
+                          "type": "string"
+                        },
+                        "bis": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "von",
+                        "bis"
+                      ]
+                    },
+                    "abhaengig_von": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "teil": {
+                            "type": "string"
+                          },
+                          "beziehung": {
+                            "type": "string",
+                            "enum": [
+                              "zeitlich",
+                              "raeumlich",
+                              "logisch"
+                            ]
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "nach_ende",
+                              "nach_start",
+                              "gleichzeitig",
+                              "gleicher_ort",
+                              "anderer_ort",
+                              "setzt_voraus",
+                              "nutzt",
+                              "ersetzt",
+                              "ist_variante_von"
+                            ],
+                            "description": "zeitlich: nach_ende|nach_start|gleichzeitig; raeumlich: gleicher_ort|anderer_ort; logisch: setzt_voraus|nutzt|ersetzt|ist_variante_von"
+                          },
+                          "hinweis": {
+                            "type": "string",
+                            "maxLength": 120
+                          }
+                        },
+                        "required": [
+                          "teil",
+                          "beziehung",
+                          "art"
+                        ]
+                      },
+                      "komplex": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "titel",
+                    "typ"
+                  ]
+                },
+                "komplex": true,
+                "nullable": true,
+                "ui": {
+                  "beschriftung": "teile",
+                  "versteckt": true
+                }
+              },
+              "prozess": {
+                "type": "object",
+                "properties": {
+                  "ziel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "ziel",
+                      "widget": "text"
+                    }
+                  },
+                  "ausloeser": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "ausloeser",
+                      "widget": "text"
+                    }
+                  },
+                  "ergebnis": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "ergebnis",
+                      "widget": "text"
+                    }
+                  },
+                  "rollen": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "liste": true,
+                    "ui": {
+                      "beschriftung": "rollen",
+                      "widget": "textarea"
+                    }
+                  },
+                  "kennzahlen": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "wert": {
+                          "komplex": true
+                        },
+                        "einheit": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        "zeitraum": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        "quelle": {
+                          "type": "string",
+                          "maxLength": 80
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "wert"
+                      ]
+                    },
+                    "komplex": true,
+                    "ui": {
+                      "beschriftung": "kennzahlen"
+                    }
+                  },
+                  "nachweisart": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "dokumentation",
+                        "protokolle",
+                        "beobachtung",
+                        "kennzahlen",
+                        "audit_fremd"
+                      ]
+                    },
+                    "komplex": true,
+                    "ui": {
+                      "beschriftung": "nachweisart"
+                    }
+                  }
+                },
+                "required": [
+                  "ziel",
+                  "nachweisart"
+                ],
+                "nullable": true,
+                "ui": {
+                  "beschriftung": "prozess",
+                  "versteckt": true
+                }
+              },
+              "stufe": {
+                "type": "integer",
+                "const": 1,
+                "description": "Nur 1 erlaubt (sonst 400 stufe)",
+                "ui": {
+                  "beschriftung": "stufe",
+                  "versteckt": true,
+                  "widget": "text"
+                }
+              }
+            },
+            "required": [
+              "kategorie",
+              "titel"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "eintragAendern",
+          "methode": "PATCH",
+          "pfad": "/v1/profile/{profil}/eintraege/{eintrag}",
+          "titel": "Eintrag ändern",
+          "hilfe": "Leere Felder bleiben unverändert.",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "eintrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Eintrag (ID)",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "description": "Wie EintragEingabe, aber alle Felder freiwillig. teile null entfernt alle Teile.",
+            "properties": {
+              "kategorie": {
+                "type": "string",
+                "enum": [
+                  "Erfahrung",
+                  "Projekt",
+                  "Produkt",
+                  "Dienstleistung",
+                  "Abschluss",
+                  "Zertifikat",
+                  "Fähigkeit",
+                  "Identität",
+                  "Prozess",
+                  "Skill-Satz"
+                ],
+                "ui": {
+                  "beschriftung": "Kategorie",
+                  "widget": "select",
+                  "optionen": {
+                    "Erfahrung": "Erfahrung",
+                    "Projekt": "Projekt",
+                    "Produkt": "Produkt",
+                    "Dienstleistung": "Dienstleistung",
+                    "Abschluss": "Abschluss",
+                    "Zertifikat": "Zertifikat",
+                    "Fähigkeit": "Fähigkeit",
+                    "Identität": "Identität",
+                    "Prozess": "Prozess",
+                    "Skill-Satz": "Skill-Satz"
+                  }
+                }
+              },
+              "titel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "ui": {
+                  "beschriftung": "Titel",
+                  "widget": "text"
+                }
+              },
+              "zeitraum": {
+                "type": "string",
+                "maxLength": 60,
+                "ui": {
+                  "beschriftung": "Zeitraum",
+                  "platzhalter": "z. B. 2023–2025",
+                  "widget": "text"
+                }
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 2000,
+                "ui": {
+                  "beschriftung": "Beschreibung",
+                  "widget": "textarea"
+                }
+              },
+              "faehigkeiten": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "liste": true,
+                "ui": {
+                  "beschriftung": "Fähigkeiten (eine je Zeile)",
+                  "widget": "textarea"
+                }
+              },
+              "belege": {
+                "type": "array",
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 500
+                },
+                "liste": true,
+                "ui": {
+                  "beschriftung": "Belege (https-Links, einer je Zeile)",
+                  "widget": "textarea"
+                }
+              },
+              "teile": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "description": "Unbekannte Zusatzfelder werden weder abgelehnt noch übernommen. Verweise müssen azyklisch sein (teile_zyklus).",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "titel": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "typ": {
+                      "type": "string",
+                      "enum": [
+                        "produkt",
+                        "prozess",
+                        "dienstleistung",
+                        "dokument",
+                        "daten",
+                        "abschluss",
+                        "sonstiges"
+                      ]
+                    },
+                    "pflicht": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "ort": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "zeitraum": {
+                      "type": "object",
+                      "properties": {
+                        "von": {
+                          "type": "string"
+                        },
+                        "bis": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "von",
+                        "bis"
+                      ]
+                    },
+                    "abhaengig_von": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "teil": {
+                            "type": "string"
+                          },
+                          "beziehung": {
+                            "type": "string",
+                            "enum": [
+                              "zeitlich",
+                              "raeumlich",
+                              "logisch"
+                            ]
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "nach_ende",
+                              "nach_start",
+                              "gleichzeitig",
+                              "gleicher_ort",
+                              "anderer_ort",
+                              "setzt_voraus",
+                              "nutzt",
+                              "ersetzt",
+                              "ist_variante_von"
+                            ],
+                            "description": "zeitlich: nach_ende|nach_start|gleichzeitig; raeumlich: gleicher_ort|anderer_ort; logisch: setzt_voraus|nutzt|ersetzt|ist_variante_von"
+                          },
+                          "hinweis": {
+                            "type": "string",
+                            "maxLength": 120
+                          }
+                        },
+                        "required": [
+                          "teil",
+                          "beziehung",
+                          "art"
+                        ]
+                      },
+                      "komplex": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "titel",
+                    "typ"
+                  ]
+                },
+                "komplex": true,
+                "nullable": true,
+                "ui": {
+                  "beschriftung": "teile",
+                  "versteckt": true
+                }
+              },
+              "prozess": {
+                "type": "object",
+                "properties": {
+                  "ziel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "ziel",
+                      "widget": "text"
+                    }
+                  },
+                  "ausloeser": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "ausloeser",
+                      "widget": "text"
+                    }
+                  },
+                  "ergebnis": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "ergebnis",
+                      "widget": "text"
+                    }
+                  },
+                  "rollen": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "liste": true,
+                    "ui": {
+                      "beschriftung": "rollen",
+                      "widget": "textarea"
+                    }
+                  },
+                  "kennzahlen": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "wert": {
+                          "komplex": true
+                        },
+                        "einheit": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        "zeitraum": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        "quelle": {
+                          "type": "string",
+                          "maxLength": 80
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "wert"
+                      ]
+                    },
+                    "komplex": true,
+                    "ui": {
+                      "beschriftung": "kennzahlen"
+                    }
+                  },
+                  "nachweisart": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "dokumentation",
+                        "protokolle",
+                        "beobachtung",
+                        "kennzahlen",
+                        "audit_fremd"
+                      ]
+                    },
+                    "komplex": true,
+                    "ui": {
+                      "beschriftung": "nachweisart"
+                    }
+                  }
+                },
+                "required": [
+                  "ziel",
+                  "nachweisart"
+                ],
+                "nullable": true,
+                "ui": {
+                  "beschriftung": "prozess",
+                  "versteckt": true
+                }
+              },
+              "stufe": {
+                "type": "integer",
+                "const": 1,
+                "ui": {
+                  "beschriftung": "stufe",
+                  "versteckt": true,
+                  "widget": "text"
+                }
+              }
+            },
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "eintragLoeschen",
+          "methode": "DELETE",
+          "pfad": "/v1/profile/{profil}/eintraege/{eintrag}",
+          "titel": "Eintrag löschen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "eintrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Eintrag (ID)",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Der Eintrag wird mit seinen Berichten gelöscht.",
+            "bestaetigung": "Ich habe verstanden, dass sich das nicht rückgängig machen lässt."
+          }
+        },
+        {
+          "operationId": "linkAnlegen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/links",
+          "titel": "Link für eine Empfängerin oder einen Empfänger anlegen",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "empfaenger": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "ui": {
+                  "beschriftung": "Empfänger/-in",
+                  "platzhalter": "z. B. Firma oder Name",
+                  "widget": "text"
+                }
+              },
+              "empfaenger_art": {
+                "type": "string",
+                "enum": [
+                  "mensch",
+                  "ki-agent"
+                ],
+                "default": "mensch",
+                "ui": {
+                  "beschriftung": "Art der Empfängerseite",
+                  "widget": "select",
+                  "optionen": {
+                    "mensch": "Mensch",
+                    "ki-agent": "KI-Agent"
+                  }
+                }
+              },
+              "tage": {
+                "type": "integer",
+                "default": 30,
+                "minimum": 1,
+                "maximum": 365,
+                "ui": {
+                  "beschriftung": "Gültig (Tage)",
+                  "widget": "text"
+                }
+              },
+              "auswahl": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "description": "Eintrags-IDs; fehlt das Feld, gelten alle Einträge",
+                "items": {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                "liste": true,
+                "ui": {
+                  "beschriftung": "Einträge (IDs, eine je Zeile)",
+                  "widget": "textarea"
+                }
+              }
+            },
+            "required": [
+              "empfaenger"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "linkWiderrufen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/links/{link}/widerrufen",
+          "titel": "Link widerrufen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "link",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Link-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Link-Kennung (26 Zeichen, klein)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Der Link wird sofort ungültig. Wer ihn hat, sieht das Profil nicht mehr.",
+            "bestaetigung": "Ich will diesen Link widerrufen."
+          }
+        },
+        {
+          "operationId": "linkLoeschen",
+          "methode": "DELETE",
+          "pfad": "/v1/profile/{profil}/links/{link}",
+          "titel": "Link löschen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "link",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Link-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Link-Kennung (26 Zeichen, klein)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Der Link wird mit seinen Öffnungen gelöscht.",
+            "bestaetigung": "Ich habe verstanden, dass sich das nicht rückgängig machen lässt."
+          }
+        },
+        {
+          "operationId": "anfrageAnlegen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/anfragen",
+          "titel": "Bestätigungsanfrage anlegen",
+          "hilfe": "Du bekommst einen geheimen Link. Den gibst du selbst an die Abnehmerin oder den Abnehmer weiter. Es wird keine E-Mail verschickt.",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "eintrag": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Eintrags-ID dieses Profils",
+                "ui": {
+                  "beschriftung": "Eintrag (ID)",
+                  "widget": "text"
+                }
+              },
+              "an": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "Name der bestätigenden Person (nur für den Inhaber sichtbar)",
+                "ui": {
+                  "beschriftung": "An (Name der Abnehmerin oder des Abnehmers)",
+                  "widget": "text"
+                }
+              }
+            },
+            "required": [
+              "eintrag",
+              "an"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "anfrageLoeschen",
+          "methode": "DELETE",
+          "pfad": "/v1/profile/{profil}/anfragen/{anfrage}",
+          "titel": "Bestätigungsanfrage löschen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "anfrage",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Anfrage-Kennung",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Die Anfrage und ihr Link werden gelöscht.",
+            "bestaetigung": "Ich habe verstanden, dass sich das nicht rückgängig machen lässt."
+          }
+        },
+        {
+          "operationId": "auftraegeListe",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/auftraege",
+          "titel": "Meine Prüfaufträge",
+          "ansicht": "liste",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": "auftraege",
+          "spalten": [
+            {
+              "feld": "id",
+              "titel": "Nr."
+            },
+            {
+              "feld": "eintrag.titel",
+              "titel": "Eintrag"
+            },
+            {
+              "feld": "zustand_anzeige",
+              "titel": "Stand"
+            },
+            {
+              "feld": "am_zug",
+              "titel": "Am Zug"
+            },
+            {
+              "feld": "geaendert",
+              "titel": "Geändert"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "auftragNeu",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/auftraege",
+          "titel": "Prüfauftrag anlegen",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "eintrag_id": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Eintrags-ID (Groß-/Kleinschreibung egal)",
+                "ui": {
+                  "beschriftung": "Eintrag (ID)",
+                  "widget": "text"
+                }
+              },
+              "art": {
+                "type": "string",
+                "enum": [
+                  "manuell"
+                ],
+                "description": "\"ki\" ist geplant und liefert 400 ki_nicht_verfuegbar.",
+                "ui": {
+                  "beschriftung": "Prüfart",
+                  "widget": "select",
+                  "optionen": {
+                    "manuell": "manuell (Prüfer/-in)"
+                  }
+                }
+              }
+            },
+            "required": [
+              "eintrag_id"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "auftragEinzeln",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/auftraege/{auftrag}",
+          "titel": "Prüfauftrag",
+          "ansicht": "detail",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "id",
+              "titel": "Nr."
+            },
+            {
+              "feld": "eintrag.titel",
+              "titel": "Eintrag"
+            },
+            {
+              "feld": "zustand_anzeige",
+              "titel": "Stand"
+            },
+            {
+              "feld": "am_zug",
+              "titel": "Am Zug"
+            },
+            {
+              "feld": "bei_ablauf",
+              "titel": "Bei Fristablauf"
+            },
+            {
+              "feld": "grund_anzeige",
+              "titel": "Grund"
+            },
+            {
+              "feld": "erstellt",
+              "titel": "Erstellt"
+            },
+            {
+              "feld": "geaendert",
+              "titel": "Geändert"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "auftragArtWaehlen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/auftraege/{auftrag}/art",
+          "titel": "Prüfart wählen",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "art": {
+                "type": "string",
+                "enum": [
+                  "manuell"
+                ],
+                "description": "\"ki\" ist geplant und liefert 400 ki_nicht_verfuegbar.",
+                "ui": {
+                  "beschriftung": "Prüfart",
+                  "widget": "select",
+                  "optionen": {
+                    "manuell": "manuell (Prüfer/-in)"
+                  }
+                }
+              }
+            },
+            "required": [
+              "art"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "auftragAntworten",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/auftraege/{auftrag}/antwort",
+          "titel": "Auf Rückfrage antworten",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "description": "mehrzeilig erlaubt",
+                "ui": {
+                  "beschriftung": "Antwort",
+                  "widget": "textarea"
+                }
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "auftragZurueckziehen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/auftraege/{auftrag}/zurueckziehen",
+          "titel": "Prüfauftrag zurückziehen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Der Auftrag wird beendet. Für eine neue Prüfung brauchst du einen neuen Auftrag.",
+            "bestaetigung": "Ich will den Auftrag zurückziehen."
+          }
+        },
+        {
+          "operationId": "auftragEreignisseLesen",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/auftraege/{auftrag}/ereignisse",
+          "titel": "Ereignisse des Prüfauftrags",
+          "ansicht": "liste",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle2",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": "ereignisse",
+          "spalten": [
+            {
+              "feld": "lfd",
+              "titel": "Nr."
+            },
+            {
+              "feld": "zeit",
+              "titel": "Zeit"
+            },
+            {
+              "feld": "von",
+              "titel": "Von"
+            },
+            {
+              "feld": "nach",
+              "titel": "Nach"
+            },
+            {
+              "feld": "code",
+              "titel": "Ereignis"
+            },
+            {
+              "feld": "akteur_art",
+              "titel": "Durch"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "ichEreignisse",
+          "methode": "GET",
+          "pfad": "/v1/ich/ereignisse",
+          "titel": "Ereignisse (Strom)",
+          "ansicht": "liste",
+          "zugang": "zugangstoken",
+          "stand": "lokal-welle2",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": "ereignisse",
+          "spalten": [
+            {
+              "feld": "zeit",
+              "titel": "Zeit"
+            },
+            {
+              "feld": "quelle",
+              "titel": "Quelle"
+            },
+            {
+              "feld": "code",
+              "titel": "Ereignis"
+            },
+            {
+              "feld": "auftrag_id",
+              "titel": "Auftrag"
+            },
+            {
+              "feld": "nach",
+              "titel": "Nach"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "zugaengeListe",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/zugaenge",
+          "titel": "Meine Zugänge",
+          "hilfe": "Hier siehst du alle Zugänge (Tokens) deines Profils. Das Token selbst wird nie wieder angezeigt.",
+          "ansicht": "liste",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle2",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": "zugaenge",
+          "spalten": [
+            {
+              "feld": "name",
+              "titel": "Name"
+            },
+            {
+              "feld": "art",
+              "titel": "Art"
+            },
+            {
+              "feld": "kennzeichnung",
+              "titel": "Kennzeichnung"
+            },
+            {
+              "feld": "status",
+              "titel": "Stand"
+            },
+            {
+              "feld": "laeuft_ab",
+              "titel": "Läuft ab"
+            },
+            {
+              "feld": "zuletzt_benutzt",
+              "titel": "Zuletzt benutzt"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "zugangWiderrufen",
+          "methode": "DELETE",
+          "pfad": "/v1/profile/{profil}/zugaenge/{zugang}",
+          "titel": "Zugang widerrufen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle2",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "zugang",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "zugang",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kennung des Zugangs (12 Zeichen), nicht das Token"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Der Zugang gilt sofort nicht mehr. Wer das Token benutzt, wird abgewiesen.",
+            "bestaetigung": "Ich habe verstanden, dass sich das nicht rückgängig machen lässt."
+          }
+        },
+        {
+          "operationId": "auftragEinspruch",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/auftraege/{auftrag}/einspruch",
+          "titel": "Einspruch einlegen",
+          "hilfe": "Beschreibe, was am Ergebnis nicht stimmt. Ein Einspruch geht einmal je Auftrag, binnen 14 Tagen.",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle4",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "begruendung": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 2000,
+                "ui": {
+                  "beschriftung": "Begründung",
+                  "widget": "textarea"
+                }
+              }
+            },
+            "required": [
+              "begruendung"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Du kannst nur einmal Einspruch einlegen. Das Ergebnis ändert sich dadurch nicht von selbst.",
+            "bestaetigung": "Ich habe verstanden, dass es nur einen Einspruch je Auftrag gibt."
+          }
+        },
+        {
+          "operationId": "profilExport",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/export",
+          "titel": "Meine Daten herunterladen",
+          "hilfe": "Ihre Angaben und Einträge in maschinenlesbarer Form (JSON).",
+          "ansicht": "detail",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle6",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "profilWebhooksListe",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/webhooks",
+          "titel": "Meine Webhooks",
+          "ansicht": "liste",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle7",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": "webhooks",
+          "spalten": [
+            {
+              "feld": "url",
+              "titel": "Adresse"
+            },
+            {
+              "feld": "aktiv",
+              "titel": "Aktiv"
+            },
+            {
+              "feld": "fehler_zaehler",
+              "titel": "Fehler in Folge"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "profilWebhookAnlegen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/webhooks",
+          "titel": "Webhook anlegen",
+          "hilfe": "Ihr System bekommt eine Nachricht, wenn sich bei Ihren Prüfaufträgen etwas ändert. Das Geheimnis sehen Sie nur jetzt, einmal.",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle7",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "maxLength": 300,
+                "description": "Nur https, Port 443, kein localhost, keine Zahlenadresse, keine Zugangsdaten in der Adresse (gleiche Regeln wie die Prüfhilfe).",
+                "ui": {
+                  "beschriftung": "url",
+                  "widget": "textarea"
+                }
+              },
+              "ereignisarten": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "description": "Nur diese Ereigniscodes zustellen; weglassen = alle Ereignisse des Besitzers.",
+                "items": {
+                  "type": "string"
+                },
+                "liste": true,
+                "ui": {
+                  "beschriftung": "ereignisarten",
+                  "widget": "textarea"
+                }
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "profilWebhookLoeschen",
+          "methode": "DELETE",
+          "pfad": "/v1/profile/{profil}/webhooks/{webhook}",
+          "titel": "Webhook löschen",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle7",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "webhook",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "webhook",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kennung eines Webhooks"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Der Webhook und seine offenen Zustellungen werden gelöscht. Es kommen keine Nachrichten mehr.",
+            "bestaetigung": "Ich will diesen Webhook löschen."
+          }
+        },
+        {
+          "operationId": "profilWebhookTesten",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/webhooks/{webhook}/test",
+          "titel": "Testnachricht senden",
+          "hilfe": "Sendet ein Testereignis ohne Personendaten. Es wird nicht wiederholt.",
+          "ansicht": "aktion",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle7",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "webhook",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "webhook",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kennung eines Webhooks"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "profilRechnungen",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/rechnungen",
+          "titel": "Meine Rechnungen",
+          "ansicht": "liste",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle8",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": "rechnungen",
+          "spalten": [
+            {
+              "feld": "nummer",
+              "titel": "Nummer"
+            },
+            {
+              "feld": "auftrag_id",
+              "titel": "Auftrag"
+            },
+            {
+              "feld": "betrag_cent",
+              "titel": "Betrag (Cent",
+              "Platzhalter)": null
+            },
+            {
+              "feld": "zustand",
+              "titel": "Zustand"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "profilBezahlen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/auftraege/{auftrag}/bezahlen",
+          "titel": "Bezahlen",
+          "hilfe": "Hier ist nur ein Test-Zahlungsdienst angeschlossen: Es fließt kein Geld, alle Beträge sind Platzhalter.",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle8",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "zustimmung_sofort_beginnen": {
+                "type": "boolean",
+                "const": true,
+                "ui": {
+                  "beschriftung": "Ich stimme zu, dass die Prüfung sofort beginnt.",
+                  "widget": "ja-nein"
+                }
+              },
+              "widerrufsbelehrung_bestaetigt": {
+                "type": "boolean",
+                "const": true,
+                "ui": {
+                  "beschriftung": "Ich habe die Widerrufsbelehrung (Platzhaltertext) zur Kenntnis genommen.",
+                  "widget": "ja-nein"
+                }
+              }
+            },
+            "required": [
+              "zustimmung_sofort_beginnen",
+              "widerrufsbelehrung_bestaetigt"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "anfrageZustellen",
+          "methode": "POST",
+          "pfad": "/v1/profile/{profil}/anfragen/{anfrage}/zustellen",
+          "titel": "Link per Mail zustellen",
+          "hilfe": "Hier wird nur eine Test-Mail erzeugt: Es wird nichts versendet. Die Nachricht ist danach in der Liste der Zustellungen zu sehen.",
+          "ansicht": "formular",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle9",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "anfrage",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Anfrage-Kennung",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "empfaenger_mail": {
+                "type": "string",
+                "maxLength": 254,
+                "description": "Eine einzelne E-Mail-Adresse der abnehmenden Stelle",
+                "ui": {
+                  "beschriftung": "E-Mail-Adresse der abnehmenden Stelle",
+                  "widget": "text"
+                }
+              },
+              "bestaetigung_empfaenger_ist_berechtigt": {
+                "type": "boolean",
+                "const": true,
+                "ui": {
+                  "beschriftung": "Ich bestätige, dass diese Stelle die Anfrage erhalten darf.",
+                  "widget": "ja-nein"
+                }
+              }
+            },
+            "required": [
+              "empfaenger_mail",
+              "bestaetigung_empfaenger_ist_berechtigt"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "anfrageZustellungen",
+          "methode": "GET",
+          "pfad": "/v1/profile/{profil}/anfragen/{anfrage}/zustellungen",
+          "titel": "Zustellungen",
+          "ansicht": "liste",
+          "zugang": "bearbeitungsschluessel",
+          "stand": "lokal-welle9",
+          "parameter": [
+            {
+              "name": "profil",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Profil-ID",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Profil-ID (geheim, nur der Inhaber kennt sie)"
+            },
+            {
+              "name": "anfrage",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Anfrage-Kennung",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": "zustellungen",
+          "spalten": [
+            {
+              "feld": "erstellt",
+              "titel": "Zeit"
+            },
+            {
+              "feld": "empfaenger_domain",
+              "titel": "Domain der Empfängerin oder des Empfängers"
+            },
+            {
+              "feld": "zustand",
+              "titel": "Zustand"
+            }
+          ],
+          "gefahr": null
+        }
+      ]
+    },
+    "pruefer": {
+      "titel": "Prüfer/-in",
+      "ansichten": [
+        {
+          "operationId": "prueferWarteschlange",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/warteschlange",
+          "titel": "Warteschlange",
+          "ansicht": "liste",
+          "zugang": "prueferschluessel",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": "warteschlange",
+          "spalten": [
+            {
+              "feld": "id",
+              "titel": "Nr."
+            },
+            {
+              "feld": "eintrag.titel",
+              "titel": "Eintrag"
+            },
+            {
+              "feld": "eintrag.kategorie",
+              "titel": "Kategorie"
+            },
+            {
+              "feld": "profil.name",
+              "titel": "Profil"
+            },
+            {
+              "feld": "alter_tage",
+              "titel": "Alter (Tage)"
+            },
+            {
+              "feld": "liegt_bis",
+              "titel": "Liegt bis"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferAuftraegeListe",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/auftraege",
+          "titel": "Meine Aufträge",
+          "ansicht": "liste",
+          "zugang": "prueferschluessel",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": "auftraege",
+          "spalten": [
+            {
+              "feld": "id",
+              "titel": "Nr."
+            },
+            {
+              "feld": "eintrag.titel",
+              "titel": "Eintrag"
+            },
+            {
+              "feld": "profil.name",
+              "titel": "Profil"
+            },
+            {
+              "feld": "zustand_anzeige",
+              "titel": "Stand"
+            },
+            {
+              "feld": "ueberfaellig",
+              "titel": "Überfällig"
+            },
+            {
+              "feld": "geaendert",
+              "titel": "Geändert"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferAuftragEinzeln",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/auftraege/{auftrag}",
+          "titel": "Auftrag",
+          "ansicht": "detail",
+          "zugang": "prueferschluessel",
+          "parameter": [
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "id",
+              "titel": "Nr."
+            },
+            {
+              "feld": "eintrag.titel",
+              "titel": "Eintrag"
+            },
+            {
+              "feld": "profil.name",
+              "titel": "Profil"
+            },
+            {
+              "feld": "zustand_anzeige",
+              "titel": "Stand"
+            },
+            {
+              "feld": "bei_ablauf",
+              "titel": "Bei Fristablauf"
+            },
+            {
+              "feld": "erstellt",
+              "titel": "Erstellt"
+            },
+            {
+              "feld": "geaendert",
+              "titel": "Geändert"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferUebernehmen",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/auftraege/{auftrag}/uebernehmen",
+          "titel": "Auftrag übernehmen",
+          "ansicht": "formular",
+          "zugang": "prueferschluessel",
+          "parameter": [
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "keine_bindung": {
+                "type": "boolean",
+                "const": true,
+                "ui": {
+                  "beschriftung": "Ich erkläre: Ich habe keine Bindung zu diesem Profil",
+                  "widget": "ja-nein"
+                }
+              }
+            },
+            "required": [
+              "keine_bindung"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferStarten",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/auftraege/{auftrag}/starten",
+          "titel": "Prüfung starten",
+          "ansicht": "aktion",
+          "zugang": "prueferschluessel",
+          "parameter": [
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferAbgeben",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/auftraege/{auftrag}/abgeben",
+          "titel": "Auftrag zurück in die Warteschlange geben",
+          "ansicht": "aktion",
+          "zugang": "prueferschluessel",
+          "parameter": [
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferRueckfrage",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/auftraege/{auftrag}/rueckfrage",
+          "titel": "Rückfrage stellen",
+          "hilfe": "Die Einreicherin oder der Einreicher hat 14 Tage Zeit.",
+          "ansicht": "formular",
+          "zugang": "prueferschluessel",
+          "parameter": [
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "description": "mehrzeilig erlaubt",
+                "ui": {
+                  "beschriftung": "Frage",
+                  "widget": "textarea"
+                }
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferVorlagen",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/vorlagen",
+          "titel": "Prüfwege und Vorlagen",
+          "ansicht": "detail",
+          "zugang": "prueferschluessel",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferIch",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/ich",
+          "titel": "Meine Prüferdaten",
+          "ansicht": "detail",
+          "zugang": "prueferschluessel",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "kapazitaet",
+              "titel": "Kapazität"
+            },
+            {
+              "feld": "offene_auftraege",
+              "titel": "Offene Aufträge"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferEreignisse",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/ereignisse",
+          "titel": "Ereignisse meiner Aufträge",
+          "ansicht": "liste",
+          "zugang": "prueferschluessel",
+          "stand": "lokal-welle2",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": "ereignisse",
+          "spalten": [
+            {
+              "feld": "zeit",
+              "titel": "Zeit"
+            },
+            {
+              "feld": "auftrag_id",
+              "titel": "Auftrag"
+            },
+            {
+              "feld": "code",
+              "titel": "Ereignis"
+            },
+            {
+              "feld": "nach",
+              "titel": "Nach"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferAktivieren",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/aktivieren",
+          "titel": "Prüfer-Zugang einrichten",
+          "hilfe": "Aktivierungscode eintragen. Token und Geheimnis erscheinen genau einmal: bitte sofort sichern und das Geheimnis in die Authenticator-App übernehmen.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "stand": "lokal-welle2",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Aktivierungscode aus der Admin-Antwort (Groß-/Kleinschreibung egal)",
+                "ui": {
+                  "beschriftung": "Aktivierungscode",
+                  "platzhalter": "ak_a_…",
+                  "widget": "geheim"
+                }
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "totpBestaetigen",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/totp/bestaetigen",
+          "titel": "Zweiten Faktor bestätigen",
+          "hilfe": "Den 6-stelligen Code aus der Authenticator-App eintragen. Danach erscheinen zehn Notfallcodes genau einmal.",
+          "ansicht": "formular",
+          "zugang": "zugangstoken",
+          "stand": "lokal-welle2",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "6-stelliger Code aus der Authenticator-App",
+                "ui": {
+                  "beschriftung": "Code aus der App",
+                  "platzhalter": "123456",
+                  "widget": "geheim"
+                }
+              }
+            },
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "erklaerungLesen",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/erklaerung",
+          "titel": "Unabhängigkeitserklärung",
+          "ansicht": "detail",
+          "zugang": "prueferschluessel",
+          "stand": "lokal-welle6",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "erklaerungAbgeben",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/erklaerung",
+          "titel": "Unabhängigkeit erklären",
+          "hilfe": "Sie stimmen dem Wortlaut zu. Die Erklärung gilt zwölf Monate.",
+          "ansicht": "formular",
+          "zugang": "prueferschluessel",
+          "stand": "lokal-welle6",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "version",
+                  "widget": "text"
+                }
+              },
+              "wortlaut_hash": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "wortlaut_hash",
+                  "widget": "text"
+                }
+              },
+              "zustimmung": {
+                "type": "boolean",
+                "const": true,
+                "ui": {
+                  "beschriftung": "zustimmung",
+                  "widget": "ja-nein"
+                }
+              }
+            },
+            "required": [
+              "version",
+              "wortlaut_hash",
+              "zustimmung"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferHonorare",
+          "methode": "GET",
+          "pfad": "/v1/pruefer/honorare",
+          "titel": "Meine Honorare",
+          "ansicht": "detail",
+          "zugang": "prueferschluessel",
+          "stand": "lokal-welle6",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferPruefhilfe",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/auftraege/{auftrag}/pruefhilfe",
+          "titel": "Belege prüfen lassen",
+          "hilfe": "Nur ein Hinweis. Ob der Eintrag geprüft ist, entscheiden und signieren Sie selbst.",
+          "ansicht": "aktion",
+          "zugang": "prueferschluessel",
+          "stand": "lokal-welle6",
+          "parameter": [
+            {
+              "name": "auftrag",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Auftrags-Nr.",
+                  "widget": "text"
+                }
+              }
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        }
+      ]
+    },
+    "abnehmer": {
+      "titel": "Abnehmer/-in",
+      "ansichten": [
+        {
+          "operationId": "anfrageInfo",
+          "methode": "GET",
+          "pfad": "/v1/a/{anfrage}",
+          "titel": "Bestätigungsanfrage",
+          "ansicht": "detail",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "anfrage",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Anfrage-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Anfrage-Kennung (Zugang der Abnehmerin). Route [0-9a-z]+, Handler verlangt 26 Zeichen."
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "an",
+              "titel": "An"
+            },
+            {
+              "feld": "status",
+              "titel": "Stand"
+            },
+            {
+              "feld": "profil.name",
+              "titel": "Profil"
+            },
+            {
+              "feld": "profil.zeile",
+              "titel": "Kurzzeile"
+            },
+            {
+              "feld": "eintrag.titel",
+              "titel": "Eintrag"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "anfrageBeantworten",
+          "methode": "POST",
+          "pfad": "/v1/a/{anfrage}",
+          "titel": "Bestätigung abgeben",
+          "hilfe": "Bestätige nur, was du selbst beurteilen kannst.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "anfrage",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Anfrage-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Anfrage-Kennung (Zugang der Abnehmerin). Route [0-9a-z]+, Handler verlangt 26 Zeichen."
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "antwort": {
+                "type": "string",
+                "enum": [
+                  "ja",
+                  "teilweise",
+                  "nein"
+                ],
+                "ui": {
+                  "beschriftung": "Stimmt das?",
+                  "widget": "select",
+                  "optionen": {
+                    "ja": "Ja",
+                    "teilweise": "Teilweise",
+                    "nein": "Nein"
+                  }
+                }
+              },
+              "als": {
+                "type": "string",
+                "enum": [
+                  "mensch",
+                  "ki-agent"
+                ],
+                "default": "mensch",
+                "ui": {
+                  "beschriftung": "Ich antworte als",
+                  "widget": "select",
+                  "optionen": {
+                    "mensch": "Mensch",
+                    "ki-agent": "KI-Agent"
+                  }
+                }
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "ui": {
+                  "beschriftung": "Dein Name",
+                  "widget": "text"
+                }
+              },
+              "rolle": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "ui": {
+                  "beschriftung": "Deine Rolle",
+                  "platzhalter": "z. B. Projektleiterin",
+                  "widget": "text"
+                }
+              },
+              "firma": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "ui": {
+                  "beschriftung": "Firma oder Organisation",
+                  "widget": "text"
+                }
+              },
+              "verantwortlich": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "Pflicht bei als = ki-agent",
+                "ui": {
+                  "beschriftung": "Verantwortliche Person (nur bei KI-Agent)",
+                  "widget": "text"
+                }
+              },
+              "kommentar": {
+                "type": "string",
+                "maxLength": 1000,
+                "ui": {
+                  "beschriftung": "Kommentar",
+                  "widget": "textarea"
+                }
+              },
+              "betrieb": {
+                "type": "object",
+                "description": "Betriebsangaben der Abnehmerin (Berichtsversion 6). von ≤ bis ≤ heute (UTC); beim Signieren Einsatzende höchstens 180 Tage vor Ausstellung.",
+                "properties": {
+                  "umgebung": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "Betrieb: Umgebung",
+                      "widget": "text"
+                    }
+                  },
+                  "von": {
+                    "type": "string",
+                    "format": "date",
+                    "ui": {
+                      "beschriftung": "Betrieb: von",
+                      "widget": "datum"
+                    }
+                  },
+                  "bis": {
+                    "type": "string",
+                    "format": "date",
+                    "ui": {
+                      "beschriftung": "Betrieb: bis",
+                      "widget": "datum"
+                    }
+                  },
+                  "umfang": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "ui": {
+                      "beschriftung": "Betrieb: Umfang",
+                      "widget": "text"
+                    }
+                  }
+                },
+                "required": [
+                  "umgebung",
+                  "von",
+                  "bis",
+                  "umfang"
+                ],
+                "ui": {
+                  "beschriftung": "betrieb"
+                }
+              },
+              "betrieb_bestaetigt": {
+                "type": "boolean",
+                "description": "Bei „ja“ (V6) Pflicht und true",
+                "ui": {
+                  "beschriftung": "Ich bestätige den Betrieb wie angegeben",
+                  "widget": "ja-nein"
+                }
+              }
+            },
+            "required": [
+              "antwort",
+              "name",
+              "rolle",
+              "firma"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "anfrageZuruecknehmen",
+          "methode": "POST",
+          "pfad": "/v1/a/{anfrage}/ruecknahme",
+          "titel": "Bestätigung zurücknehmen",
+          "hilfe": "Du brauchst den Rücknahmecode aus deiner Quittung. Er gilt einmal.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "stand": "lokal-welle4",
+          "parameter": [
+            {
+              "name": "anfrage",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Anfrage-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Anfrage-Kennung (Zugang der Abnehmerin). Route [0-9a-z]+, Handler verlangt 26 Zeichen."
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Rücknahmecode",
+                  "widget": "geheim"
+                }
+              },
+              "grund": {
+                "type": "string",
+                "maxLength": 2000,
+                "ui": {
+                  "beschriftung": "Grund (freiwillig)",
+                  "widget": "textarea"
+                }
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": {
+            "text": "Deine Bestätigung wird als zurückgenommen ausgewiesen. Das lässt sich nicht rückgängig machen.",
+            "bestaetigung": "Ich habe verstanden, dass die Rücknahme endgültig ist."
+          }
+        }
+      ]
+    },
+    "empfaenger": {
+      "titel": "Empfänger/-in",
+      "ansichten": [
+        {
+          "operationId": "linkInfo",
+          "methode": "GET",
+          "pfad": "/v1/l/{kennung}",
+          "titel": "Link prüfen",
+          "hilfe": "Zeigt nur Inhaber, Empfänger und Gültigkeit. Das zählt nicht als Öffnung.",
+          "ansicht": "detail",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "kennung",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Link-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Link-Kennung. Die Route nimmt [0-9a-z]+ an, der Handler verlangt genau 26 Zeichen (sonst 404)."
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "status",
+              "titel": "Stand"
+            },
+            {
+              "feld": "fuer",
+              "titel": "Für"
+            },
+            {
+              "feld": "gueltig_bis",
+              "titel": "Gültig bis"
+            },
+            {
+              "feld": "inhaber.name",
+              "titel": "Inhaber/-in"
+            },
+            {
+              "feld": "hinweis",
+              "titel": "Hinweis"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "linkOeffnen",
+          "methode": "POST",
+          "pfad": "/v1/l/{kennung}/oeffnen",
+          "titel": "Profil öffnen",
+          "hilfe": "Das wird als Öffnung gezählt.",
+          "ansicht": "aktion",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "kennung",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Link-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Link-Kennung. Die Route nimmt [0-9a-z]+ an, der Handler verlangt genau 26 Zeichen (sonst 404)."
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "linkAngesehen",
+          "methode": "POST",
+          "pfad": "/v1/l/{kennung}/angesehen",
+          "titel": "Eintrag als angesehen melden",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "kennung",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Link-Kennung",
+                  "widget": "geheim"
+                }
+              },
+              "beschreibung": "Geheime Link-Kennung. Die Route nimmt [0-9a-z]+ an, der Handler verlangt genau 26 Zeichen (sonst 404)."
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "eintrag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "description": "Eintrags-ID, die im Link enthalten ist",
+                "ui": {
+                  "beschriftung": "Eintrag (ID)",
+                  "widget": "text"
+                }
+              }
+            },
+            "required": [
+              "eintrag"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "linkInfoKurz",
+          "methode": "GET",
+          "pfad": "/v1/p/{adresse}/{kurz}",
+          "titel": "Link prüfen",
+          "hilfe": "Zeigt nur Inhaber, Empfänger und Gültigkeit. Das zählt nicht als Öffnung.",
+          "ansicht": "detail",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "adresse",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Adresse",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Lesbare Adresse des Profils. Wird NICHT zum Suchen benutzt; weicht sie ab, kommt umbenannt = true."
+            },
+            {
+              "name": "kurz",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Kurzkennung",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kurzkennung des Links (<empfänger>-<12 Zeichen Zufall>), Groß-/Kleinschreibung egal."
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "status",
+              "titel": "Stand"
+            },
+            {
+              "feld": "fuer",
+              "titel": "Für"
+            },
+            {
+              "feld": "gueltig_bis",
+              "titel": "Gültig bis"
+            },
+            {
+              "feld": "inhaber.name",
+              "titel": "Inhaber/-in"
+            },
+            {
+              "feld": "hinweis",
+              "titel": "Hinweis"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "linkOeffnenKurz",
+          "methode": "POST",
+          "pfad": "/v1/p/{adresse}/{kurz}/oeffnen",
+          "titel": "Profil öffnen",
+          "hilfe": "Das wird als Öffnung gezählt.",
+          "ansicht": "aktion",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "adresse",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Adresse",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Lesbare Adresse des Profils. Wird NICHT zum Suchen benutzt; weicht sie ab, kommt umbenannt = true."
+            },
+            {
+              "name": "kurz",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Kurzkennung",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kurzkennung des Links (<empfänger>-<12 Zeichen Zufall>), Groß-/Kleinschreibung egal."
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "linkAngesehenKurz",
+          "methode": "POST",
+          "pfad": "/v1/p/{adresse}/{kurz}/angesehen",
+          "titel": "Eintrag als angesehen melden",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "parameter": [
+            {
+              "name": "adresse",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Adresse",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Lesbare Adresse des Profils. Wird NICHT zum Suchen benutzt; weicht sie ab, kommt umbenannt = true."
+            },
+            {
+              "name": "kurz",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Kurzkennung",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kurzkennung des Links (<empfänger>-<12 Zeichen Zufall>), Groß-/Kleinschreibung egal."
+            }
+          ],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "eintrag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "description": "Eintrags-ID, die im Link enthalten ist",
+                "ui": {
+                  "beschriftung": "Eintrag (ID)",
+                  "widget": "text"
+                }
+              }
+            },
+            "required": [
+              "eintrag"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        }
+      ]
+    },
+    "oeffentlich": {
+      "titel": "Öffentlich",
+      "ansichten": [
+        {
+          "operationId": "prueferBewerben",
+          "methode": "POST",
+          "pfad": "/v1/pruefer-bewerbung",
+          "titel": "Als Prüfer/-in bewerben",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "ui": {
+                  "beschriftung": "Name",
+                  "widget": "text"
+                }
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "E-Mail",
+                  "widget": "text"
+                }
+              },
+              "fachgebiet": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Fachgebiet",
+                  "widget": "text"
+                }
+              },
+              "vita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "ui": {
+                  "beschriftung": "Kurzvita",
+                  "widget": "textarea"
+                }
+              },
+              "datenschutz": {
+                "type": "boolean",
+                "const": true,
+                "ui": {
+                  "beschriftung": "Ich habe die Datenschutzerklärung gelesen und stimme zu",
+                  "widget": "ja-nein"
+                }
+              },
+              "web": {
+                "type": "string",
+                "maxLength": 0,
+                "description": "Honigtopf, muss leer bleiben",
+                "ui": {
+                  "beschriftung": "web",
+                  "versteckt": true,
+                  "widget": "text"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "email",
+              "fachgebiet",
+              "vita",
+              "datenschutz"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "prueferAktivieren",
+          "methode": "POST",
+          "pfad": "/v1/pruefer/aktivieren",
+          "titel": "Prüfer-Zugang einrichten",
+          "hilfe": "Aktivierungscode eintragen. Token und Geheimnis erscheinen genau einmal: bitte sofort sichern und das Geheimnis in die Authenticator-App übernehmen.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "stand": "lokal-welle2",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Aktivierungscode aus der Admin-Antwort (Groß-/Kleinschreibung egal)",
+                "ui": {
+                  "beschriftung": "Aktivierungscode",
+                  "platzhalter": "ak_a_…",
+                  "widget": "geheim"
+                }
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "eingangSupport",
+          "methode": "POST",
+          "pfad": "/v1/support/anfragen",
+          "titel": "Frage an den Betreiber",
+          "hilfe": "Eine Antwort kommt nicht per E-Mail. Merke dir das Bearbeitungs-Token, mit ihm siehst du den Stand.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "stand": "lokal-welle4",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "kontakt": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Wie erreichen wir dich?",
+                  "platzhalter": "E-Mail-Adresse",
+                  "widget": "text"
+                }
+              },
+              "betreff": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 120,
+                "ui": {
+                  "beschriftung": "Betreff",
+                  "widget": "text"
+                }
+              },
+              "nachricht": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 2000,
+                "ui": {
+                  "beschriftung": "Nachricht",
+                  "widget": "textarea"
+                }
+              }
+            },
+            "required": [
+              "kontakt",
+              "betreff",
+              "nachricht"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "eingangMeldung",
+          "methode": "POST",
+          "pfad": "/v1/meldungen",
+          "titel": "Missbrauch melden",
+          "hilfe": "Nenne die Adresse des Profils oder Links und beschreibe kurz, was nicht stimmt.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "stand": "lokal-welle4",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "ziel": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Profil oder Link",
+                  "platzhalter": "https://abgeklopft.de/p/…",
+                  "widget": "text"
+                }
+              },
+              "nachricht": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 2000,
+                "ui": {
+                  "beschriftung": "Was ist das Problem?",
+                  "widget": "textarea"
+                }
+              },
+              "kontakt": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Wie erreichen wir dich? (freiwillig)",
+                  "widget": "text"
+                }
+              }
+            },
+            "required": [
+              "ziel",
+              "nachricht"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "eingangDatenschutz",
+          "methode": "POST",
+          "pfad": "/v1/datenschutz/anfragen",
+          "titel": "Datenschutzanfrage",
+          "hilfe": "Wir speichern nur deinen Kontaktweg und den Gegenstand. Die Antwort kommt auf diesem Weg, nicht per E-Mail.",
+          "ansicht": "formular",
+          "zugang": "keiner",
+          "stand": "lokal-welle4",
+          "parameter": [],
+          "eingabe": {
+            "type": "object",
+            "properties": {
+              "kontakt": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 200,
+                "ui": {
+                  "beschriftung": "Wie erreichen wir dich?",
+                  "widget": "text"
+                }
+              },
+              "gegenstand": {
+                "type": "string",
+                "enum": [
+                  "auskunft",
+                  "berichtigung",
+                  "loeschung",
+                  "einschraenkung",
+                  "widerspruch",
+                  "uebertragung",
+                  "sonstiges"
+                ],
+                "ui": {
+                  "beschriftung": "Gegenstand",
+                  "widget": "select",
+                  "optionen": {
+                    "auskunft": "Auskunft",
+                    "berichtigung": "Berichtigung",
+                    "loeschung": "Löschung",
+                    "einschraenkung": "Einschränkung",
+                    "widerspruch": "Widerspruch",
+                    "uebertragung": "Übertragung",
+                    "sonstiges": "Sonstiges"
+                  }
+                }
+              }
+            },
+            "required": [
+              "kontakt",
+              "gegenstand"
+            ],
+            "ui": {
+              "beschriftung": ""
+            }
+          },
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "eingangStand",
+          "methode": "GET",
+          "pfad": "/v1/eingaenge/{eingang_id}",
+          "titel": "Stand meiner Anfrage",
+          "ansicht": "detail",
+          "zugang": "eingangstoken",
+          "stand": "lokal-welle4",
+          "parameter": [
+            {
+              "name": "eingang_id",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "eingang_id",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kennung des Eingangs (26 Zeichen, Kleinbuchstaben und Ziffern) aus der Antwort"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": [
+            {
+              "feld": "art",
+              "titel": "Art"
+            },
+            {
+              "feld": "zustand",
+              "titel": "Stand"
+            },
+            {
+              "feld": "erstellt",
+              "titel": "Eingegangen"
+            },
+            {
+              "feld": "frist",
+              "titel": "Antwort bis"
+            }
+          ],
+          "gefahr": null
+        },
+        {
+          "operationId": "berichtStatus",
+          "methode": "GET",
+          "pfad": "/v1/berichte/{kennung}/status",
+          "titel": "Online-Status eines Berichts (öffentlich)",
+          "ansicht": "detail",
+          "zugang": "keiner",
+          "stand": "lokal-welle6",
+          "parameter": [
+            {
+              "name": "kennung",
+              "in": "path",
+              "pflicht": true,
+              "schema": {
+                "type": "string",
+                "ui": {
+                  "beschriftung": "Link-Kennung",
+                  "widget": "text"
+                }
+              },
+              "beschreibung": "Kennung des Berichts (AK-XXXX-XXXX, Groß-/Kleinschreibung egal)"
+            }
+          ],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "pruefregelnLesen",
+          "methode": "GET",
+          "pfad": "/v1/pruefregeln",
+          "titel": "Öffentliche, versionierte Prüfregeln lesen",
+          "ansicht": "liste",
+          "zugang": "keiner",
+          "stand": "lokal-welle6",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": "pruefwege",
+          "spalten": null,
+          "gefahr": null
+        },
+        {
+          "operationId": "preiseLesen",
+          "methode": "GET",
+          "pfad": "/v1/preise",
+          "titel": "Preisliste",
+          "ansicht": "detail",
+          "zugang": "keiner",
+          "stand": "lokal-welle8",
+          "parameter": [],
+          "eingabe": null,
+          "zeilen": null,
+          "spalten": null,
+          "gefahr": null
+        }
+      ]
+    }
+  },
+  "workflows": {
+    "einreicher": [
+      {
+        "workflowId": "bestaetigungEinholen",
+        "datei": "abnehmen.arazzo.yaml",
+        "titel": "Bestätigung anfragen und beantworten lassen",
+        "beschreibung": "Einreicher erzeugt die Anfrage und schickt den Link selbst. Bei Skill-Sätzen bezieht sich die Anfrage auf den Hash (anfrage.manifest_sha256).",
+        "schritte": [
+          {
+            "stepId": "anfragen",
+            "titel": "Anfrage anlegen; Antwort enthält id und Seite bestaetigen.html?a=…",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/anfragen",
+            "operationId": "anfrageAnlegen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "linkZustellen",
+            "titel": "Link an die abnehmende Stelle zustellen.",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/anfragen/{anfrage_id}/zustellen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/profile/{profil_id}/anfragen/{anfrage_id}/zustellen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "lesen",
+            "titel": "Abnehmer/-in liest, wer fragt und was zu bestätigen ist (betrieb_noetig bei V6).",
+            "rolle": "abnehmer",
+            "methode": "GET",
+            "pfad": "/v1/a/{anfrage_id}",
+            "operationId": "anfrageInfo",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "beantworten",
+            "titel": "Antwort ja/teilweise/nein mit Name, Rolle, Firma; bei V6 und 'ja' Pflicht: betrieb{umgebung,von,bis,umfang} + betrieb_bestaetigt=true.",
+            "rolle": "abnehmer",
+            "methode": "POST",
+            "pfad": "/v1/a/{anfrage_id}",
+            "operationId": "anfrageBeantworten",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "stand",
+            "titel": "Einreicher sieht die Antwort (bestaetigungen am Eintrag, Status 'noch nicht geprüft').",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilLesen",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "anfrageAufraeumen",
+        "datei": "abnehmen.arazzo.yaml",
+        "titel": "Anfrage löschen oder verfallen lassen",
+        "beschreibung": "Beantwortete Anfragen bleiben, bis der Inhaber sie löscht. Offene verfallen nach 90 Tagen (Cron, A0).",
+        "schritte": [
+          {
+            "stepId": "loeschen",
+            "titel": "Anfrage löschen.",
+            "rolle": "einreicher",
+            "methode": "DELETE",
+            "pfad": "/v1/profile/{profil_id}/anfragen/{anfrage_id}",
+            "operationId": "anfrageLoeschen",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "festpreisBezahlen",
+        "datei": "abrechnung.arazzo.yaml",
+        "titel": "Festpreis vor Prüfbeginn bezahlen (P03, ab Phase 1)",
+        "beschreibung": "Neuer Zustand bezahlt zwischen art_gewaehlt und zugewiesen (Vorschlag aus zustandsautomat.mmd, nicht im Code).",
+        "schritte": [
+          {
+            "stepId": "preis",
+            "titel": "Öffentliche Festpreisliste je Prüfweg (PAngV).",
+            "rolle": "oeffentlich",
+            "methode": "GET",
+            "pfad": "/v1/preise",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/preise",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "checkout",
+            "titel": "Checkout starten (Zustimmung 'sofort beginnen', Widerrufsbelehrung).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}/bezahlen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/profile/{profil_id}/auftraege/{auftrag_id}/bezahlen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "webhook",
+            "titel": "Signierte Zahlungsbestätigung des Zahlungsdienstes setzt den Auftrag auf bezahlt (A0).",
+            "rolle": "zahlungsdienst",
+            "methode": "POST",
+            "pfad": "/v1/zahlungen/webhook",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/zahlungen/webhook",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "rechnung",
+            "titel": "Rechnungen des Profils (Phase 1 von Hand, Phase 2 automatisch).",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}/rechnungen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/profile/{profil_id}/rechnungen",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "auskunft",
+        "datei": "datenschutz.arazzo.yaml",
+        "titel": "Auskunft (Art. 15)",
+        "beschreibung": "Mit Schlüssel liefert GET /v1/profile alles, was zum Profil gespeichert ist (außer Audit und Auftragsverlauf im Detail).",
+        "schritte": [
+          {
+            "stepId": "selbstauskunft",
+            "titel": "Selbstauskunft des Inhabers.",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilLesen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "anfrageOhneSchluessel",
+            "titel": "Datenschutzanfrage (Auskunft, Berichtigung, Löschung, Rücknahme) mit Frist; heute Mail an datenschutz@.",
+            "rolle": "oeffentlich",
+            "methode": "POST",
+            "pfad": "/v1/datenschutz/anfragen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/datenschutz/anfragen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "adminSuche",
+            "titel": "Betreiber stellt Auskunft zusammen (auch Anfragen, Aufträge, Audit-Bezug).",
+            "rolle": "admin",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/admin/profile/{profil_id}/auskunft",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefer/admin/profile/{profil_id}/auskunft",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "export",
+        "datei": "datenschutz.arazzo.yaml",
+        "titel": "Datenübertragbarkeit (Art. 20): JSON-Export vor dem Löschen",
+        "beschreibung": "Im Operations-Konzept 6.1 als 'neu, nicht gebaut' geführt.",
+        "schritte": [
+          {
+            "stepId": "export",
+            "titel": "Maschinenlesbarer Export: Profil, Einträge, signierte Berichte, Links, Anfragen, Aufträge mit Verlauf.",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}/export",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/profile/{profil_id}/export",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "loeschen",
+        "datei": "datenschutz.arazzo.yaml",
+        "titel": "Profil löschen (Offboarding Einreicher, P02)",
+        "beschreibung": "Löscht sofort alles, samt Aufträgen und Verlauf. Ab Phase 1 Hinweis bei bezahltem offenem Auftrag. Ausgestellte Berichte bleiben offline prüfbar.",
+        "schritte": [
+          {
+            "stepId": "exportVorher",
+            "titel": "Vorher Export anbieten (Workflow export).",
+            "rolle": "einreicher",
+            "operationId": null,
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "loeschen",
+            "titel": "Profil endgültig löschen.",
+            "rolle": "einreicher",
+            "methode": "DELETE",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilLoeschen",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "profilAnlegen",
+        "datei": "einreichen.arazzo.yaml",
+        "titel": "Profil mit Einladungscode anlegen (Onboarding Einreicher, P01)",
+        "beschreibung": "Legt ein Profil an. Schlüssel und Wiederherstellungscode stehen nur in dieser Antwort. Im Pilot nur mit Einladungscode (env EINLADUNGEN).",
+        "schritte": [
+          {
+            "stepId": "anlegen",
+            "titel": "Profil anlegen; Rate-Limit RL_ANLEGEN (5/min).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile",
+            "operationId": "profilAnlegen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "lesen",
+            "titel": "Profil mit Einträgen, Links, Öffnungen und Anfragen lesen (Eigentümeransicht).",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilLesen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "aendern",
+            "titel": "Profilangaben ändern (Name, Zeile, Ort, Adresse, Betreiberangaben, agent_version).",
+            "rolle": "einreicher",
+            "methode": "PATCH",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilAendern",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "schluesselWechseln",
+            "titel": "Bearbeitungsschlüssel wechseln (bei Verdacht auf Weitergabe).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/schluessel",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/profile/{profil_id}/schluessel",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "eintragPflegen",
+        "datei": "einreichen.arazzo.yaml",
+        "titel": "Eintrag (Stufe S1) anlegen, ändern, löschen",
+        "beschreibung": "Eigene Angaben (S1). Kategorien u. a. Prozess (mit prozess-Daten), Skill-Satz, Einträge mit Teilen. Ändern eines Eintrags mit offenem Auftrag zieht den Eintragsstand nach bzw. löst eine Rückfrage (system, eintrag_geaendert) aus.",
+        "schritte": [
+          {
+            "stepId": "anlegen",
+            "titel": "Eintrag anlegen (immer S1).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/eintraege",
+            "operationId": "eintragAnlegen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "aendern",
+            "titel": "Eintrag ändern.",
+            "rolle": "einreicher",
+            "methode": "PATCH",
+            "pfad": "/v1/profile/{profil_id}/eintraege/{eintrag_id}",
+            "operationId": "eintragAendern",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "loeschen",
+            "titel": "Eintrag samt Berichten, Anfragen und Aufträgen löschen.",
+            "rolle": "einreicher",
+            "methode": "DELETE",
+            "pfad": "/v1/profile/{profil_id}/eintraege/{eintrag_id}",
+            "operationId": "eintragLoeschen",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "skillSatzMelden",
+        "datei": "einreichen.arazzo.yaml",
+        "titel": "Skill-Satz (Manifest) zu einem Eintrag melden",
+        "beschreibung": "Der Betreiber meldet das Manifest (Pfade und Dateihashes, keine Inhalte). Ein neuer Hash setzt den Eintrag auf S1 zurück (Bericht gilt je Hash).",
+        "schritte": [
+          {
+            "stepId": "melden",
+            "titel": "Manifest im Format abgeklopft-skillsatz/1 melden.",
+            "rolle": "einreicher",
+            "operationId": "skillSatzMelden",
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      },
+      {
+        "workflowId": "pruefauftragBeantragen",
+        "datei": "einreichen.arazzo.yaml",
+        "titel": "Prüfauftrag beantragen und Prüfart wählen (P03 ohne Zahlung)",
+        "beschreibung": "Heute kostenlos (Phase 0). Ab Phase 1 käme Bezahlen dazu (siehe abrechnung.arazzo.yaml, E7/E8 offen).",
+        "schritte": [
+          {
+            "stepId": "beantragen",
+            "titel": "Auftrag anlegen; mit art=manuell direkt in art_gewaehlt.",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/auftraege",
+            "operationId": "auftragNeu",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "artWaehlen",
+            "titel": "Prüfart wählen oder ändern, solange niemand zugewiesen ist.",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}/art",
+            "operationId": "auftragArtWaehlen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "liste",
+            "titel": "Alle Aufträge des Profils mit Zustand, am_zug, Fristen.",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}/auftraege",
+            "operationId": "auftraegeListe",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "verfolgen",
+            "titel": "Einzelner Auftrag mit Verlauf (Ereignisse) und offener Rückfrage.",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}",
+            "operationId": "auftragEinzeln",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "ereignisseAbonnieren",
+            "titel": "Statt Abfragen in Schleife: Ereignisse (Zustandswechsel, Rückfrage, Ergebnis) per Webhook oder Ereignisliste erhalten.",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/webhooks",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/profile/{profil_id}/webhooks",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "rueckfrageBeantworten",
+        "datei": "einreichen.arazzo.yaml",
+        "titel": "Rückfrage des Prüfers beantworten",
+        "beschreibung": "Antwortfrist 14 Tage (antwort_bis); ohne Antwort setzt der Cron den Auftrag auf abgelehnt (keine_antwort).",
+        "schritte": [
+          {
+            "stepId": "lesen",
+            "titel": "Offene Rückfrage lesen (rueckfrage.frage).",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}",
+            "operationId": "auftragEinzeln",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "antworten",
+            "titel": "Antwort senden; Eintragsstand wird neu bestätigt.",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}/antwort",
+            "operationId": "auftragAntworten",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "auftragZurueckziehen",
+        "datei": "einreichen.arazzo.yaml",
+        "titel": "Auftrag zurückziehen",
+        "beschreibung": "In jedem offenen Zustand möglich (Code: OFFEN → zurueckgezogen). Erstattungsregel erst ab Phase 1 (P09).",
+        "schritte": [
+          {
+            "stepId": "zurueckziehen",
+            "titel": "Auftrag beenden (grund zurueckgezogen).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}/zurueckziehen",
+            "operationId": "auftragZurueckziehen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "erstattungAnstossen",
+            "titel": "Ab Phase 1: Erstattung vor Prüfbeginn (A1), danach keine.",
+            "rolle": "system",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/auftraege/{auftrag_id}/erstatten",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/auftraege/{auftrag_id}/erstatten",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "bewerben",
+        "datei": "pruefer-lebenszyklus.arazzo.yaml",
+        "titel": "Bewerbung abgeben",
+        "beschreibung": "Öffentlich, neutrale Antwort, keine IP. Höchstens 200 offene Bewerbungen.",
+        "schritte": [
+          {
+            "stepId": "bewerben",
+            "titel": "Bewerbung (datenschutz=true Pflicht).",
+            "rolle": "bewerber",
+            "methode": "POST",
+            "pfad": "/v1/pruefer-bewerbung",
+            "operationId": "prueferBewerben",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "einspruch",
+        "datei": "support-einspruch.arazzo.yaml",
+        "titel": "Einspruch und Zweitsichtung (P12)",
+        "beschreibung": "Einspruch binnen 14 Tagen nach geprüft/abgelehnt; anderer Prüfer sichtet, Betreiber entscheidet (H2). Neuer Zustand einspruch (Vorschlag, nicht im Code).",
+        "schritte": [
+          {
+            "stepId": "einlegen",
+            "titel": "Einspruch mit Begründung.",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}/einspruch",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/profile/{profil_id}/auftraege/{auftrag_id}/einspruch",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "zweitsichtung",
+            "titel": "Zweiten Prüfer bestimmen (nicht der erste).",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/auftraege/{auftrag_id}/zweitsichtung",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/auftraege/{auftrag_id}/zweitsichtung",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "entscheiden",
+            "titel": "Ergebnis bleibt / Bericht widerrufen + kostenlose Neuprüfung.",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/faelle/{fall_id}/entscheiden",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/faelle/{fall_id}/entscheiden",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "linkTeilen",
+        "datei": "teilen-empfangen.arazzo.yaml",
+        "titel": "Link je Empfänger anlegen, widerrufen, löschen",
+        "beschreibung": "Ein Link je Empfänger mit Auswahl der Einträge und Ablaufdatum. Öffnungen sieht der Inhaber im Profil.",
+        "schritte": [
+          {
+            "stepId": "anlegen",
+            "titel": "Link anlegen (lesbare Adresse /<adresse>/<kurz> und geheime Kennung).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/links",
+            "operationId": "linkAnlegen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "oeffnungenSehen",
+            "titel": "Öffnungen je Link (Zeit, Art) im Profil.",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilLesen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "widerrufen",
+            "titel": "Link sperren (bleibt 90 Tage, dann Cron).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/links/{link_id}/widerrufen",
+            "operationId": "linkWiderrufen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "loeschen",
+            "titel": "Link samt Öffnungen löschen.",
+            "rolle": "einreicher",
+            "methode": "DELETE",
+            "pfad": "/v1/profile/{profil_id}/links/{link_id}",
+            "operationId": "linkLoeschen",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      }
+    ],
+    "pruefer": [
+      {
+        "workflowId": "s3Signieren",
+        "datei": "abnehmen.arazzo.yaml",
+        "titel": "S3 ausstellen (Herkunft prüfen, Unabhängigkeit erklären, signieren)",
+        "beschreibung": "Prüfer wählt die Antworten als bestaetigungen. Bei Skill-Sätzen V6: nur 'ja' mit Betriebsangaben zum aktuellen Hash, Einsatzende ≤ 180 Tage.",
+        "schritte": [
+          {
+            "stepId": "pruefenUndSignieren",
+            "titel": "Wie pruefen.arazzo.yaml#pruefenUeberAuftrag bzw.",
+            "rolle": "pruefer",
+            "operationId": null,
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      },
+      {
+        "workflowId": "prueferhonorarMonatslauf",
+        "datei": "abrechnung.arazzo.yaml",
+        "titel": "Prüferhonorar monatlich (P10)",
+        "beschreibung": "Liste fälliger Ergebnisse (geprüft = abgelehnt, auch keine_antwort nach Rückfrage), Summenabgleich, Vorschlag, Freigabe H1, Überweisung.",
+        "schritte": [
+          {
+            "stepId": "liste",
+            "titel": "Fällige Ergebnisse je Prüfer im Monat (heute ableitbar aus audit + pruefauftrag, solange Aufträge nicht nach 90 Tagen gelöscht sind).",
+            "rolle": "system",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/admin/abrechnung/monatslauf",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefer/admin/abrechnung/monatslauf",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "freigeben",
+            "titel": "Auszahlung freigeben (H1); bei Summenabweichung > 0,01 € stoppt der Lauf (A1).",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/abrechnung/monatslauf/{monat}/freigeben",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/abrechnung/monatslauf/{monat}/freigeben",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "eigeneAbrechnung",
+            "titel": "Prüfer sieht eigene fällige Ergebnisse und Auszahlungen.",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/honorare",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefer/honorare",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "pruefenUeberAuftrag",
+        "datei": "pruefen.arazzo.yaml",
+        "titel": "Auftrag übernehmen, prüfen und signieren (P05, P06)",
+        "beschreibung": "Normalweg. Fristen: start_bis 3 Tage nach Zuweisung, pruefung_bis 7 Tage (nur Erinnerung). Signieren nur nach Vorschau (≤ 30 min) mit bestaetigt=true.",
+        "schritte": [
+          {
+            "stepId": "ich",
+            "titel": "Eigene Lage: Kapazität, offene Aufträge, Signierschlüssel bereit?",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/ich",
+            "operationId": "prueferIch",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "vorlagen",
+            "titel": "Feste Listen: Prüfwege, Laufzeiten, Gründe (Prüfregeln, H2-geändert nur per Deploy).",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/vorlagen",
+            "operationId": "prueferVorlagen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "warteschlange",
+            "titel": "Manuelle Aufträge in art_gewaehlt ohne eigenes Profil und ohne Ausschluss.",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/warteschlange",
+            "operationId": "prueferWarteschlange",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "uebernehmen",
+            "titel": "Übernehmen mit Erklärung keine_bindung=true; Kapazität atomar.",
+            "rolle": "pruefer",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/auftraege/{auftrag_id}/uebernehmen",
+            "operationId": "prueferUebernehmen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "starten",
+            "titel": "Prüfung beginnen.",
+            "rolle": "pruefer",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/auftraege/{auftrag_id}/starten",
+            "operationId": "prueferStarten",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "meineAuftraege",
+            "titel": "Eigene offene und abgeschlossene Aufträge.",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/auftraege",
+            "operationId": "prueferAuftraegeListe",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "auftragLesen",
+            "titel": "Auftrag mit Eintrag, Verlauf, Rückfragen und Überfälligkeit.",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/auftraege/{auftrag_id}",
+            "operationId": "prueferAuftragEinzeln",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "pruefhilfe",
+            "titel": "Prüfhilfe per Code (N8): Inhaberschaft per Token (DNS/Repo/Store), Erreichbarkeit der Belege; Ergebnis als Prüfpunkt, Signatur bleibt beim Menschen.",
+            "rolle": "system",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/auftraege/{auftrag_id}/pruefhilfe",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/auftraege/{auftrag_id}/pruefhilfe",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "vorschau",
+            "titel": "Vorschau: Server baut den Inhalt aus der Auswahl; nichts signiert.",
+            "rolle": "pruefer",
+            "operationId": "prueferAuftragVorschau",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "signieren",
+            "titel": "Signieren (Ed25519), Audit-Hashkette, Auftrag geprueft.",
+            "rolle": "pruefer",
+            "operationId": "prueferAuftragSignieren",
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      },
+      {
+        "workflowId": "rueckfrageStellen",
+        "datei": "pruefen.arazzo.yaml",
+        "titel": "Rückfrage an die einreichende Person",
+        "beschreibung": "Höchstens MAX.rueckfrage Zeichen. Antwortfrist 14 Tage, danach abgelehnt (keine_antwort) durch den Cron; Honorar wäre trotzdem fällig (E2).",
+        "schritte": [
+          {
+            "stepId": "fragen",
+            "titel": "Frage stellen.",
+            "rolle": "pruefer",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/auftraege/{auftrag_id}/rueckfrage",
+            "operationId": "prueferRueckfrage",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "ablehnen",
+        "datei": "pruefen.arazzo.yaml",
+        "titel": "Begründet ablehnen",
+        "beschreibung": "Gründe aus fester Liste (nicht_nachweisbar, beleg_fehlt). Auch aus der Rückfrage heraus. Audit-Eintrag 'abgelehnt'.",
+        "schritte": [
+          {
+            "stepId": "ablehnen",
+            "titel": "Ablehnung mit Grund; Auswahl wie bei der Vorschau optional.",
+            "rolle": "pruefer",
+            "operationId": "prueferAuftragAblehnen",
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      },
+      {
+        "workflowId": "abgeben",
+        "datei": "pruefen.arazzo.yaml",
+        "titel": "Auftrag abgeben (zurück in die Warteschlange)",
+        "beschreibung": "Bei erkannter Bindung oder Verhinderung. Offene Rückfrage wird geschlossen (Code abgegeben_in_rueckfrage). Kein Honorar (E2).",
+        "schritte": [
+          {
+            "stepId": "abgeben",
+            "titel": "Zurückgeben.",
+            "rolle": "pruefer",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/auftraege/{auftrag_id}/abgeben",
+            "operationId": "prueferAbgeben",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "skillSatzReferenzlauf",
+        "datei": "pruefen.arazzo.yaml",
+        "titel": "Skill-Satz prüfen: Entwurf des Referenzlaufs hochladen, S2/S3 signieren",
+        "beschreibung": "Prüfweg referenzlauf (S2) oder referenzlauf_abnahme (S3, V6 mit Betriebsbestätigung und Unabhängigkeitsfrage; x-stand lokal-v6).",
+        "schritte": [
+          {
+            "stepId": "entwurf",
+            "titel": "Entwurf (abgeklopft-referenzlauf-entwurf/1) hochladen; gebunden an Eintrag und Hash.",
+            "rolle": "pruefer",
+            "operationId": "prueferAuftragEntwurf",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "vorschau",
+            "titel": "Vorschau mit pruefobjekt, entwurf; bei S3 bestaetigungen + unabhaengigkeit.",
+            "rolle": "pruefer",
+            "operationId": "prueferAuftragVorschau",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "signieren",
+            "titel": "Signieren; Schalter BERICHT_V6 aus → 409 abnahme_derzeit_nicht_moeglich (S2 geht).",
+            "rolle": "pruefer",
+            "operationId": "prueferAuftragSignieren",
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      },
+      {
+        "workflowId": "einstellen",
+        "datei": "pruefer-lebenszyklus.arazzo.yaml",
+        "titel": "Prüfer einstellen: eigenes Profil, Kapazität, Bindungen (Ausschlüsse)",
+        "beschreibung": "Eigenes Profil wird nie angezeigt/übernommen. Ein neuer Ausschluss gibt offene Aufträge des Prüfers für das Profil zurück.",
+        "schritte": [
+          {
+            "stepId": "pruefer",
+            "titel": "Prüferliste (aktiv, admin).",
+            "rolle": "admin",
+            "operationId": "adminPrueferListe",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "einstellungen",
+            "titel": "profil_id/adresse und kapazitaet setzen.",
+            "rolle": "admin",
+            "operationId": "adminPrueferEinstellungen",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "ausschluesse",
+            "titel": "Bindungen lesen.",
+            "rolle": "admin",
+            "operationId": "adminAusschluesse",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "ausschlussAnlegen",
+            "titel": "Bindung eintragen; offene Aufträge gehen zurück (freigegeben_ausschluss).",
+            "rolle": "admin",
+            "operationId": "adminAusschlussAnlegen",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "ausschlussLoeschen",
+            "titel": "Bindung entfernen.",
+            "rolle": "admin",
+            "operationId": "adminAusschlussLoeschen",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "jahreserklaerung",
+            "titel": "Jährliche Unabhängigkeitserklärung des Prüfers (Vereinbarung § 2) mit Datum; fehlt sie, Sperre vorschlagen.",
+            "rolle": "pruefer",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/erklaerung",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/erklaerung",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "pruefregeln",
+        "datei": "steuerung.arazzo.yaml",
+        "titel": "Prüfregeln, Prüfwege und Schwellen",
+        "beschreibung": "Feste Listen im Code (PRUEFWEGE, Laufzeiten, Gründe, Schwellen). Lesen per API, Ändern nur per Deploy (H2).",
+        "schritte": [
+          {
+            "stepId": "lesen",
+            "titel": "Aktuelle Prüfwege/Vorlagen lesen.",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/vorlagen",
+            "operationId": "prueferVorlagen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "versioniert",
+            "titel": "Öffentliche, versionierte Prüfregeln für Empfänger und Agenten (was bedeutet welcher Prüfweg).",
+            "rolle": "oeffentlich",
+            "methode": "GET",
+            "pfad": "/v1/pruefregeln",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefregeln",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "widerrufUeberAuftrag",
+        "datei": "widerruf.arazzo.yaml",
+        "titel": "Bericht eines Auftrags widerrufen",
+        "beschreibung": "Nur der Prüfer des Auftrags, nur im Zustand geprueft und nur für dessen Ergebnis-Kennung. Zustand bleibt geprueft (Ereignis 'widerrufen').",
+        "schritte": [
+          {
+            "stepId": "widerrufen",
+            "titel": "Widerruf mit bestaetigt=true; bei Skill-Sätzen grund_code Pflicht; V6-Antworten werden danach nicht wiederverwendbar (anfrage.betrieb_widerrufen).",
+            "rolle": "pruefer",
+            "operationId": "prueferAuftragWiderrufen",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "listeAktualisieren",
+            "titel": "Widerrufsliste nachziehen (siehe Workflow widerrufslisteAktualisieren).",
+            "rolle": "admin",
+            "operationId": null,
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      }
+    ],
+    "abnehmer": [
+      {
+        "workflowId": "bestaetigungEinholen",
+        "datei": "abnehmen.arazzo.yaml",
+        "titel": "Bestätigung anfragen und beantworten lassen",
+        "beschreibung": "Einreicher erzeugt die Anfrage und schickt den Link selbst. Bei Skill-Sätzen bezieht sich die Anfrage auf den Hash (anfrage.manifest_sha256).",
+        "schritte": [
+          {
+            "stepId": "anfragen",
+            "titel": "Anfrage anlegen; Antwort enthält id und Seite bestaetigen.html?a=…",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/anfragen",
+            "operationId": "anfrageAnlegen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "linkZustellen",
+            "titel": "Link an die abnehmende Stelle zustellen.",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/anfragen/{anfrage_id}/zustellen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/profile/{profil_id}/anfragen/{anfrage_id}/zustellen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "lesen",
+            "titel": "Abnehmer/-in liest, wer fragt und was zu bestätigen ist (betrieb_noetig bei V6).",
+            "rolle": "abnehmer",
+            "methode": "GET",
+            "pfad": "/v1/a/{anfrage_id}",
+            "operationId": "anfrageInfo",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "beantworten",
+            "titel": "Antwort ja/teilweise/nein mit Name, Rolle, Firma; bei V6 und 'ja' Pflicht: betrieb{umgebung,von,bis,umfang} + betrieb_bestaetigt=true.",
+            "rolle": "abnehmer",
+            "methode": "POST",
+            "pfad": "/v1/a/{anfrage_id}",
+            "operationId": "anfrageBeantworten",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "stand",
+            "titel": "Einreicher sieht die Antwort (bestaetigungen am Eintrag, Status 'noch nicht geprüft').",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilLesen",
+            "luecke": false,
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "bestaetigungZuruecknehmen",
+        "datei": "abnehmen.arazzo.yaml",
+        "titel": "Rücknahme einer Bestätigung durch die Abnehmerin (P28)",
+        "beschreibung": "Heute nur per Mail an datenschutz@/kontakt@ und SQL. Folge: Angaben löschen, S3-Bericht widerrufen oder neu ausstellen (H2), Einreicher informieren.",
+        "schritte": [
+          {
+            "stepId": "zuruecknehmen",
+            "titel": "Abnehmer/-in nimmt die eigene Bestätigung zurück (mit dem geheimen Link).",
+            "rolle": "abnehmer",
+            "methode": "POST",
+            "pfad": "/v1/a/{anfrage_id}/zuruecknehmen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/a/{anfrage_id}/zuruecknehmen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "fallEntscheiden",
+            "titel": "Betreiber entscheidet: Bericht widerrufen oder neu ausstellen.",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/faelle/{fall_id}/entscheiden",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/faelle/{fall_id}/entscheiden",
+            "ausgeblendet": false
+          }
+        ]
+      }
+    ],
+    "empfaenger": [
+      {
+        "workflowId": "empfangenGeheim",
+        "datei": "teilen-empfangen.arazzo.yaml",
+        "titel": "Empfangen über die geheime Link-Kennung /v1/l",
+        "beschreibung": "Info ohne Zählung, dann Öffnen (zählt), Einzelansicht je Eintrag, JSON für Agenten.",
+        "schritte": [
+          {
+            "stepId": "info",
+            "titel": "Hinweis vor dem Öffnen (Inhaber sieht die Öffnung); ?format=json liefert JSON.",
+            "rolle": "empfaenger",
+            "methode": "GET",
+            "pfad": "/v1/l/{link_id}",
+            "operationId": "linkInfo",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "oeffnen",
+            "titel": "Öffnen (zählt als Öffnung 'seite').",
+            "rolle": "empfaenger",
+            "methode": "POST",
+            "pfad": "/v1/l/{link_id}/oeffnen",
+            "operationId": "linkOeffnen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "angesehen",
+            "titel": "Einzelnen Eintrag angesehen (Öffnung 'eintrag').",
+            "rolle": "empfaenger",
+            "methode": "POST",
+            "pfad": "/v1/l/{link_id}/angesehen",
+            "operationId": "linkAngesehen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "json",
+            "titel": "Profil-JSON für Agenten mit signierten Berichten (Öffnung 'json').",
+            "rolle": "empfaenger",
+            "operationId": "linkJson",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "verifizieren",
+            "titel": "Online-Status eines Berichts (gültig, widerrufen, abgelaufen) für headless Agenten.",
+            "rolle": "empfaenger",
+            "methode": "GET",
+            "pfad": "/v1/berichte/{kennung}/status",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/berichte/{kennung}/status",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "empfangenLesbar",
+        "datei": "teilen-empfangen.arazzo.yaml",
+        "titel": "Empfangen über die lesbare Adresse /v1/p/<adresse>/<kurz>",
+        "beschreibung": "Gleiche Daten und gleiche Zählung wie /v1/l (derselbe Code), plus adresse_aktuell/umbenannt.",
+        "schritte": [
+          {
+            "stepId": "info",
+            "titel": "Info bzw.",
+            "rolle": "empfaenger",
+            "methode": "GET",
+            "pfad": "/v1/p/{adresse}/{kurz}",
+            "operationId": "linkInfoKurz",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "oeffnen",
+            "titel": "Öffnen (zählt).",
+            "rolle": "empfaenger",
+            "methode": "POST",
+            "pfad": "/v1/p/{adresse}/{kurz}/oeffnen",
+            "operationId": "linkOeffnenKurz",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "angesehen",
+            "titel": "Eintrag angesehen.",
+            "rolle": "empfaenger",
+            "methode": "POST",
+            "pfad": "/v1/p/{adresse}/{kurz}/angesehen",
+            "operationId": "linkAngesehenKurz",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "json",
+            "titel": "Profil-JSON.",
+            "rolle": "empfaenger",
+            "operationId": "linkJsonKurz",
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      }
+    ],
+    "oeffentlich": [
+      {
+        "workflowId": "festpreisBezahlen",
+        "datei": "abrechnung.arazzo.yaml",
+        "titel": "Festpreis vor Prüfbeginn bezahlen (P03, ab Phase 1)",
+        "beschreibung": "Neuer Zustand bezahlt zwischen art_gewaehlt und zugewiesen (Vorschlag aus zustandsautomat.mmd, nicht im Code).",
+        "schritte": [
+          {
+            "stepId": "preis",
+            "titel": "Öffentliche Festpreisliste je Prüfweg (PAngV).",
+            "rolle": "oeffentlich",
+            "methode": "GET",
+            "pfad": "/v1/preise",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/preise",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "checkout",
+            "titel": "Checkout starten (Zustimmung 'sofort beginnen', Widerrufsbelehrung).",
+            "rolle": "einreicher",
+            "methode": "POST",
+            "pfad": "/v1/profile/{profil_id}/auftraege/{auftrag_id}/bezahlen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/profile/{profil_id}/auftraege/{auftrag_id}/bezahlen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "webhook",
+            "titel": "Signierte Zahlungsbestätigung des Zahlungsdienstes setzt den Auftrag auf bezahlt (A0).",
+            "rolle": "zahlungsdienst",
+            "methode": "POST",
+            "pfad": "/v1/zahlungen/webhook",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/zahlungen/webhook",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "rechnung",
+            "titel": "Rechnungen des Profils (Phase 1 von Hand, Phase 2 automatisch).",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}/rechnungen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/profile/{profil_id}/rechnungen",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "pausenmodus",
+        "datei": "betrieb.arazzo.yaml",
+        "titel": "Notfallvertretung und Pausenmodus (N12)",
+        "beschreibung": "Vertretung schaltet nur Pause: keine neuen Aufträge, Hinweisband. Keine Signatur, keine Zahlung, kein Deploy. Vertretung noch nicht benannt.",
+        "schritte": [
+          {
+            "stepId": "pausieren",
+            "titel": "Pause an/aus mit Hinweistext; POST /v1/profile/{id}/auftraege antwortet dann 503.",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/betrieb/pause",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/betrieb/pause",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "pausenstatus",
+            "titel": "Öffentlicher Status für Webseiten und Agenten (Hinweisband).",
+            "rolle": "oeffentlich",
+            "methode": "GET",
+            "pfad": "/v1/betrieb/pause",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/betrieb/pause",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "auskunft",
+        "datei": "datenschutz.arazzo.yaml",
+        "titel": "Auskunft (Art. 15)",
+        "beschreibung": "Mit Schlüssel liefert GET /v1/profile alles, was zum Profil gespeichert ist (außer Audit und Auftragsverlauf im Detail).",
+        "schritte": [
+          {
+            "stepId": "selbstauskunft",
+            "titel": "Selbstauskunft des Inhabers.",
+            "rolle": "einreicher",
+            "methode": "GET",
+            "pfad": "/v1/profile/{profil_id}",
+            "operationId": "profilLesen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "anfrageOhneSchluessel",
+            "titel": "Datenschutzanfrage (Auskunft, Berichtigung, Löschung, Rücknahme) mit Frist; heute Mail an datenschutz@.",
+            "rolle": "oeffentlich",
+            "methode": "POST",
+            "pfad": "/v1/datenschutz/anfragen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/datenschutz/anfragen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "adminSuche",
+            "titel": "Betreiber stellt Auskunft zusammen (auch Anfragen, Aufträge, Audit-Bezug).",
+            "rolle": "admin",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/admin/profile/{profil_id}/auskunft",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefer/admin/profile/{profil_id}/auskunft",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "pruefregeln",
+        "datei": "steuerung.arazzo.yaml",
+        "titel": "Prüfregeln, Prüfwege und Schwellen",
+        "beschreibung": "Feste Listen im Code (PRUEFWEGE, Laufzeiten, Gründe, Schwellen). Lesen per API, Ändern nur per Deploy (H2).",
+        "schritte": [
+          {
+            "stepId": "lesen",
+            "titel": "Aktuelle Prüfwege/Vorlagen lesen.",
+            "rolle": "pruefer",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/vorlagen",
+            "operationId": "prueferVorlagen",
+            "luecke": false,
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "versioniert",
+            "titel": "Öffentliche, versionierte Prüfregeln für Empfänger und Agenten (was bedeutet welcher Prüfweg).",
+            "rolle": "oeffentlich",
+            "methode": "GET",
+            "pfad": "/v1/pruefregeln",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefregeln",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "supportanfrage",
+        "datei": "support-einspruch.arazzo.yaml",
+        "titel": "Supportanfrage (Stufe 1, P22)",
+        "beschreibung": "Antwort binnen 2 Werktagen; später KI-Antwortentwurf (H1), der nie selbst Daten ändert.",
+        "schritte": [
+          {
+            "stepId": "anlegen",
+            "titel": "Anfrage ohne Mail stellen (optional mit Profil-Bezug).",
+            "rolle": "oeffentlich",
+            "methode": "POST",
+            "pfad": "/v1/support/anfragen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/support/anfragen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "faelle",
+            "titel": "Fallliste mit Frist (Support, Einspruch, Missbrauch, Datenschutz, Zahlungsstreit).",
+            "rolle": "admin",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/admin/faelle",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefer/admin/faelle",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "antworten",
+            "titel": "Antwort/Entwurf freigeben (H1).",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/faelle/{fall_id}/antworten",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/faelle/{fall_id}/antworten",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "missbrauch",
+        "datei": "support-einspruch.arazzo.yaml",
+        "titel": "Missbrauchsmeldung (P18)",
+        "beschreibung": "Erstreaktion 2 Werktage; Profil sperren oder Bericht widerrufen (H2).",
+        "schritte": [
+          {
+            "stepId": "melden",
+            "titel": "Meldung (abuse) zu Profil/Link/Bericht.",
+            "rolle": "oeffentlich",
+            "methode": "POST",
+            "pfad": "/v1/meldungen",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/meldungen",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "profilSperren",
+            "titel": "Profil sperren (Links und Bearbeitung aus).",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/profile/{profil_id}/sperren",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/profile/{profil_id}/sperren",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "widerrufen",
+            "titel": "Bei Bedarf Bericht widerrufen (widerruf.arazzo.yaml#widerrufFreierWeg).",
+            "rolle": "admin",
+            "operationId": null,
+            "luecke": false,
+            "ausgeblendet": true
+          }
+        ]
+      },
+      {
+        "workflowId": "marketing",
+        "datei": "vertrieb.arazzo.yaml",
+        "titel": "Marketing (9.1)",
+        "beschreibung": "Geteilte Links, llms.txt, Skills, Inhaltsseiten, Demo-Videos. Keine API nötig außer Lesezugriff für Agenten.",
+        "schritte": [
+          {
+            "stepId": "dienstInfo",
+            "titel": "Agenten finden die API (Doku-Verweis llms.txt unter /).",
+            "rolle": "oeffentlich",
+            "operationId": "status",
+            "luecke": false,
+            "ausgeblendet": true
+          },
+          {
+            "stepId": "mcpLesen",
+            "titel": "Nur lesender MCP-Server (Bericht prüfen, Widerrufsliste lesen), eingetragen in Verzeichnisse.",
+            "rolle": "oeffentlich",
+            "methode": "GET",
+            "pfad": "/v1/mcp",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/mcp",
+            "ausgeblendet": false
+          }
+        ]
+      },
+      {
+        "workflowId": "widerrufslisteAktualisieren",
+        "datei": "widerruf.arazzo.yaml",
+        "titel": "Widerrufsliste aktualisieren und veröffentlichen (P13/P14)",
+        "beschreibung": "Heute: Kennung, Prüfsumme, Datum, Grund von Hand in widerruf_eingabe.json, node widerruf_signieren.mjs (Format abgeklopft-widerruf/2, gültig 31 Tage), Webseite veröffentlichen (veroeffentlichen.ps1, H2). Frist 48 h nach Entscheidung.",
+        "schritte": [
+          {
+            "stepId": "entwurf",
+            "titel": "Alle Widerrufe aus dem Audit seit der letzten Liste als fertige Eingabe (ersetzt das Abtippen in widerruf_eingabe.json).",
+            "rolle": "admin",
+            "methode": "GET",
+            "pfad": "/v1/pruefer/admin/widerrufsliste/entwurf",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/pruefer/admin/widerrufsliste/entwurf",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "signierenUndVeroeffentlichen",
+            "titel": "Signierte Liste hochladen bzw.",
+            "rolle": "admin",
+            "methode": "POST",
+            "pfad": "/v1/pruefer/admin/widerrufsliste",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "POST /v1/pruefer/admin/widerrufsliste",
+            "ausgeblendet": false
+          },
+          {
+            "stepId": "pruefen",
+            "titel": "Aktuelle Liste mit Restgültigkeit lesen (Alarm < 7 Tage).",
+            "rolle": "oeffentlich",
+            "methode": "GET",
+            "pfad": "/v1/widerrufsliste",
+            "operationId": null,
+            "luecke": true,
+            "gewuenscht": "GET /v1/widerrufsliste",
+            "ausgeblendet": false
+          }
+        ]
+      }
+    ]
+  }
+}

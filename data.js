@@ -5,9 +5,9 @@
 // Stufen: 1 = Eigene Angabe · 2 = Beleg geprüft · 3 = Von Dritten bestätigt
 // kurz = Wort im Siegel (Symbol kommt aus style.css), code = Schlüssel für Maschinen (JSON, llms.txt)
 window.STUFEN = {
-  1: { name: "Eigene Angabe", kurz: "Angabe", siegel: "Eingereicht", titel: "Nichts geprüft", code: "S1", text: "Angabe der Person mit eigenen Links, noch nicht geprüft." },
+  1: { name: "Eigene Angabe", kurz: "Eingereicht", siegel: "Eingereicht", titel: "Nichts geprüft", code: "S1", text: "Angabe der Person mit eigenen Links, noch nicht geprüft." },
   2: { name: "Beleg geprüft", kurz: "Geprüft", siegel: "Geprüft", titel: "Beleg geprüft", code: "S2", text: "Urkunde, Store-Eintrag, Repository oder Aussteller wurde geprüft und abgeglichen." },
-  3: { name: "Von Dritten bestätigt", kurz: "Bestätigt", siegel: "Abgenommen", titel: "Vom Auftraggeber bestätigt", code: "S3", text: "Auftraggeber, Vorgesetzte oder ein Fachgutachter bestätigen das Ergebnis." }
+  3: { name: "Von Dritten bestätigt", kurz: "Abgenommen", siegel: "Abgenommen", titel: "Von Dritten bestätigt", code: "S3", text: "Auftraggeber, Vorgesetzte oder eine Fachperson bestätigen das Ergebnis." }
 };
 
 // Wie ein Eintrag geprüft werden kann
@@ -15,17 +15,17 @@ window.PRUEFWEGE = {
   inhaberschaft: { name: "Inhaberschaft", text: "Nachweis, dass Store-Konto, Domain oder Repository der Person gehört.", aufwand: "automatisch" },
   aussteller: { name: "Abgleich beim Aussteller", text: "Urkunde eingesehen und beim Aussteller (Hochschule, Zertifizierer) abgeglichen.", aufwand: "wenige Minuten" },
   auftraggeber: { name: "Bestätigung durch Auftraggeber", text: "Frühere Auftraggeber oder Vorgesetzte bestätigen das Ergebnis über einen Prüflink.", aufwand: "fast keiner" },
-  fachgespraech: { name: "Fachgespräch", text: "45 Minuten per Video mit einem unabhängigen Gutachter nach festem Raster.", aufwand: "hoch" },
+  fachgespraech: { name: "Fachgespräch", text: "45 Minuten per Video mit einer unabhängigen prüfenden Person nach festem Raster.", aufwand: "hoch" },
   // Nur für KI-Agenten
   betreiber: { name: "Betreiber geprüft", text: "Wer den Agenten betreibt und haftet, ist geprüft (Register, Impressum, Domain) und hält den Schlüssel des Agenten.", aufwand: "wenige Minuten" },
-  probeaufgabe: { name: "Probeaufgabe", text: "Der Agent löst unbekannte Aufgaben aus einem festen Satz, ein unabhängiger Gutachter wertet nach Raster aus. Gilt für die geprüfte Version.", aufwand: "mittel" },
+  probeaufgabe: { name: "Probeaufgabe", text: "Der Agent löst unbekannte Aufgaben aus einem festen Satz, eine unabhängige prüfende Person wertet nach Raster aus. Gilt für die geprüfte Version.", aufwand: "mittel" },
   // Nur für Skill-Sätze (Kategorie Skill-Satz, KI-Agenten): Bericht Version 4, gilt nur für den geprüften Hash
-  referenzlauf: { name: "Referenzlauf mit Auswertung durch den Prüfer", text: "Der Prüfer lässt die Referenzfälle mit dem gemeldeten Skill-Satz laufen und wertet das Ergebnis aus. Das Siegel gilt nur für genau diesen Skill-Satz (Hash) und diese Referenzfälle.", aufwand: "hoch" },
-  referenzlauf_abnahme: { name: "Referenzlauf mit Abnahme", text: "Wie der Referenzlauf, zusätzlich bestätigt ein Abnehmer den Skill-Satz mit seinem Hash (mindestens 59 geheime Fälle).", aufwand: "hoch" },
+  referenzlauf: { name: "Referenzlauf mit Auswertung durch den Prüfer", text: "Die prüfende Person lässt die Referenzfälle mit dem gemeldeten Skill-Satz laufen und wertet das Ergebnis aus. Das Siegel gilt nur für genau diesen Skill-Satz (Hash) und diese Referenzfälle.", aufwand: "hoch" },
+  referenzlauf_abnahme: { name: "Referenzlauf mit Abnahme", text: "Wie der Referenzlauf, zusätzlich bestätigt eine abnehmende Person den Skill-Satz mit seinem Hash (mindestens 59 geheime Fälle).", aufwand: "hoch" },
   // Nur für Prozesse (Kategorie Prozess und Teile vom Typ prozess)
   prozess_dokumentation: { name: "Verfahrensdokument gegen Beobachtung", text: "Das Verfahrensdokument wird gegen die tatsächliche Arbeitsweise im Beobachtungszeitraum abgeglichen.", aufwand: "mittel" },
-  prozess_stichprobe: { name: "Stichprobe aus Prozessprotokollen", text: "Ein Prüfer zieht eine Stichprobe aus Protokollen und Vorgängen und gleicht sie mit dem Verfahrensdokument ab.", aufwand: "mittel" },
-  prozess_bestaetigung: { name: "Bestätigung durch Prozessverantwortliche", text: "Prozessverantwortliche oder Abnehmer des Ergebnisses bestätigen die Anwendung, der Prüfer sichtet das Verfahren.", aufwand: "gering" }
+  prozess_stichprobe: { name: "Stichprobe aus Prozessprotokollen", text: "Eine prüfende Person zieht eine Stichprobe aus Protokollen und Vorgängen und gleicht sie mit dem Verfahrensdokument ab.", aufwand: "mittel" },
+  prozess_bestaetigung: { name: "Bestätigung durch Prozessverantwortliche", text: "Prozessverantwortliche oder Abnehmer/-innen des Ergebnisses bestätigen die Anwendung, die prüfende Person sichtet das Verfahren.", aufwand: "gering" }
 };
 window.WEG_JE_KATEGORIE = { Erfahrung: "auftraggeber", Abschluss: "aussteller", Zertifikat: "aussteller", Produkt: "inhaberschaft", Dienstleistung: "auftraggeber", Identität: "betreiber", Fähigkeit: "probeaufgabe", Projekt: "inhaberschaft", Prozess: "prozess_dokumentation", "Skill-Satz": "referenzlauf" };
 

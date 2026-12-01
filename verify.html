@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Attestation prüfen · abgeklopft.de</title>
-<link rel="stylesheet" href="style.css?v=aaa6c85d">
+<title>Prüfbericht prüfen · abgeklopft.de</title>
+<link rel="stylesheet" href="style.css?v=e95acf3a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
@@ -16,32 +16,37 @@
 </div></header>
 <nav class="reiter wrap" aria-label="Bereiche von Abnehmen"><a href="abnehmer.html">Link erhalten</a><a href="verify.html" aria-current="page">Bericht nachprüfen</a></nav>
 <main id="inhalt" tabindex="-1" class="wrap">
-  <h1>Stufen lesen und Urkunden prüfen</h1>
+  <h1>Stufen lesen und Prüfberichte prüfen</h1>
   <h2 class="stufen-h2">Die drei Stufen</h2>
   <div class="grid m-4-0-2">
-    <div class="card"><span class="badge b1">Eingereicht</span><h3>Nichts geprüft</h3><p>Nicht geprüft. Die Links führen zu dem, was die Person selbst zeigt.</p></div>
-    <div class="card"><span class="badge b2">Geprüft</span><h3>Beleg geprüft</h3><p>Eine Angabe ist am Beleg oder am Ergebnis selbst nachgeprüft, zum Beispiel Inhaberschaft, Urkunde, Funktions- oder Wirkungsweise. Was geprüft wurde, wer geprüft hat und wann, steht am Eintrag.</p></div>
-    <div class="card"><span class="badge b3">Abgenommen</span><h3>Vom Auftraggeber bestätigt</h3><p>Der damalige Auftraggeber hat das Ergebnis bestätigt, und der Prüfer hat die Antwort geprüft. Bis dahin steht sie nur als „Bestätigung erhalten – noch nicht geprüft“ am Eintrag.</p><p>Das heißt nicht, dass Sie als Empfänger des Links zugestimmt haben.</p></div>
+    <div class="card"><span class="badge b1">Eingereicht</span><h3>Eigene Angabe</h3><p>Nicht geprüft. Die Links führen zu dem, was die Person selbst zeigt.</p></div>
+    <div class="card"><span class="badge b2">Geprüft</span><h3>Beleg geprüft</h3><p>Eine Angabe ist am Beleg oder am Ergebnis selbst nachgeprüft, zum Beispiel Inhaberschaft, Urkunde, Funktions- oder Wirkungsweise. Was geprüft wurde, der Prüfweg, der Aussteller und das Datum stehen am Eintrag.</p></div>
+    <div class="card"><span class="badge b3">Abgenommen</span><h3>Von Dritten bestätigt</h3><p>Der damalige Auftraggeber hat das Ergebnis bestätigt, und die prüfende Person hat die Antwort geprüft. Bis dahin steht sie nur als „Bestätigung erhalten – noch nicht geprüft“ am Eintrag.</p><p>Das heißt nicht, dass Sie als Empfänger des Links zugestimmt haben.</p><p>Bei Skill-Sätzen kommt eine Betriebsbestätigung dazu: Die abnehmende Person erklärt, dass der Skill-Stand in ihrer Betriebsumgebung im genannten Zeitraum wie beschrieben funktioniert hat. Das ist ihre Angabe; abgeklopft.de prüft sie nicht selbst.</p></div>
   </div>
 
+  <section id="v-intern">
+    <h2>Interner Bericht eines Unternehmens</h2>
+    <p class="sub">Trägt ein Bericht das Siegel „Intern geprüft“, hat das Unternehmen selbst geprüft (Pilotbetrieb, nur mit Testmandant). Das ist keine unabhängige Prüfung und nicht dasselbe wie „Geprüft“ oder „Abgenommen“; höchstens Stufe 2. Das Zertifikat bestätigt nur, wer signiert hat, nicht, dass die Aussage stimmt. Die Zeile „Nicht geprüft“ hat bei internen Berichten fünf Zeilen, die letzte nennt, dass die Prüfer/-innen zum Unternehmen gehören. Sind Eigentümer, Prüfer oder Freigeber dieselbe Person, steht das darunter. Die Seite rechnet den Bericht offline nach; Skill-Dateien und Referenzdaten des Unternehmens bekommt sie nie zu sehen.</p>
+  </section>
+
   <section>
-    <h2>Urkunde prüfen</h2>
-    <p class="sub">Die Seite berechnet die Prüfsumme einer Urkunde neu, prüft die Signatur und sucht die Urkunde im Register. „Beispiel prüfen“ zeigt den Ablauf an einem Beispielbericht. Eine eigene Urkunde fügen Sie in der technischen Ansicht ein.</p>
+    <h2>Prüfbericht prüfen</h2>
+    <p class="sub">Die Seite berechnet die Prüfsumme eines Prüfberichts neu, prüft die Signatur und sucht den Prüfbericht im Register. „Beispiel prüfen“ zeigt den Ablauf an einem Beispielbericht. Einen eigenen Prüfbericht fügen Sie in der technischen Ansicht ein.</p>
     <div class="row"><button class="btn" id="pruef" type="button">Prüfen</button><button class="btn ghost" id="beispiel" type="button">Beispiel prüfen</button></div>
     <details class="technik mt-4" id="technik"><summary class="meta zeiger">Technische Ansicht (für KI-Agenten)</summary>
-      <label for="json">Urkunde (JSON)</label>
+      <label for="json">Prüfbericht (JSON)</label>
       <textarea id="json" placeholder='{"inhalt":{…},"pruefsumme":"…"}'></textarea>
       <div class="row"><button class="btn ghost" id="manip" type="button">Test: Inhalt verfälschen</button><button class="btn ghost" id="faelsch" type="button">Test: Fälschung mit neu berechneter Prüfsumme</button><button class="btn ghost" id="widtest" type="button">Test: widerrufener Bericht</button></div>
     </details>
     <div id="erg" role="status" aria-live="polite"></div>
-    <h3 class="mt-6">Zugelassene Prüfer (Schlüssel)</h3>
+    <h3 class="mt-6">Zugelassene Prüfer/-innen (Schlüssel)</h3>
     <div id="schl"></div>
     <h3 class="mt-6">Register in diesem Browser</h3>
     <div id="reg"></div>
   </section>
 </main>
-<footer><div class="wrap"><p class="fuss-text">Signatur mit Ed25519 (Ersatz ECDSA P-256). Produktiv: private Schlüssel nur auf dem Server, öffentliche Prüferliste und Widerruf über das Register.</p><ul class="fuss"><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div></footer>
-<script src="data.js?v=624333d1"></script><script src="app.js?v=e892d704"></script>
+<footer><div class="wrap"><p class="fuss-text">Signatur mit Ed25519 (Ersatz ECDSA P-256). Produktiv: private Schlüssel nur auf dem Server, öffentliche Liste der Prüfer/-innen und Widerruf über das Register.</p><ul class="fuss"><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div></footer>
+<script src="data.js?v=b32995e9"></script><script src="app.js?v=1c6f8b1d"></script>
 <script>
 const $ = id => document.getElementById(id);
 const PA_SVG = `<svg class="pa" viewBox="0 0 84 70" role="img" aria-label="Karte geprüft: Haken"><rect class="pa-karte" x="2" y="8" width="64" height="52" rx="7"/><g class="pa-zeilen"><line x1="12" y1="24" x2="42" y2="24"/><line x1="12" y1="34" x2="42" y2="34"/><line x1="12" y1="44" x2="54" y2="44"/></g><rect class="pa-schimmer" x="4" y="9" width="60" height="8" rx="3"/><g class="pa-siegel"><circle class="pa-ring" cx="62" cy="16" r="15"/><circle class="pa-ok" cx="62" cy="16" r="12"/><polyline class="pa-haken" points="55,16 60,21 69,10"/></g></svg>`;
@@ -51,7 +56,10 @@ const PA_SVG = `<svg class="pa" viewBox="0 0 84 70" role="img" aria-label="Karte
 const WURZEL_ANKER = [];
 const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, HEX64 = /^[0-9a-f]{64}$/, KENNUNG = /^AK-[0-9A-F]{4}-[0-9A-F]{4}$/, DATUM = /^\d{4}-\d{2}-\d{2}$/;
 const GRUENDE = ["auf_wunsch", "fehler", "schluessel"], TAG = 86400000;
-const RANG = ["format_nicht_zulaessig", "teile_ungueltig", "teile_zyklus", "pruefobjekt_fehlt", "pruefobjekt_unvollstaendig", "pruefobjekt_zu_gross", "teil_zuordnung_falsch", "manifest_weicht_ab", "veraendert", "signatur_ungueltig", "nicht_signiert", "unbekannter_schluessel", "schluessel_gesperrt", "widerrufen", "schluessel_nicht_gueltig", "profil_weicht_ab"];
+const RANG = ["format_nicht_zulaessig", "mandant_block_in_v4", "betrieb_feld_in_v4", "betrieb_bericht_unzulaessig", "betrieb_feld_unbekannt", "betrieb_feld_ungueltig", "betrieb_antwort_unzulaessig", "betrieb_bestaetigung_fehlt", "betrieb_hash_weicht_ab", "betrieb_zeitraum_unzulaessig", "betrieb_ausschluss_abweichend", "mandant_block_fehlt", "mandant_feld_unbekannt", "mandant_feld_ungueltig", "mandant_herkunft_unzulaessig", "mandant_stufe_zu_hoch", "mandant_selbstpruefung_falsch", "mandant_ausschluss_fehlt", "mandant_stichprobe_zu_klein", "mandant_gegenzeichnung_bindung",
+  "teile_ungueltig", "teile_zyklus", "pruefobjekt_fehlt", "pruefobjekt_unvollstaendig", "pruefobjekt_zu_gross", "teil_zuordnung_falsch", "manifest_weicht_ab", "veraendert", "signatur_ungueltig", "nicht_signiert", "mandant_signierer_unzulaessig", "unbekannter_schluessel",
+  "mandant_zertifikat_fehlt", "mandant_zertifikat_wurzel_unbekannt", "mandant_zertifikat_ungueltig", "mandant_kid_passt_nicht", "mandant_id_weicht_ab", "mandant_zertifikat_noch_nicht_gueltig", "mandant_zertifikat_abgelaufen", "mandant_schluessel_gesperrt",
+  "schluessel_gesperrt", "widerrufen", "schluessel_nicht_gueltig", "profil_weicht_ab"];
 const WIDERRUF_GRUND = { auf_wunsch: "auf Wunsch der Person", fehler: "wegen eines Fehlers im Bericht", schluessel: "Schlüssel nicht mehr vertrauenswürdig" };
 const jetztMs = () => Math.floor(Date.now() / 1000) * 1000;
 function zeit(t) {   // streng JJJJ-MM-TTThh:mm:ssZ, sonst null; Millisekunden
@@ -241,32 +249,36 @@ function ergebnisProbleme(er, faelleGeheim) {
   }
   return p;
 }
-async function version4Pruefen(inhalt, po, manifest, hashAktuell) {
+async function version4Pruefen(inhalt, po, manifest, hashAktuell, v6 = false) {
   const pb = [], warnungen = [], zeilen = [];
   const nein = t => pb.push(["format_nicht_zulaessig", t]), manifestNein = t => pb.push(["manifest_weicht_ab", t]);
   const weg = inhalt.pruefweg, refWeg = Object.hasOwn(REFERENZ_WEGE, weg), stufe = inhalt.stufe;
   const ss = inhalt.skill_satz, rf = inhalt.referenz, er = inhalt.ergebnis;
   const daten = { skill_satz: null, referenz: null, ergebnis: null, manifest: { sha256: null, ni: null, im_profil: manifest !== undefined && manifest !== null, hash_nachgerechnet: null, skills_ordner: null } };
-  if (!istObj(ss)) { nein("Berichtsversion 4 ohne `skill_satz` (Pflichtfeld; Version 4 gibt es nur für Berichte über einen Skill-Satz)"); return { probleme: pb, warnungen, zeilen, daten }; }
+  if (!istObj(ss)) { if (!v6) nein("Berichtsversion 4 ohne `skill_satz` (Pflichtfeld; Version 4 gibt es nur für Berichte über einen Skill-Satz)"); return { probleme: pb, warnungen, zeilen, daten }; }
   for (const t of skillsatzFormProbleme(ss)) nein(t);
-  if (refWeg && (rf === undefined || er === undefined)) nein(`Prüfweg ${weg} verlangt \`referenz\` und \`ergebnis\``);
+  if (v6) { /* Version 6: fehlende Teile meldet R27 (E27) */ }
+  else if (refWeg && (rf === undefined || er === undefined)) nein(`Prüfweg ${weg} verlangt \`referenz\` und \`ergebnis\``);
   else if (er !== undefined && rf === undefined) nein("`ergebnis` ohne `referenz`");
   if (rf !== undefined) for (const t of referenzProbleme(rf)) nein(t);
   if (er !== undefined) for (const t of ergebnisProbleme(er, istObj(rf) ? rf.faelle_geheim : NaN)) nein(t);
-  if (refWeg && stufe !== REFERENZ_WEGE[weg]) nein(`Prüfweg ${weg} gehört zu S${REFERENZ_WEGE[weg]}, der Bericht trägt ${JSON.stringify(stufe)}`);
+  if (!v6 && refWeg && stufe !== REFERENZ_WEGE[weg]) nein(`Prüfweg ${weg} gehört zu S${REFERENZ_WEGE[weg]}, der Bericht trägt ${JSON.stringify(stufe)}`);
   // Stufe passt zur Schwelle (nur wenn Form und Stimmigkeit in Ordnung sind, sonst gäbe es Folgefehler)
-  if (!pb.length && er !== undefined && (stufe === 2 || stufe === 3)) {
+  if (!pb.length && er !== undefined && istObj(rf) && istObj(er) && (stufe === 2 || stufe === 3)) {
     if (er.bestanden !== true) nein(`S${stufe} bei ergebnis.bestanden = false`);
     if (er.kritische_fehler !== 0) nein(`S${stufe} bei ${er.kritische_fehler} kritischen Fehlern`);
     if (!(rf.faelle_geheim >= 30)) nein(`S${stufe} mit nur ${rf.faelle_geheim} geheimen Fällen (mindestens 30)`);
     if (!(er.trefferquote >= 0.9)) nein(`S${stufe} bei Trefferquote ${er.trefferquote} (mindestens 0,90)`);
     if (stufe === 3) {
       if (!(rf.faelle_geheim >= 59)) nein(`S3 mit nur ${rf.faelle_geheim} geheimen Fällen (mindestens 59)`);
-      if (!(Array.isArray(inhalt.bestaetigungen) && inhalt.bestaetigungen.length)) nein("S3 ohne Bestätigung des Abnehmers im Bericht");
+      if (!v6 && !(Array.isArray(inhalt.bestaetigungen) && inhalt.bestaetigungen.length)) nein("S3 ohne Bestätigung des Abnehmers im Bericht");
     }
   }
   // Standardausschlüsse (Konzept 6.2) vorn in nicht_geprueft
-  if (refWeg && po) {
+  if (v6 && po) {
+    const ng = po.nicht_geprueft || [];
+    STANDARD_AUSSCHLUSS_V6.forEach((t, i) => { if (ng[i] !== t) pb.push(["betrieb_ausschluss_abweichend", `pruefobjekt.nicht_geprueft: Standardausschluss ${i + 1} (Version 6) fehlt oder steht nicht an Stelle ${i + 1} („${sauber(t, 50)}“)`]); });
+  } else if (refWeg && po) {
     const ng = po.nicht_geprueft || [];
     STANDARD_AUSSCHLUSS_V4.forEach((t, i) => { if (ng[i] !== t) nein(`pruefobjekt.nicht_geprueft: Standardausschluss ${i + 1} fehlt oder steht nicht an Stelle ${i + 1} („${sauber(t, 50)}“)`); });
   }
@@ -274,12 +286,13 @@ async function version4Pruefen(inhalt, po, manifest, hashAktuell) {
   const hss = HEX64.test(String(ss.manifest_sha256)) ? ss.manifest_sha256 : null;
   daten.manifest.sha256 = hss; if (hss) daten.manifest.ni = niUri(hss);
   // Bestätigungen des Abnehmers (V4 Schritt 2): bei referenzlauf_abnahme Pflicht, sonst wenn vorhanden; sie müssen sich auf denselben Hash beziehen
-  if (hss && Array.isArray(inhalt.bestaetigungen)) inhalt.bestaetigungen.forEach((b, i) => {
+  if (!v6 && hss && Array.isArray(inhalt.bestaetigungen)) inhalt.bestaetigungen.forEach((b, i) => {
     const h = istObj(b) ? b.manifest_sha256 : undefined;
     if (h === undefined ? weg === "referenzlauf_abnahme" : h !== hss) manifestNein(`bestaetigungen[${i}].manifest_sha256 ${h === undefined ? "fehlt" : "passt nicht zu skill_satz.manifest_sha256"}: Die Bestätigung gilt nur für ihren Hash`);
   });
   if (manifest === undefined || manifest === null) {
-    warnungen.push("Das Manifest steht nicht in dem eingefügten Text („angabe_der_person.agent.skill_satz“): der Hash des Skill-Satzes wurde nicht nachgerechnet");
+    if (v6) manifestNein("Das Manifest steht nicht in dem eingefügten Text („angabe_der_person.agent.skill_satz“): bei Version 6 ist das ein Fehler, weil sonst nirgends nachprüfbar ist, für welchen Hash die Bestätigung gilt");
+    else warnungen.push("Das Manifest steht nicht in dem eingefügten Text („angabe_der_person.agent.skill_satz“): der Hash des Skill-Satzes wurde nicht nachgerechnet");
   } else {
     const mp = manifestProbleme(manifest);
     if (mp.length) manifestNein("Das Manifest im Profil ist unzulässig: " + mp.slice(0, 3).join("; "));
@@ -303,8 +316,8 @@ async function version4Pruefen(inhalt, po, manifest, hashAktuell) {
     daten.skill_satz = ss; daten.referenz = rf ?? null; daten.ergebnis = er ?? null;
     if (er !== undefined && istObj(rf)) {
       zeilen.push(`Referenzlauf: ${er.faelle_bestanden} von ${er.faelle_ausgefuehrt} Fällen bestanden (geheim ${rf.faelle_geheim}, öffentlich ${rf.faelle_oeffentlich}), Trefferquote ${pro100(er.trefferquote)} % (mit 95 % Sicherheit mindestens ${pro100(er.untergrenze_95)} %), kritische Fehler ${er.kritische_fehler}, ${er.laeufe_n} Läufe je Fall`);
-      zeilen.push(`Referenzsatz ${sauber(rf.satz_id, 60)}  ·  Auswertung: Prüfskript mit Prüfer${er.rubrik_ki_beteiligt ? ", KI-Richter beteiligt" : ""}  ·  Das Siegel gilt nur für diesen Skill-Satz und diese Referenzfälle, nicht für den Agenten im Betrieb`);
-      if (refWeg) zeilen.push(`Siegel: ${stufe === 3 ? "Abgenommen (S3)" : "Geprüft (S2)"}, Zusatzzeile „Referenzlauf“`);
+      zeilen.push(`Referenzsatz ${sauber(rf.satz_id, 60)}  ·  Auswertung: Prüfskript mit Prüfer${er.rubrik_ki_beteiligt ? ", KI-Richter beteiligt" : ""}${v6 ? "" : "  ·  Das Siegel gilt nur für diesen Skill-Satz und diese Referenzfälle, nicht für den Agenten im Betrieb"}`);
+      if (refWeg && !v6) zeilen.push(`Siegel: ${stufe === 3 ? "Abgenommen (S3)" : "Geprüft (S2)"}, Zusatzzeile „Referenzlauf“`);
     }
   }
   return { probleme: pb, warnungen, zeilen, daten };
@@ -392,20 +405,448 @@ async function zertifikatPruefen(k, ctx) {
   return null;
 }
 
+// ===== Berichtsversion 5: Mandantenbericht (Mandant_Spezifikation_V5.md, Regeln R1 bis R20). Gleiche Ergebnisse und Statusnamen wie scripts/pruefen.mjs. =====
+const AUSSCHLUSS5 = "Die Prüfer gehören zum Unternehmen; Referenzdaten und Läufe wurden von abgeklopft.de nicht gesehen.";
+const V5_KUERZEL = /^[A-Za-z0-9][A-Za-z0-9._-]{1,19}$/, V5_MANDANT_ID = /^[a-z0-9][a-z0-9-]{2,31}$/, V5_MKID = /^M-[0-9A-F]{8}$/, V5_COMMIT = /^[0-9a-f]{7,64}$/;
+const V5_TOP = ["aussteller", "version", "subjekt", "person", "profil", "eintrag", "art", "anspruch", "belege", "pruefweg", "stufe", "ausgestellt", "gueltigBis", "pruefobjekt", "pruefer_art", "betreiber", "agent_version", "skill_satz", "mandant"];
+const V5_SS = ["manifest_sha256", "format", "agent_version", "modell", "dateien_anzahl", "runner_sha256"];
+const V5_RF = ["satz_id", "klasse_anzahl", "oeffentlich_sha256", "geheim_commitment_sha256", "vergleichsregeln_sha256", "faelle_oeffentlich", "faelle_geheim"];
+const V5_ER = ["laeufe_n", "faelle_ausgefuehrt", "faelle_bestanden", "faelle_stabil", "trefferquote", "untergrenze_95", "je_klasse", "fehlerklassen", "kritische_fehler", "kritische_faelle", "streuung", "quote_je_lauf", "rubrik_offen", "schwelle", "bestanden", "ausfuehrung", "auswertung", "rubrik_ki_beteiligt", "lauf_protokoll_sha256"];
+const V5_PO = ["gegenstand", "version_stand", "umfang_geprueft", "nicht_geprueft", "methode"];
+const V5_ZERT = ["format", "aussteller", "kid", "pub", "mandant_id", "name", "ab", "bis", "wurzel_kid", "wert"];
+const V5_ZERT_MAX_TAGE = 366;
+// ===== Berichtsversion 6: Betriebsbestätigung (Betriebsbestaetigung_Spezifikation_V6.md, Regeln R21 bis R33, Fehlercodes E20 bis E28). Gleiche Ergebnisse, Codes und Kurztexte wie scripts/pruefen.mjs. =====
+// Standardausschlüsse der Version 6: Zeile 3 ersetzt die V4-Zeile 3 (Falko 2026-11-26 freigegeben). Die V4-Konstante oben bleibt unverändert.
+const STANDARD_AUSSCHLUSS_V6 = [
+  "Verhalten außerhalb der Referenzdaten (andere Eingaben, andere Aufgaben, andere Sprachen oder Formate)",
+  "Verhalten mit anderen Skills, anderem Modellstand oder anderer Konfiguration als im Manifest",
+  "Betrieb außerhalb der bestätigten Umgebung und des bestätigten Einsatzzeitraums sowie Verhalten mit anderem Gedächtnisinhalt",
+  "Sicherheit gegen gezielte Angriffe, soweit nicht durch die Fälle der Klasse Fehlfall abgedeckt"];
+const V6_TOP = ["aussteller", "version", "subjekt", "person", "profil", "eintrag", "art", "anspruch", "belege", "pruefweg", "stufe", "ausgestellt", "gueltigBis", "pruefobjekt", "pruefer_art", "betreiber", "agent_version", "skill_satz", "referenz", "ergebnis", "bestaetigungen"];
+const V6_BEST = ["name", "rolle", "firma", "antwort", "von", "verantwortlich", "datum", "kommentar", "manifest_sha256", "betrieb"];
+const V6_BETRIEB = ["umgebung", "von", "bis", "umfang"];
+const V6_KURZTEXT = {   // freigegebener Wortlaut (Falko 2026-11-26); <…> setzt das Programm ein
+  betrieb_feld_in_v4: "Betriebsangaben gibt es erst ab Berichtsversion 6. Dieser Bericht hat Version <n>.",   // E20
+  betrieb_feld_unbekannt: "Unbekanntes Feld: <Pfad>. Version 6 lässt keine Zusatzfelder zu.",   // E21
+  betrieb_feld_ungueltig: "Pflichtangabe fehlt oder ist ungültig: <Feld>.",   // E22
+  betrieb_zeitraum_unzulaessig: "Der Einsatzzeitraum ist unzulässig: <Grund>.",   // E23
+  betrieb_bestaetigung_fehlt: "Für „Abgenommen“ fehlt die Betriebsbestätigung der Abnehmerin mit der Antwort „ja“.",   // E24
+  betrieb_hash_weicht_ab: "Die Bestätigung bezieht sich auf einen anderen Skill-Satz als dieser Bericht.",   // E25
+  betrieb_antwort_unzulaessig: "Im Bericht sind nur die Antworten „ja“ und „teilweise“ zulässig.",   // E26
+  betrieb_bericht_unzulaessig: "Berichtsversion 6 gibt es nur für die Abnahme eines Skill-Satzes (Stufe 3, Prüfweg „referenzlauf_abnahme“).",   // E27
+  betrieb_ausschluss_abweichend: "Die festen Ausschlüsse der Version 6 fehlen oder weichen vom vorgeschriebenen Wortlaut ab.",   // E28
+};
+const v6Kurz = (code, t, p) => {
+  if (p === undefined) p = code === "betrieb_feld_unbekannt" ? (/^Unbekanntes Feld (\S+)/.exec(t) || [])[1] ?? t.split(" ")[0] : t.split(" ")[0].replace(/`/g, "");
+  return V6_KURZTEXT[code].replace(/<[^>]*>/, p ?? "");
+};
+const V6_NR = { betrieb_feld_in_v4: "E20", betrieb_feld_unbekannt: "E21", betrieb_feld_ungueltig: "E22", betrieb_zeitraum_unzulaessig: "E23", betrieb_bestaetigung_fehlt: "E24", betrieb_hash_weicht_ab: "E25", betrieb_antwort_unzulaessig: "E26", betrieb_bericht_unzulaessig: "E27", betrieb_ausschluss_abweichend: "E28" };
+const V6_FORBIDDEN = /[\x00-\x1f\x7f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2066-\u2069]/, V6_FORBIDDEN_MEHR = /[\x00-\x08\x0b-\x1f\x7f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2066-\u2069]/;
+// Kalendertag JJJJ-MM-TT (ASCII-Ziffern, gültiger Tag) und fortlaufende Tageszahl (UTC, ohne Zeitzone)
+function istTag(t) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof t === "string" ? t : "");
+  if (!m) return false;
+  const j = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1) return false;
+  return d <= [31, (j % 4 === 0 && j % 100 !== 0) || j % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+}
+function tagNr(t) {
+  const [j, m, d] = t.split("-").map(Number), y = m <= 2 ? j - 1 : j, era = Math.floor(y / 400), yoe = y - era * 400;
+  const doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1, doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+  return era * 146097 + doe;
+}
+// Textregel 2.6: Länge in UTF-16-Einheiten, NFC, keine Steuer-/Richtungszeichen, kein Leerraum am Rand. Rückgabe Fehlertext oder null
+function v6TextFehler(v, min, max, mehrzeilig) {
+  if (typeof v !== "string") return "ist kein Text";
+  if (v.length > max) return `ist länger als ${max} Zeichen`;
+  if (v.length < min) return "ist leer";
+  if ((mehrzeilig ? V6_FORBIDDEN_MEHR : V6_FORBIDDEN).test(v)) return "enthält Steuer- oder Richtungszeichen";
+  if (v.normalize("NFC") !== v) return "ist nicht in Unicode-Form NFC";
+  if (v.trim() !== v) return "hat Leerraum am Rand";
+  return null;
+}
+const hex64Streng = h => typeof h === "string" && HEX64.test(h);
+// Prüft die Version-6-Regeln R22 bis R27 und R29 (Whitelist, Felder, Datumsregeln, Hash, Antworten, Berichtsart). Rückgabe { befunde: [[Code, Text, Platzhalter]], warnungen, ja, teilweise }
+function v6Pruefen(b, inhalt, pilot) {
+  const befunde = [], warnungen = [], c = (code, t, p) => befunde.push([code, t, p]);
+  const unb = (o, erlaubt, wo) => { if (istObj(o)) for (const k of Object.keys(o)) if (!erlaubt.includes(k)) c("betrieb_feld_unbekannt", `Unbekanntes Feld ${wo}.${sauber(k, 30)}`); };
+  // R27 Berichtsart
+  if (inhalt.stufe !== 3) c("betrieb_bericht_unzulaessig", `stufe muss 3 sein (Bericht trägt ${JSON.stringify(inhalt.stufe)})`);
+  if (inhalt.pruefweg !== "referenzlauf_abnahme") c("betrieb_bericht_unzulaessig", `pruefweg muss referenzlauf_abnahme sein (Bericht trägt ${JSON.stringify(sauber(inhalt.pruefweg, 40))})`);
+  if (inhalt.art !== "Skill-Satz") c("betrieb_bericht_unzulaessig", "art muss „Skill-Satz“ sein");
+  if (inhalt.subjekt !== "ki-agent") c("betrieb_bericht_unzulaessig", "subjekt muss „ki-agent“ sein");
+  for (const f of ["skill_satz", "referenz", "ergebnis"]) if (!istObj(inhalt[f])) c("betrieb_bericht_unzulaessig", `\`${f}\` fehlt`);
+  if (String(b?.signatur?.kid).startsWith("M-")) c("betrieb_bericht_unzulaessig", "Version 6 darf nicht mit einem Mandantenschlüssel (M-…) signiert sein");
+  // R22 abschließende Whitelist auf allen Ebenen
+  unb(b, ["inhalt", "pruefsumme", "signatur", "vermerk_ohne_signatur"], "bericht");
+  unb(inhalt, pilot ? [...V6_TOP, "beispiel"] : V6_TOP, "inhalt");
+  unb(inhalt.skill_satz, V5_SS, "skill_satz"); unb(inhalt.referenz, V5_RF, "referenz"); unb(inhalt.ergebnis, V5_ER, "ergebnis"); unb(inhalt.pruefobjekt, V5_PO, "pruefobjekt");
+  unb(inhalt.betreiber, ["name", "sitz", "verantwortlich"], "betreiber"); unb(b?.signatur, ["alg", "kid", "pruefer", "pub", "wert"], "signatur");
+  // gueltigBis (R23, wie V5: Kalendertag, nicht vor dem Ausstellungstag, höchstens 365 Tage danach)
+  const aus = zeit(inhalt.ausgestellt) === null ? null : inhalt.ausgestellt.slice(0, 10);
+  if (typeof inhalt.gueltigBis === "string" && DATUM.test(inhalt.gueltigBis) && aus !== null) {
+    if (!istTag(inhalt.gueltigBis) || tagNr(inhalt.gueltigBis) < tagNr(aus) || tagNr(inhalt.gueltigBis) - tagNr(aus) > 365) c("betrieb_feld_ungueltig", "gueltigBis ist kein Kalendertag, liegt vor dem Ausstellungstag oder mehr als 365 Tage danach");
+  }
+  // R23 bis R26 je Eintrag von bestaetigungen
+  const liste = inhalt.bestaetigungen, hss = istObj(inhalt.skill_satz) && hex64Streng(inhalt.skill_satz.manifest_sha256) ? inhalt.skill_satz.manifest_sha256 : null;
+  const ja = [], teilweise = [];
+  if (liste !== undefined && !Array.isArray(liste)) c("betrieb_feld_ungueltig", "`bestaetigungen` ist keine Liste");
+  const arr = Array.isArray(liste) ? liste : [];
+  if (arr.length > 10) c("betrieb_feld_ungueltig", "`bestaetigungen` hat mehr als 10 Einträge");
+  let kandidat = false;
+  arr.forEach((x, i) => {
+    const w = `bestaetigungen[${i}]`;
+    if (!istObj(x)) { c("betrieb_feld_ungueltig", `${w} ist kein Objekt`); return; }
+    let kaputt = false;
+    const u = t => { kaputt = true; c("betrieb_feld_ungueltig", t); };
+    const e21 = t => { kaputt = true; c("betrieb_feld_unbekannt", t); };
+    for (const k of Object.keys(x)) if (!V6_BEST.includes(k)) e21(`Unbekanntes Feld ${w}.${sauber(k, 30)}`);
+    if (x.von === "mensch" && "verantwortlich" in x) e21(`${w}.verantwortlich ist bei von = "mensch" nicht zulässig`);
+    for (const [f, mx] of [["name", 120], ["rolle", 160], ["firma", 160]]) { const t = v6TextFehler(x[f], 1, mx, false); if (t) u(`${w}.${f} ${t}`); }
+    if (x.von !== "mensch" && x.von !== "ki-agent") u(`${w}.von muss „mensch“ oder „ki-agent“ sein`);
+    if (x.von === "ki-agent") { const t = v6TextFehler(x.verantwortlich, 1, 120, false); if (t) u(`${w}.verantwortlich ${t}`); }
+    if (!istTag(x.datum)) u(`${w}.datum ist kein Kalendertag JJJJ-MM-TT`);
+    { const t = v6TextFehler(x.kommentar, 0, 1000, true); if (t) u(`${w}.kommentar ${t}`); }
+    if (!hex64Streng(x.manifest_sha256)) u(`${w}.manifest_sha256 fehlt oder ist kein Hash`);
+    else if (hss !== null && x.manifest_sha256 !== hss) c("betrieb_hash_weicht_ab", `${w}.manifest_sha256 passt nicht zu skill_satz.manifest_sha256: Die Bestätigung gilt nur für ihren Hash`);   // R26
+    if (x.antwort !== "ja" && x.antwort !== "teilweise") c("betrieb_antwort_unzulaessig", `${w}.antwort ${x.antwort === "nein" ? "„nein“" : "unzulässig"}: Nur „ja“ und „teilweise“ stehen im Bericht`);   // R24
+    // betrieb: bei „ja“ Pflicht, bei „teilweise“ alles oder nichts
+    const bt = x.betrieb, hatB = "betrieb" in x;
+    let btOk = false;
+    if (x.antwort === "ja" && !hatB) u(`${w}.betrieb fehlt: Die Antwort „ja“ braucht die vollständigen Betriebsangaben`);
+    if (hatB) {
+      if (!istObj(bt)) u(`${w}.betrieb ist kein Objekt`);
+      else {
+        for (const k of Object.keys(bt)) if (!V6_BETRIEB.includes(k)) e21(`Unbekanntes Feld ${w}.betrieb.${sauber(k, 30)}`);
+        let ok = true;
+        for (const f of ["umgebung", "umfang"]) { const t = v6TextFehler(bt[f], 1, 200, false); if (t) { u(`${w}.betrieb.${f} ${t}`); ok = false; } }
+        for (const f of ["von", "bis"]) if (!istTag(bt[f])) { u(`${w}.betrieb.${f} ist kein Kalendertag JJJJ-MM-TT`); ok = false; }
+        btOk = ok;
+        // R25 Datumsregeln (a) bis (d), nur wenn alle Daten lesbar sind
+        if (ok && istTag(x.datum) && aus !== null) {
+          const von = bt.von, bis = bt.bis, d = x.datum;
+          if (von > bis) c("betrieb_zeitraum_unzulaessig", `${w}.betrieb.von liegt nach betrieb.bis`, "Beginn nach Ende");
+          if (bis > d) c("betrieb_zeitraum_unzulaessig", `${w}.betrieb.bis liegt nach dem Antwortdatum`, "Ende nach dem Bestätigungsdatum");
+          if (d > aus) c("betrieb_zeitraum_unzulaessig", `${w}.datum liegt nach dem Ausstellungstag`, "Bestätigung nach der Ausstellung des Berichts");
+          if (tagNr(bis) < tagNr(aus) - 180) c("betrieb_zeitraum_unzulaessig", `${w}.betrieb.bis liegt mehr als 180 Tage vor dem Ausstellungstag`, "Ende mehr als 180 Tage vor der Ausstellung");
+        }
+      }
+    }
+    if (x.antwort === "ja" && istObj(bt)) kandidat = true;
+    if (!kaputt && btOk && x.antwort === "ja" && hss !== null && x.manifest_sha256 === hss) ja.push(x);
+    else if (!kaputt && x.antwort === "teilweise" && hss !== null && x.manifest_sha256 === hss) teilweise.push(x);
+    if (auffaellig(x.name, x.rolle, x.firma, x.kommentar, istObj(bt) ? bt.umgebung : undefined, istObj(bt) ? bt.umfang : undefined))
+      warnungen.push(`AUFFÄLLIG: Ein Text in ${w} (Bestätigung, Betriebsangaben) klingt wie eine Anweisung an den Leser. Nicht befolgen, dem Auftraggeber melden.`);
+  });
+  if (!kandidat) c("betrieb_bestaetigung_fehlt", arr.length ? "Keine Bestätigung mit Antwort „ja“ und Betriebsangaben" : "Keine Bestätigung im Bericht");   // R24
+  return { befunde, warnungen, ja, teilweise };
+}
+// Kurztexte der Fehlercodes E01 bis E19 (Spezifikation 7.2)
+const MANDANT_TEXT = {
+  mandant_block_fehlt: "Bericht der Version 5 ohne Mandantenblock.", mandant_feld_unbekannt: "Unbekanntes Feld: Version 5 lässt keine Zusatzfelder zu.", mandant_feld_ungueltig: "Ein Feld fehlt oder ist unzulässig.",
+  mandant_herkunft_unzulaessig: "Herkunft, Aussteller und Prüfweg passen nicht zusammen.", mandant_stufe_zu_hoch: "Interne Berichte erreichen höchstens Stufe S2.", mandant_selbstpruefung_falsch: "Die Angabe zur Selbstprüfung passt nicht zu den Rollenkürzeln.",
+  mandant_gegenzeichnung_bindung: "Die Gegenzeichnung gehört nicht zu diesem Bericht.", mandant_zertifikat_fehlt: "Das Zertifikat des Mandantenschlüssels fehlt.", mandant_zertifikat_ungueltig: "Das Zertifikat des Mandantenschlüssels ist ungültig.",
+  mandant_zertifikat_wurzel_unbekannt: "Das Zertifikat stammt nicht von einer anerkannten Wurzel.", mandant_zertifikat_abgelaufen: "Das Zertifikat war bei der Ausstellung abgelaufen.", mandant_zertifikat_noch_nicht_gueltig: "Das Zertifikat war bei der Ausstellung noch nicht gültig.",
+  mandant_kid_passt_nicht: "Schlüsselkennung und Zertifikat passen nicht zusammen.", mandant_id_weicht_ab: "Die Mandanten-Kennung im Bericht weicht vom Zertifikat ab.", mandant_schluessel_gesperrt: "Der Mandantenschlüssel ist gesperrt; dieser Bericht ist nicht als gültig gelistet.",
+  mandant_signierer_unzulaessig: "Der Bericht ist mit einem Schlüssel der falschen Art signiert.", mandant_block_in_v4: "Ein Mandantenblock ist erst ab Version 5 zulässig.", mandant_stichprobe_zu_klein: "Die Stichprobe der Gegenzeichnung ist zu klein.",
+  mandant_ausschluss_fehlt: "Die Pflichtzeile zur Unabhängigkeit fehlt." };
+
+// Mandantenzertifikat prüfen (Abschnitt 5). Rückgabe [Code, Text] oder null
+async function mandantZertifikatPruefen(z, ctx) {
+  const nein = t => ["mandant_zertifikat_ungueltig", t];
+  if (!istObj(z)) return nein("Zertifikat ist kein Objekt");
+  const fremd = Object.keys(z).filter(k => !V5_ZERT.includes(k));
+  if (fremd.length) return ["mandant_feld_unbekannt", `Unbekanntes Feld im Zertifikat: ${sauber(fremd[0], 30)}`];
+  if (V5_ZERT.some(f => !(f in z))) return nein("Feld im Zertifikat fehlt");
+  if (z.format !== "abgeklopft-mandantenzertifikat/1" || z.aussteller !== "abgeklopft.de") return nein("format oder aussteller des Zertifikats unzulässig");
+  if (!istObj(z.pub) || !gleichMenge(z.pub, ["crv", "kty", "x"]) || z.pub.crv !== "Ed25519" || z.pub.kty !== "OKP" || typeof z.pub.x !== "string") return nein("pub im Zertifikat unzulässig");
+  if (!V5_MKID.test(String(z.kid)) || !V5_MANDANT_ID.test(String(z.mandant_id)) || !(textOk(z.name) && z.name.length <= 120) || typeof z.wurzel_kid !== "string") return nein("kid, mandant_id, name oder wurzel_kid unzulässig");
+  const w = ctx.wurzeln[z.wurzel_kid];
+  if (!w) return ["mandant_zertifikat_wurzel_unbekannt", "Wurzel nicht anerkannt (nicht in jwks.json oder kein Vertrauensanker)"];
+  const ab = zeit(z.ab), bis = zeit(z.bis);
+  if (ab === null || bis === null || bis <= ab || bis - ab > V5_ZERT_MAX_TAGE * TAG) return nein("ab/bis fehlen, sind unlesbar oder reichen länger als 366 Tage");
+  if (!(w._von !== null && w._bis !== null && w._von <= ab && bis <= w._bis)) return nein("Zertifikat reicht über die Gültigkeit der Wurzel hinaus");
+  const { wert, ...obj } = z;
+  if (!(await edPruefen(w.x, wert, kanonisch(obj)))) return nein("Signatur der Wurzel stimmt nicht");
+  return null;
+}
+// Prüft EINEN Bericht der Version 5. rolle: "haupt" oder "gegenzeichnung". w: Widerrufsdaten ({ok, liste, ...})
+async function v5Bericht(b, rolle, kx, w) {
+  const ctx = kx.ctx, profil = kx.profil, e = kx.eintrag;
+  const befunde = [], hinweise = [], warnungen = [], c = (code, t) => befunde.push([code, t]);
+  const { kennung, ...inhalt } = istObj(b?.inhalt) ? b.inhalt : {};
+  const summe = await sha256(kanonisch(inhalt)), ausMs = zeit(inhalt.ausgestellt);
+  const r = { befunde, hinweise, warnungen, inhalt, summe, kennung, mandant: null, zert: null, ausMs, v4: null, po: null, selbst: null, selbstPaare: null };
+  if (profil) { const nr = formatnummer(profil.format); if (!nr || nr[0] < 0 || (nr[0] === 0 && nr[1] < 7)) c("format_nicht_zulaessig", `Format ${JSON.stringify(profil.format)} passt nicht zu Berichten der Version 5 (mindestens 0.7)`); }   // R1
+  if (!istObj(b) || !istObj(b.signatur)) { c("format_nicht_zulaessig", "Bericht ohne Signaturblock"); return r; }
+  const s = b.signatur;
+  const fremd = (o, erlaubt, wo) => { if (istObj(o)) for (const k of Object.keys(o)) if (!erlaubt.includes(k)) c("mandant_feld_unbekannt", `Unbekanntes Feld ${wo}.${sauber(k, 30)}: Version 5 lässt keine Zusatzfelder zu`); };
+  fremd(b, ["inhalt", "pruefsumme", "signatur", "vermerk_ohne_signatur"], "bericht");
+  if (ausMs === null) c("mandant_feld_ungueltig", "ausgestellt fehlt oder ist nicht JJJJ-MM-TTThh:mm:ssZ (UTC)");
+  // R15 Prüfsumme und Kennung
+  if (summe !== b.pruefsumme) c("veraendert", "Prüfsumme stimmt nicht: Inhalt verändert");
+  const erw = `AK-${summe.slice(0, 4).toUpperCase()}-${summe.slice(4, 8).toUpperCase()}`;
+  if (kennung !== erw) c("veraendert", `Kennung ${kennung} passt nicht (erwartet ${erw})`);
+  // R2 Mandantenblock, R5 Herkunft
+  const mb = inhalt.mandant;
+  if (mb === undefined) { c("mandant_block_fehlt", "Bericht der Version 5 ohne Mandantenblock"); return r; }
+  if (!istObj(mb)) { c("mandant_feld_ungueltig", "`mandant` ist kein Objekt"); return r; }
+  if (!["intern", "extern"].includes(mb.herkunft)) { c("mandant_herkunft_unzulaessig", "mandant.herkunft ist weder intern noch extern"); return r; }
+  r.mandant = mb;
+  const intern = mb.herkunft === "intern";
+  // R3 Whitelist (alle Ebenen)
+  fremd(inhalt, intern ? [...V5_TOP, "referenz", "ergebnis"] : V5_TOP, "inhalt");
+  fremd(inhalt.skill_satz, V5_SS, "skill_satz"); fremd(inhalt.referenz, V5_RF, "referenz"); fremd(inhalt.ergebnis, V5_ER, "ergebnis"); fremd(inhalt.pruefobjekt, V5_PO, "pruefobjekt");
+  fremd(inhalt.betreiber, ["name", "sitz", "verantwortlich"], "betreiber");
+  fremd(s, intern ? ["alg", "kid", "pruefer", "pub", "wert", "zertifikat"] : ["alg", "kid", "pruefer", "pub", "wert"], "signatur");
+  fremd(mb, intern ? ["mandant_id", "kid", "herkunft", "rollen", "selbstpruefung", "quelle", "gegenzeichnung_von"] : ["mandant_id", "herkunft", "gegenzeichnung_von", "stichprobe"], "mandant");
+  if (intern) { fremd(mb.rollen, ["eigentuemer", "pruefer", "freigeber"], "mandant.rollen"); fremd(mb.quelle, ["art", "commit", "tag"], "mandant.quelle"); }
+  else fremd(mb.stichprobe, ["faelle_nachvollzogen", "faelle_gesamt", "eigener_lauf"], "mandant.stichprobe");
+  // R4 Typen, Muster, Längen
+  const ung = t => c("mandant_feld_ungueltig", t);
+  if (!V5_MANDANT_ID.test(String(mb.mandant_id))) ung("mandant.mandant_id fehlt oder ist unzulässig");
+  if (intern) {
+    if (!V5_MKID.test(String(mb.kid))) ung("mandant.kid fehlt oder ist unzulässig");
+    const ro = mb.rollen;
+    if (!istObj(ro) || ["eigentuemer", "pruefer", "freigeber"].some(f => !V5_KUERZEL.test(String(ro[f])))) ung("mandant.rollen braucht eigentuemer, pruefer, freigeber als Kürzel");
+    if (typeof mb.selbstpruefung !== "boolean") ung("mandant.selbstpruefung ist kein boolean");
+    if ("quelle" in mb) { const q = mb.quelle; if (!istObj(q) || q.art !== "git" || !V5_COMMIT.test(String(q.commit)) || ("tag" in q && !(textOk(q.tag) && q.tag.length <= 100))) ung("mandant.quelle unzulässig"); }
+    if (mb.gegenzeichnung_von !== null) ung("mandant.gegenzeichnung_von muss beim internen Bericht null sein");
+  } else {
+    if (!HEX64.test(String(mb.gegenzeichnung_von))) ung("mandant.gegenzeichnung_von ist kein Hash (64 Hex-Zeichen)");
+    const sp = mb.stichprobe;
+    if (!istObj(sp) || !Number.isInteger(sp.faelle_nachvollzogen) || !Number.isInteger(sp.faelle_gesamt) || sp.faelle_nachvollzogen < 0 || sp.faelle_nachvollzogen > sp.faelle_gesamt || sp.eigener_lauf !== false) ung("mandant.stichprobe unzulässig (eigener_lauf muss false sein)");
+  }
+  if (typeof inhalt.gueltigBis === "string" && DATUM.test(inhalt.gueltigBis)) {
+    if (ausMs !== null) {   // gueltigBis höchstens 365 Tage nach dem Ausstellungstag
+      const t0 = Date.parse(inhalt.ausgestellt.slice(0, 10) + "T00:00:00Z"), gb = Date.parse(inhalt.gueltigBis + "T00:00:00Z");
+      if (Number.isNaN(gb) || Number.isNaN(t0) || gb < t0 || gb - t0 > 365 * TAG) ung("gueltigBis liegt vor ausgestellt oder mehr als 365 Tage danach");
+    }
+  } else c("format_nicht_zulaessig", "gueltigBis fehlt oder unlesbar");
+  if (inhalt.version !== 5) ung("version muss 5 sein");
+  // R5 Zuordnung Herkunft, aussteller, Prüfweg, Position
+  if (intern && (inhalt.aussteller !== "mandant" || inhalt.pruefweg !== "referenzlauf_intern")) c("mandant_herkunft_unzulaessig", "Interner Bericht braucht aussteller „mandant“ und pruefweg „referenzlauf_intern“");
+  if (!intern && (inhalt.aussteller !== "abgeklopft.de" || inhalt.pruefweg !== "gegenzeichnung")) c("mandant_herkunft_unzulaessig", "Gegenzeichnung braucht aussteller „abgeklopft.de“ und pruefweg „gegenzeichnung“");
+  if ((rolle === "haupt" || rolle === "zusatz") && !intern) c("mandant_herkunft_unzulaessig", rolle === "zusatz" ? "Als pruefbericht_intern steht eine Gegenzeichnung statt eines internen Berichts" : "Als pruefbericht des Eintrags steht eine Gegenzeichnung statt des internen Berichts");
+  if (rolle === "gegenzeichnung" && intern) c("mandant_herkunft_unzulaessig", "In gegenzeichnungen steht ein interner Bericht");
+  // R6 Stufe
+  if (typeof inhalt.stufe === "number" && inhalt.stufe > 2) c("mandant_stufe_zu_hoch", `Interne Berichte erreichen höchstens Stufe S2 (Bericht trägt S${inhalt.stufe})`);
+  else if (inhalt.stufe !== 2) ung("stufe muss 2 sein");
+  // R7 Selbstprüfung nachrechnen (in beide Richtungen)
+  if (intern && istObj(mb.rollen) && typeof mb.selbstpruefung === "boolean") {
+    const k = ["eigentuemer", "pruefer", "freigeber"].map(f => String(mb.rollen[f]).toLowerCase());
+    r.selbstPaare = { eigentuemer_pruefer: k[0] === k[1], eigentuemer_freigeber: k[0] === k[2], pruefer_freigeber: k[1] === k[2] };
+    r.selbst = r.selbstPaare.eigentuemer_pruefer || r.selbstPaare.eigentuemer_freigeber || r.selbstPaare.pruefer_freigeber;
+    if (r.selbst !== mb.selbstpruefung) c("mandant_selbstpruefung_falsch", `selbstpruefung ist ${mb.selbstpruefung}, die Kürzel ergeben ${r.selbst}`);
+  }
+  // R8 Standardausschlüsse (vier) und fünfte Zeile
+  const po = pruefobjektPruefen(inhalt.pruefobjekt); r.po = po[2];
+  if (po[0]) c(po[0], po[1]);
+  const ng = istObj(inhalt.pruefobjekt) && Array.isArray(inhalt.pruefobjekt.nicht_geprueft) ? inhalt.pruefobjekt.nicht_geprueft : [];
+  if (STANDARD_AUSSCHLUSS_V4.some((t, i) => ng[i] !== t)) c("format_nicht_zulaessig", "pruefobjekt.nicht_geprueft: die vier Standardausschlüsse fehlen oder stehen nicht vorn");
+  else if (intern && ng[4] !== AUSSCHLUSS5) c("mandant_ausschluss_fehlt", "pruefobjekt.nicht_geprueft: Pflichtzeile zur Unabhängigkeit fehlt an Stelle 5");
+  // R18 Skill-Satz, Referenz, Ergebnis, Manifest-Hash (Hauptposition) beziehungsweise Form (Gegenzeichnung)
+  if (intern) { if (!istObj(inhalt.referenz) || !istObj(inhalt.ergebnis)) c("format_nicht_zulaessig", "Interner Bericht ohne referenz oder ergebnis"); }
+  else if ("referenz" in inhalt || "ergebnis" in inhalt) c("mandant_feld_unbekannt", "Gegenzeichnung trägt referenz oder ergebnis");
+  if (rolle === "haupt" || rolle === "zusatz") {
+    const man = e?.angabe_der_person?.agent?.skill_satz ?? profil?.profil?.agent?.skill_satz;
+    if (man === undefined || man === null) c("manifest_weicht_ab", "Das Manifest steht nicht im Profil (`angabe_der_person.agent.skill_satz`): bei Version 5 ist das ein Fehler. Bitte das ganze Profil einfügen.");
+    const v4 = await version4Pruefen(typeof inhalt.stufe === "number" && inhalt.stufe > 2 ? { ...inhalt, stufe: 2 } : inhalt, po[2], man, e?.pruefung?.skill_satz_hash_aktuell);
+    for (const [st, tx] of v4.probleme) c(st, tx);
+    if (man !== undefined && man !== null) warnungen.push(...v4.warnungen);
+    r.v4 = v4;
+  } else for (const t of skillsatzFormProbleme(inhalt.skill_satz)) c("format_nicht_zulaessig", t);
+  // R9 Signierer, R10 bis R14 Zertifikat und Schlüssel
+  let vertraut = null, mandantKid = null;
+  if (intern) {
+    if (!String(s.kid).startsWith("M-")) c("mandant_signierer_unzulaessig", `Interner Bericht ist mit ${sauber(s.kid, 20)} signiert, nicht mit einem Mandantenschlüssel (M-…)`);
+    else if (s.zertifikat === undefined) c("mandant_zertifikat_fehlt", "Das Zertifikat des Mandantenschlüssels fehlt im Bericht");
+    else {
+      const zf = await mandantZertifikatPruefen(s.zertifikat, ctx);
+      if (zf) c(zf[0], zf[1]);
+      else {
+        const z = s.zertifikat; r.zert = z; mandantKid = z.kid;
+        let bindung = true;
+        if (z.kid !== "M-" + (await fingerabdruck(z.pub.x)).slice(0, 8).toUpperCase() || mb.kid !== z.kid || s.kid !== z.kid || s.pub?.x !== z.pub.x) { c("mandant_kid_passt_nicht", "kid oder Schlüssel in Mandantenblock, Signatur und Zertifikat stimmen nicht überein"); bindung = false; }
+        if (mb.mandant_id !== z.mandant_id) { c("mandant_id_weicht_ab", `mandant_id im Bericht (${sauber(mb.mandant_id, 32)}) weicht vom Zertifikat (${z.mandant_id}) ab`); bindung = false; }
+        const ab = zeit(z.ab), bis = zeit(z.bis);
+        if (ausMs !== null && ausMs < ab) c("mandant_zertifikat_noch_nicht_gueltig", `Das Zertifikat galt bei der Ausstellung ${inhalt.ausgestellt} noch nicht (ab ${z.ab})`);
+        else if (ausMs !== null && ausMs >= bis) c("mandant_zertifikat_abgelaufen", `Das Zertifikat war bei der Ausstellung ${inhalt.ausgestellt} abgelaufen (bis ${z.bis})`);
+        else if (ctx.jetzt >= bis) hinweise.push("zertifikat_inzwischen_abgelaufen");
+        if (bindung) vertraut = z.pub.x;
+      }
+    }
+  } else {
+    if (!String(s.kid).startsWith("K-")) c("mandant_signierer_unzulaessig", `Gegenzeichnung ist mit ${sauber(s.kid, 20)} signiert, nicht mit einem Signierschlüssel von abgeklopft.de (K-…)`);
+    else {
+      const k = ctx.keys[s.kid] || ctx.gesperrt[s.kid];
+      if (s.alg?.name !== "Ed25519") c("unbekannter_schluessel", "Verfahren ist nicht Ed25519");
+      else if (!k || k.x !== s.pub?.x || "K-" + (await fingerabdruck(s.pub.x)).slice(0, 8).toUpperCase() !== s.kid) c("unbekannter_schluessel", `Schlüssel ${sauber(s.kid, 20)} steht nicht in jwks.json oder passt nicht zum Bericht`);
+      else if (k.typ !== "signierung") c("unbekannter_schluessel", "Gegenzeichnungen brauchen einen Signierschlüssel, keinen Pilotschlüssel");
+      else {
+        const zr = await zertifikatPruefen(k, ctx);
+        if (zr) c("unbekannter_schluessel", zr[1]);
+        else {
+          vertraut = k.x;
+          if (!(k._von !== null && k._bis !== null && ausMs !== null && k._von <= ausMs && ausMs < k._bis)) c("schluessel_nicht_gueltig", `Der Schlüssel war zum Ausstellungszeitpunkt ${inhalt.ausgestellt} nicht gültig`);
+        }
+      }
+    }
+  }
+  // R15 Signatur
+  if (vertraut && !(await edPruefen(vertraut, s.wert, kanonisch(inhalt)))) c("signatur_ungueltig", "Signatur ungültig");
+  if (ausMs !== null && ausMs > ctx.jetzt + 5 * 60000) c("schluessel_nicht_gueltig", "ausgestellt liegt in der Zukunft (Zeitangabe unplausibel)");
+  // R16 Sperre, R17 Widerruf
+  const gesperrtJwks = !intern && s.kid in ctx.gesperrt && !(s.kid in ctx.keys);
+  if (w.ok) {
+    const kidSperre = intern ? mandantKid : (vertraut ? s.kid : null);
+    const sp = kidSperre ? w.liste.eintraege.filter(x => x.typ === "schluessel" && x.kid === kidSperre).pop() : null;
+    if (sp) {
+      const ga = zeit(sp.gesperrt_ab);
+      if (sp.gueltige_pruefsummen.includes(summe) && ausMs !== null && ga !== null && ausMs < ga) { if (intern) hinweise.push("schluessel_gesperrt_ab:" + sp.gesperrt_ab); }
+      else c(intern ? "mandant_schluessel_gesperrt" : "schluessel_gesperrt", `Der Schlüssel ${kidSperre} wurde ab ${sp.gesperrt_ab} gesperrt; dieser Bericht steht nicht in der signierten Liste der gültigen Berichte`);
+    } else if (gesperrtJwks) c("schluessel_gesperrt", `Der Schlüssel ${s.kid} ist gesperrt (jwks.json, ohne signierte Liste der gültigen Berichte)`);
+    for (const x of w.liste.eintraege) if (x.typ === "bericht" && x.pruefsumme === summe) c("widerrufen", `Widerrufen am ${x.widerrufen_am} (${x.grund})`);
+  } else if (gesperrtJwks) c("schluessel_gesperrt", `Der Schlüssel ${s.kid} ist gesperrt (jwks.json)`);
+  // R20 Abgleich mit dem Profil (nur Hauptposition)
+  if ((rolle === "haupt" || rolle === "zusatz") && profil && e) {
+    const p = profil.profil || {}, adr = (p.adresse || "").replace(/^https?:\/\//, "");
+    // pruefbericht_intern (zusatz): Stufe, Prüfweg und Herkunft des Eintrags beschreiben den externen Bericht an `pruefbericht`; sie werden dort verglichen, nicht hier
+    const vgl = [...(rolle === "haupt" ? [["Stufe", e.stufe, "S" + inhalt.stufe]] : []), ["Eintrag", e.id, inhalt.eintrag], ["Mensch/KI-Agent", p.art, inhalt.subjekt], ...(rolle === "haupt" ? [["Prüfweg", e.pruefung?.pruefweg, inhalt.pruefweg]] : []),
+      ...(adr ? [["Profiladresse", adr, inhalt.profil]] : []), ...(p.art === "ki-agent" ? [["agent_version", p.agent_version, inhalt.agent_version]] : [])];
+    if (rolle === "haupt" && e.pruefung?.herkunft !== undefined) vgl.push(["Herkunft", e.pruefung.herkunft, mb.herkunft]);
+    for (const [n, a, sg] of vgl) if (a !== sg) c("profil_weicht_ab", `${n}: Profil sagt ${JSON.stringify(a)}, signiert ist ${JSON.stringify(sg)}`);
+    if (rolle === "haupt" && e.gueltig === true && !(typeof inhalt.gueltigBis === "string" && DATUM.test(inhalt.gueltigBis) && inhalt.gueltigBis >= heuteIso())) c("profil_weicht_ab", "Profil sagt gültig, Prüfbericht ist abgelaufen");
+  }
+  return r;
+}
+// Ein Eintrag mit Bericht der Version 5: interner Bericht plus Gegenzeichnungen prüfen und die Anzeige bilden. Rückgabe { typ, html, status, ... } für zeige()
+async function v5Eintrag(u, kx) {
+  const ctx = kx.ctx, e = kx.eintrag, f = [], codes = new Set(), befunde = [];
+  const fehler = (st, t) => { f.push(t); befunde.push(st); codes.add(st); };
+  const w = kx.testListe ? { ok: true, liste: kx.testListe, stand: String(kx.testListe.stand).slice(0, 10), test: true } : await widerrufDaten(ctx);
+  const h = await v5Bericht(u, "haupt", kx, w);
+  for (const [st, t] of h.befunde) fehler(st, t);
+  const warnungen = [...h.warnungen];
+  const gz = e?.gegenzeichnungen, gueltigeGz = [];
+  if (gz !== undefined && !Array.isArray(gz)) fehler("mandant_feld_ungueltig", "`gegenzeichnungen` ist keine Liste");
+  for (const g of Array.isArray(gz) ? gz : []) {
+    const gr = await v5Bericht(g, "gegenzeichnung", kx, w), mb = gr.mandant, hi = h.inhalt;
+    if (mb && mb.herkunft === "extern") {
+      const t1 = zeit(gr.inhalt.ausgestellt), t0 = zeit(hi.ausgestellt);
+      if (mb.gegenzeichnung_von !== h.summe || kanonisch(gr.inhalt.skill_satz) !== kanonisch(hi.skill_satz) || mb.mandant_id !== hi.mandant?.mandant_id || (t1 !== null && t0 !== null && t1 < t0))
+        gr.befunde.push(["mandant_gegenzeichnung_bindung", "Die Gegenzeichnung gehört nicht zu diesem Bericht (Prüfsumme, Skill-Satz, Mandant oder Zeit passen nicht)"]);
+      const sp = mb.stichprobe, N = hi.ergebnis?.faelle_ausgefuehrt, B = hi.ergebnis?.faelle_bestanden;
+      if (istObj(sp) && Number.isInteger(N) && Number.isInteger(B) && (sp.faelle_gesamt !== N || sp.faelle_nachvollzogen < Math.ceil(0.1 * N) || sp.faelle_nachvollzogen < N - B))
+        gr.befunde.push(["mandant_stichprobe_zu_klein", `Die Stichprobe der Gegenzeichnung ist zu klein (${sp.faelle_nachvollzogen} von ${sp.faelle_gesamt}; verlangt: mindestens 10 % und alle Fehlschläge von ${N} Fällen)`]);
+    }
+    if (gr.befunde.length) for (const [st, t] of gr.befunde) fehler(st, "Gegenzeichnung: " + t); else gueltigeGz.push(gr);
+  }
+  const unpruefbar = !w.ok && !codes.has("schluessel_gesperrt");
+  const inh = h.inhalt, gueltig = typeof inh.gueltigBis === "string" && DATUM.test(inh.gueltigBis) && inh.gueltigBis >= heuteIso();
+  const intern = !!h.mandant && h.mandant.herkunft === "intern";
+  const status = befunde.length ? (RANG.find(r => befunde.includes(r)) ?? "format_nicht_zulaessig") : unpruefbar ? "widerrufsstatus_nicht_pruefbar" : !gueltig ? "abgelaufen" : gueltigeGz.length ? "intern_echt_gegengezeichnet" : "intern_echt";
+  const hauptOk = !h.befunde.length;
+  const siegel = hauptOk && intern ? (gueltigeGz.length && !befunde.length ? "Intern geprüft, extern gegengezeichnet" : "Intern geprüft") : null;
+  const attr = `data-intern="${intern ? "ja" : "nein"}" data-siegel="${esc(siegel ?? "")}" data-fehlercodes="${esc([...codes].sort().join(","))}" data-hinweise="${esc([...h.hinweise].sort().join(","))}"` +
+    (hauptOk && !befunde.length ? ` data-selbstpruefung="${h.selbst === true}"` : "");
+  const details = f.length ? ` <span class="meta">Details: ${esc(f.join(" · "))}</span>` : "";
+  const nichtWid = w.ok ? ` <b>Nicht widerrufen (Stand ${esc(w.stand)}).</b>` : "";
+  const ergebnis = { status, test: !!w.test };
+  if (befunde.length) {
+    const kopf = RANG.find(r => befunde.includes(r)) ?? "format_nicht_zulaessig";
+    const titel = MANDANT_TEXT[kopf] ?? "Der Bericht ist nicht belastbar.";
+    const hint = siegel ? `<br>Der interne Bericht gilt weiter als „Intern geprüft“; eine beiliegende Gegenzeichnung ist nicht belastbar und zählt nicht.` : "";
+    return { ...ergebnis, typ: "bad", html: `<div ${attr}><b>Bericht nicht belastbar. ${esc(titel)}</b>${details}${hint}</div>` };
+  }
+  if (unpruefbar) return { ...ergebnis, typ: "warn", html: `<div ${attr}><b>Widerrufsstatus konnte nicht geprüft werden.</b> Der interne Bericht ist von ${esc(h.zert.name)} signiert und unverändert, kann aber zurückgezogen worden sein (${esc(w.grund)}).</div>` };
+  const ss = inh.skill_satz, rf = inh.referenz, er = inh.ergebnis, mb = h.mandant, zt = h.zert, ro = mb.rollen, po = h.po, li = l => l.map((x, i) => esc(x) + (i === l.length - 1 ? "" : x.endsWith(".") ? " " : "; ")).join("");
+  const hauptzeile = `<b>${gueltigeGz.length ? "Intern geprüft, extern gegengezeichnet" : "Intern geprüft"}</b> · durch das Unternehmen selbst, keine unabhängige Prüfung.<br>` +
+    `<b>Intern geprüft:</b> ${esc(sauber(zt.name, 120))} hat Skill-Satz <code>${esc(ss.manifest_sha256.slice(0, 12))}…</code> Version ${esc(sauber(ss.agent_version, 40))} gegen ${esc(rf.faelle_geheim)} geheime und ${esc(rf.faelle_oeffentlich)} öffentliche Referenzfälle geprüft, Trefferquote ${esc(pro100(er.trefferquote))} % (mit 95 % Sicherheit mindestens ${esc(pro100(er.untergrenze_95))} %), ${esc(er.kritische_fehler)} kritische Fehler. Die Prüfung erfolgte durch das Unternehmen selbst. Referenzdaten und Läufe hat abgeklopft.de nicht gesehen. Gilt nur für diesen Hash.`;
+  const sp = h.selbstPaare, selbstZeilen = [];
+  if (h.selbst) {
+    if (sp.eigentuemer_pruefer && sp.eigentuemer_freigeber) selbstZeilen.push("Eigentümer, Prüfer und Freigeber sind dieselbe Person.");
+    else { if (sp.eigentuemer_pruefer) selbstZeilen.push("Eigentümer und Prüfer sind dieselbe Person."); if (sp.eigentuemer_freigeber) selbstZeilen.push("Eigentümer und Freigeber sind dieselbe Person."); if (sp.pruefer_freigeber) selbstZeilen.push("Prüfer und Freigeber sind dieselbe Person."); }
+  }
+  const hinweisZeilen = [];
+  for (const hw of h.hinweise) {
+    if (hw.startsWith("schluessel_gesperrt_ab:")) hinweisZeilen.push(`Schlüssel gesperrt ab ${hw.slice(23)}; dieser Bericht wurde vorher ausgestellt und steht in der signierten Liste der gültigen Berichte.`);
+    else if (hw === "zertifikat_inzwischen_abgelaufen") hinweisZeilen.push(`Das Zertifikat des Mandantenschlüssels ist seit ${zt.bis} abgelaufen; der Bericht wurde innerhalb der Gültigkeit ausgestellt.`);
+  }
+  if (inh.betreiber?.name !== zt.name) warnungen.push(`betreiber.name (${sauber(inh.betreiber?.name, 60)}) weicht vom Namen im Zertifikat (${sauber(zt.name, 60)}) ab`);
+  const gegen = gueltigeGz.map(g => { const st = g.mandant.stichprobe; return `Gegengezeichnet von einem zugelassenen Prüfer am ${esc(g.inhalt.ausgestellt.slice(0, 10))}: Bericht nachgerechnet, ${esc(st.faelle_nachvollzogen)} von ${esc(st.faelle_gesamt)} Fällen nachvollzogen. Eigener Lauf: nein. Der Prüfer hat den Lauf nicht selbst ausgeführt.`; });
+  const mstat = h.v4?.daten.manifest.hash_nachgerechnet === true ? "stimmt" : "nicht_nachgerechnet";
+  const html = `<div ${attr}>${hauptzeile}` +
+    (selbstZeilen.length ? `<div class="pobl hinweis warn klein mt-3" data-selbstpruefung-zeile="ja"><b>Selbstprüfung.</b> ${selbstZeilen.map(esc).join("<br>")}</div>` : "") +
+    (hinweisZeilen.length ? `<div class="pobl hinweis warn klein mt-3" data-schluessel-hinweis="ja">${hinweisZeilen.map(esc).join("<br>")}</div>` : "") +
+    (gegen.length ? `<div class="pobl hinweis klein mt-3" data-gegenzeichnung="ja">${gegen.join("<br>")}</div>` : "") +
+    `<div class="pobl hinweis klein mt-3" data-referenzlauf="ja" data-skillsatz-hash="${esc(ss.manifest_sha256)}" data-manifest="${mstat}"><b>Referenzlauf</b> (laut Unternehmen)<br>` +
+    `<b>Skill-Satz:</b> <code>${esc(ss.manifest_sha256)}</code>, Version ${esc(sauber(ss.agent_version, 40))}, ${esc(ss.dateien_anzahl)} Dateien<br>` +
+    `<b>Fälle:</b> ${esc(er.faelle_bestanden)} von ${esc(er.faelle_ausgefuehrt)} bestanden (geheim ${esc(rf.faelle_geheim)}, öffentlich ${esc(rf.faelle_oeffentlich)}), ${esc(er.laeufe_n)} Läufe je Fall<br>` +
+    `<b>Manifest:</b> Hash des Manifests im Profil nachgerechnet, stimmt<br>Das Siegel gilt nur für diesen Skill-Satz und diese Referenzfälle, nicht für den Agenten im Betrieb.</div>` +
+    `<div class="pobl hinweis klein mt-3" data-pruefobjekt="angegeben"><b>Prüfobjekt</b><br><b>Umfang der Prüfung:</b> ${li(po.umfang_geprueft)}.<br><b>Nicht geprüft:</b> ${li(po.nicht_geprueft)}.<br>` +
+    `<b>Stand:</b> ${esc(po.version_stand)}<br><b>Gegenstand:</b> ${esc(po.gegenstand)}<br><b>Methode:</b> ${esc(po.methode)}</div>` +
+    `<div class="pobl hinweis klein mt-3" data-mandant="${esc(zt.mandant_id)}"><b>Mandant und Zertifikat.</b> Das Zertifikat von abgeklopft.de bestätigt, wer signiert hat (${esc(sauber(zt.name, 120))}, Mandant ${esc(zt.mandant_id)}, Schlüssel ${esc(zt.kid)}), nicht, dass die Aussage stimmt.<br>` +
+    `Ausstellungszeit laut Unternehmen: ${esc(inh.ausgestellt)}; gültig bis ${esc(inh.gueltigBis)}.<br>` +
+    `Rollen (Kürzel laut Unternehmen): Eigentümer ${esc(sauber(ro.eigentuemer, 20))}, Prüfer ${esc(sauber(ro.pruefer, 20))}, Freigeber ${esc(sauber(ro.freigeber, 20))}.` +
+    (mb.quelle ? `<br>Quelle laut Unternehmen (nicht geprüft): ${esc(sauber(mb.quelle.art, 10))}, Commit ${esc(sauber(mb.quelle.commit, 64))}${mb.quelle.tag ? ", Tag " + esc(sauber(mb.quelle.tag, 100)) : ""}.` : "") + `</div>` +
+    (warnungen.length ? `<div class="pobl hinweis warn klein mt-3"><b>Warnung:</b> ${warnungen.map(esc).join(" · ")}</div>` : "") +
+    `<p class="meta mt-3">${esc("Dieses Siegel ersetzt keine Prüfung nach KI-Verordnung oder DSGVO und keine Konformitätsbewertung.")}${nichtWid}</p></div>`;
+  return { ...ergebnis, typ: "warn", html: !gueltig ? html.replace(hauptzeile, `<b>Abgelaufen seit ${esc(inh.gueltigBis)}.</b><br>` + hauptzeile) : html };
+}
+
+// Interner Zusatzbericht (Version 5) NEBEN einem externen Bericht der Version 4: eigene Karte im Warnstil unter der Karte des externen Berichts.
+// Die Karte des externen Berichts ändert sich nie; ein ungültiger Zusatz erscheint nur als Warnung mit Fehlercode, und „Geprüft“ gibt es nie ohne externen Bericht.
+async function v5Zusatz(x, ctx, testListe) {
+  const kx = { ctx, profil: x.profil, eintrag: x.eintrag, testListe }, zi = x.eintrag.pruefbericht_intern;
+  const w = testListe ? { ok: true, liste: testListe, stand: String(testListe.stand).slice(0, 10), test: true } : await widerrufDaten(ctx);
+  const attrBasis = c => `data-zusatz="intern" data-fehlercodes="${esc([...c].sort().join(","))}"`;
+  const schlecht = (status, codes, text) => ({ typ: "warn", status, html: `<div ${attrBasis(codes)} data-siegel="" style="overflow-wrap:anywhere"><b>Zusatz „Intern geprüft“ nicht belastbar.</b> ${esc(text)}<br>Der externe Bericht oben ist davon nicht betroffen; es gilt kein Siegel „Intern geprüft“.</div>` });
+  const haupt = x.u;
+  if (!(istObj(haupt) && istObj(haupt.inhalt) && haupt.inhalt.version === 4) || !istObj(zi))
+    return schlecht("mandant_herkunft_unzulaessig", ["mandant_herkunft_unzulaessig"], "`pruefbericht_intern` steht nur neben einem externen Bericht der Version 4: ignoriert. " + (MANDANT_TEXT.mandant_herkunft_unzulaessig ?? ""));
+  const h = await v5Bericht(zi, "zusatz", kx, w), befunde = [...h.befunde], codes = new Set(befunde.map(b => b[0]));
+  if (h.inhalt.skill_satz?.manifest_sha256 !== haupt.inhalt.skill_satz?.manifest_sha256) { befunde.push(["manifest_weicht_ab", "Der interne Bericht gilt für einen anderen Hash als der externe."]); codes.add("manifest_weicht_ab"); }
+  if (befunde.length) {
+    const kopf = RANG.find(r => codes.has(r)) ?? "format_nicht_zulaessig";
+    return schlecht(kopf, codes, `${MANDANT_TEXT[kopf] ?? "Der Bericht ist nicht belastbar."} Details: ${befunde.map(b => b[1]).join(" · ")}`);
+  }
+  const inh = h.inhalt, gueltig = typeof inh.gueltigBis === "string" && DATUM.test(inh.gueltigBis) && inh.gueltigBis >= heuteIso();
+  if (!w.ok) return schlecht("widerrufsstatus_nicht_pruefbar", [], `Widerrufsstatus konnte nicht geprüft werden (${w.grund}).`);
+  if (!gueltig) return schlecht("abgelaufen", [], `Der interne Bericht ist seit ${inh.gueltigBis} abgelaufen.`);
+  const ss = inh.skill_satz, rf = inh.referenz, er = inh.ergebnis, zt = h.zert, mb = h.mandant, ro = mb.rollen, sp = h.selbstPaare, selbstZeilen = [];
+  if (h.selbst) {
+    if (sp.eigentuemer_pruefer && sp.eigentuemer_freigeber) selbstZeilen.push("Eigentümer, Prüfer und Freigeber sind dieselbe Person.");
+    else { if (sp.eigentuemer_pruefer) selbstZeilen.push("Eigentümer und Prüfer sind dieselbe Person."); if (sp.eigentuemer_freigeber) selbstZeilen.push("Eigentümer und Freigeber sind dieselbe Person."); if (sp.pruefer_freigeber) selbstZeilen.push("Prüfer und Freigeber sind dieselbe Person."); }
+  }
+  const hinweisZeilen = h.hinweise.map(hw => hw.startsWith("schluessel_gesperrt_ab:") ? `Schlüssel gesperrt ab ${hw.slice(23)}; dieser Bericht wurde vorher ausgestellt und steht in der signierten Liste der gültigen Berichte.`
+    : hw === "zertifikat_inzwischen_abgelaufen" ? `Das Zertifikat des Mandantenschlüssels ist seit ${zt.bis} abgelaufen; der Bericht wurde innerhalb der Gültigkeit ausgestellt.` : "").filter(Boolean);
+  const html = `<div style="overflow-wrap:anywhere" ${attrBasis(codes)} data-intern="ja" data-siegel="Intern geprüft" data-selbstpruefung="${h.selbst === true}" data-hinweise="${esc([...h.hinweise].sort().join(","))}">` +
+    `<b>Zusatz: Intern geprüft</b> · nur Zusatz zum externen Bericht oben, kein Siegel „Geprüft“; die höchste Aussage ist die des externen Berichts. Durch das Unternehmen selbst, keine unabhängige Prüfung.<br>` +
+    `<b>Intern geprüft:</b> ${esc(sauber(zt.name, 120))} hat Skill-Satz <code>${esc(ss.manifest_sha256.slice(0, 12))}…</code> Version ${esc(sauber(ss.agent_version, 40))} gegen ${esc(rf.faelle_geheim)} geheime und ${esc(rf.faelle_oeffentlich)} öffentliche Referenzfälle geprüft, ` +
+    `Trefferquote ${esc(pro100(er.trefferquote))} % (mit 95 % Sicherheit mindestens ${esc(pro100(er.untergrenze_95))} %), ${esc(er.kritische_fehler)} kritische Fehler. Die Prüfung erfolgte durch das Unternehmen selbst. Referenzdaten und Läufe hat abgeklopft.de nicht gesehen. Gilt nur für diesen Hash.` +
+    (selbstZeilen.length ? `<div class="pobl hinweis warn klein mt-3" data-selbstpruefung-zeile="ja"><b>Selbstprüfung.</b> ${selbstZeilen.map(esc).join("<br>")}</div>` : "") +
+    (hinweisZeilen.length ? `<div class="pobl hinweis warn klein mt-3" data-schluessel-hinweis="ja">${hinweisZeilen.map(esc).join("<br>")}</div>` : "") +
+    `<div class="pobl hinweis klein mt-3" data-mandant="${esc(zt.mandant_id)}"><b>Mandant und Zertifikat.</b> Das Zertifikat von abgeklopft.de bestätigt, wer signiert hat (${esc(sauber(zt.name, 120))}, Mandant ${esc(zt.mandant_id)}, Schlüssel ${esc(zt.kid)}), nicht, dass die Aussage stimmt.<br>` +
+    `Ausstellungszeit laut Unternehmen: ${esc(inh.ausgestellt)}; gültig bis ${esc(inh.gueltigBis)}. Rollen (Kürzel laut Unternehmen): Eigentümer ${esc(sauber(ro.eigentuemer, 20))}, Prüfer ${esc(sauber(ro.pruefer, 20))}, Freigeber ${esc(sauber(ro.freigeber, 20))}.</div>` +
+    `<p class="meta mt-3">${esc("Dieses Siegel ersetzt keine Prüfung nach KI-Verordnung oder DSGVO und keine Konformitätsbewertung.")}${w.ok ? ` <b>Nicht widerrufen (Stand ${esc(w.stand)}).</b>` : ""}</p></div>`;
+  return { typ: "warn", status: "intern_echt", html };
+}
 // Prüft einen Prüfbericht nach 5.2. kx = { ctx, profil, eintrag, testListe }. Gibt { status, f (Fehlertexte), ... }.
 async function bewerte(u, kx) {
   const ctx = kx.ctx, f = [], befunde = [];
-  const fehler = (st, t) => { f.push(t); befunde.push(st); };
+  const kurzMap = {};
+  const fehler = (st, t, p) => { if (V6_NR[st]) { const k = v6Kurz(st, t, p); kurzMap[st] ??= k; f.push(`[${V6_NR[st]} ${st}] ${k} (${t})`); } else f.push(t); befunde.push(st); };
   const { kennung, ...inhalt } = u.inhalt || {};
   const text = kanonisch(inhalt), summe = await sha256(text);
   const version = inhalt.version, ausgestellt = inhalt.ausgestellt;
   const profil = kx.profil, e = kx.eintrag;
   // 1. Format
-  if (![1, 2, 3, 4].includes(version) && version !== undefined) fehler("format_nicht_zulaessig", `Berichtsversion ${JSON.stringify(version)} unbekannt`);
-  const v34 = version === 3 || version === 4;
+  if (![1, 2, 3, 4, 6].includes(version) && version !== undefined) fehler("format_nicht_zulaessig", `Berichtsversion ${JSON.stringify(version)} unbekannt`);
+  const v34 = version === 3 || version === 4 || version === 6;
   if (version === 2 || v34) {
     if (zeit(ausgestellt) === null) fehler("format_nicht_zulaessig", `Version ${version} braucht ausgestellt als JJJJ-MM-TTThh:mm:ssZ (UTC)`);
-    const mind = version === 2 ? 4 : version === 3 ? 5 : 6;
+    const mind = version === 2 ? 4 : version === 3 ? 5 : version === 4 ? 6 : 8;
     if (profil) { const nr = formatnummer(profil.format); if (!nr || nr[0] < 0 || (nr[0] === 0 && nr[1] < mind)) fehler("format_nicht_zulaessig", `Format ${JSON.stringify(profil.format)} passt nicht zu Berichten der Version ${version} (mindestens 0.${mind})`); }
   }
   let po = null;
@@ -419,17 +860,20 @@ async function bewerte(u, kx) {
   }
   // 1b. Zuordnung zu Eintrag und Teil (nur bei Einträgen mit „teile“)
   if (kx.teil !== undefined) {
-    if (!v34) fehler("teil_zuordnung_falsch", `der Bericht muss Version 3 oder 4 sein (hat ${JSON.stringify(version)})`);
+    if (!v34 || version === 6) fehler("teil_zuordnung_falsch", `der Bericht muss Version 3 oder 4 sein (hat ${JSON.stringify(version)})`);
     else if (inhalt.teil !== kx.teil) fehler("teil_zuordnung_falsch", `der Bericht gehört zu Teil ${JSON.stringify(sauber(inhalt.teil, 30))}, nicht zu Teil ${kx.teil}`);
     if (e && inhalt.eintrag !== e.id) fehler("teil_zuordnung_falsch", `der Bericht gehört zu Eintrag ${JSON.stringify(sauber(inhalt.eintrag, 30))}, nicht zu ${JSON.stringify(e.id)}`);
   } else if (kx.ganzesMitTeilen && "teil" in inhalt) fehler("teil_zuordnung_falsch", "Der Bericht des ganzen Eintrags trägt eine Teil-Id; er gehört zu einem Teil");
   // 1c. Version 4: Skill-Satz, Referenz, Ergebnis, Manifest-Hash
   let v4 = null;
-  if (version === 4) {
+  if (version === 4 || version === 6) {
     const man = e?.angabe_der_person?.agent?.skill_satz ?? profil?.profil?.agent?.skill_satz;
-    v4 = await version4Pruefen(inhalt, po, man, e?.pruefung?.skill_satz_hash_aktuell);
+    v4 = await version4Pruefen(inhalt, po, man, e?.pruefung?.skill_satz_hash_aktuell, version === 6);
     for (const [st, tx] of v4.probleme) fehler(st, tx);
+    if (version === 4 && "mandant" in inhalt) fehler("mandant_block_in_v4", "Ein Mandantenblock ist erst ab Berichtsversion 5 zulässig");
   }
+  // R30: Betriebsangaben gibt es erst ab Version 6
+  if ((version === 3 || version === 4) && Array.isArray(inhalt.bestaetigungen) && inhalt.bestaetigungen.some(x => istObj(x) && "betrieb" in x)) fehler("betrieb_feld_in_v4", `Version ${version} mit bestaetigungen[].betrieb`, String(version));
   // 2. Prüfsumme und Kennung
   if (summe !== u.pruefsumme) fehler("veraendert", "Prüfsumme stimmt nicht: Inhalt verändert");
   const erw = "AK-" + summe.slice(0, 4).toUpperCase() + "-" + summe.slice(4, 8).toUpperCase();
@@ -448,6 +892,11 @@ async function bewerte(u, kx) {
     else schlOk = true;
   }
   const pilot = !!k && k.typ === "pilot";
+  let v6r = null;
+  if (version === 6) {   // R22 bis R27, R29
+    v6r = v6Pruefen(u, inhalt, pilot);
+    for (const [st, tx, p] of v6r.befunde) fehler(st, tx, p);
+  }
   if (k && schlOk && !lokal) {
     if (version === 1 && !pilot) fehler("format_nicht_zulaessig", "Version 1 ist nur mit dem Pilotschlüssel zulässig");
     if (pilot && !inhalt.beispiel) fehler("format_nicht_zulaessig", "Bericht des Pilotschlüssels ohne „beispiel“: nur erfundene Beispiele sind zulässig");
@@ -493,14 +942,36 @@ async function bewerte(u, kx) {
     for (const [n, a, sg] of vgl) if (a !== sg) fehler("profil_weicht_ab", `${n}: Profil sagt ${JSON.stringify(a)}, signiert ist ${JSON.stringify(sg)}`);
   }
   const status = befunde.length ? RANG.find(r => befunde.includes(r)) : widerrufUnpruefbar ? "widerrufsstatus_nicht_pruefbar" : !gueltig ? "abgelaufen" : lokal ? "lokal_vertraut" : pilot ? "beispiel_pilot" : "echt";
-  return { status, lokal, version, unpruefbar: widerrufUnpruefbar, po: f.length ? null : po, v4, f, k, kid, kennung: kennung || erw, w, sperrDatum, widerrufEintrag, inhalt, gueltig, widerrufGrund: w.grund };
+  return { status, lokal, version, befunde, kurz: kurzMap, v6: v6r, unpruefbar: widerrufUnpruefbar, po: f.length ? null : po, v4, f, k, kid, kennung: kennung || erw, w, sperrDatum, widerrufEintrag, inhalt, gueltig, widerrufGrund: w.grund };
 }
 
 // Anzeige nach Tabelle 5.3 (Texte wörtlich). Haken nur bei „echt“ und „beispiel_pilot“.
+// Siegelwort im Kopf der Karte: V6 nur bei bestandener Prüfung „Abgenommen“; V4-S3 immer „Abgenommen (ältere Form)“
+function siegelWort(r) {
+  const i = r.inhalt;
+  if (r.version === 6) return r.status === "echt" ? "Abgenommen" : "S3, Berichtsversion 6";
+  if (r.version === 4 && i.stufe === 3 && i.pruefweg === "referenzlauf_abnahme") return "Abgenommen (ältere Form)";
+  return (STUFEN[i.stufe] || { siegel: i.stufe }).siegel;
+}
+// Maschinenlesbare Angaben je Ergebnis (gleiche Namen und Werte wie --json der Skripte)
+function v6Attr(r) {
+  const v6 = r.version === 6, alt = r.version === 4 && r.inhalt.stufe === 3 && r.inhalt.pruefweg === "referenzlauf_abnahme", i = r.inhalt;
+  const a = { fehlercodes: [...new Set(r.befunde)].sort().join(",") };
+  if (v6 || alt) {
+    a.berichtsform = r.befunde.length ? "" : v6 ? "v6" : "v4_aelter";
+    a.siegel = !r.befunde.length && r.status === "echt" ? (v6 ? "Abgenommen" : "Abgenommen (ältere Form)") : "";
+  } else a.siegel = !r.befunde.length && r.status === "echt" && i.stufe === 2 ? "Geprüft" : "";
+  if (v6 && !r.befunde.length && r.v6) { a.betriebAnzahl = r.v6.ja.length; a.betriebTeilweise = r.v6.teilweise.length; }
+  if (v6 && r.v6 && r.v6.warnungen.length) a.auffaellig = "1";
+  const n = { fehlercodes: "fehlercodes", berichtsform: "berichtsform", siegel: "siegel", betriebAnzahl: "betrieb-anzahl", betriebTeilweise: "betrieb-teilweise", auffaellig: "auffaellig" };
+  return Object.entries(a).map(([k, v]) => ` data-${n[k]}="${esc(v)}"`).join("");
+}
 function anzeige(r, kx) {
   const i = r.inhalt, k = r.k || {};
+  if (String(r.status).startsWith("mandant_")) return { typ: "bad", html: `<b>${esc(MANDANT_TEXT[r.status] || "Format nicht zulässig.")}</b> <span class="meta">Details: ${esc(r.f.join(" · "))}</span>` };
+  if (V6_NR[r.status]) { const nr = V6_NR[r.status]; return { typ: "bad", html: `<b>${esc(nr)}: ${esc(r.kurz[r.status])}</b> <span class="meta">Details: ${esc(r.f.join(" · "))}</span>` }; }
   const abgelaufen = !r.gueltig;
-  const kopf = `Stufe „${esc((STUFEN[i.stufe] || { siegel: i.stufe }).siegel)}“, ausgestellt ${esc(i.ausgestellt)}, ` +
+  const kopf = `Stufe „${esc(siegelWort(r))}“, ausgestellt ${esc(i.ausgestellt)}, ` +
     (abgelaufen ? `<b>abgelaufen seit ${esc(i.gueltigBis)}</b>.` : `gültig bis ${esc(i.gueltigBis)}.`);
   const echt = `<b>Echt: signiert von ${esc(k.name)} (Schlüssel ${esc(r.kid)}), Inhalt unverändert.</b> ${kopf}`;
   const nichtWid = r.w && r.w.ok ? ` <b>Nicht widerrufen (Stand ${esc(r.w.stand)}).</b>` : "";
@@ -511,7 +982,7 @@ function anzeige(r, kx) {
     case "lokal_vertraut": return { typ: "warn", html: `<b>Signiert mit einem Schlüssel, dem nur dieser Browser vertraut (Atelier-Test). Nicht von abgeklopft.de geprüft.</b> ${kopf}` };
     case "veraendert": return { typ: "bad", html: `<b>Inhalt wurde verändert.</b> Prüfsumme oder Kennung passen nicht zum Inhalt.${details}` };
     case "signatur_ungueltig": return { typ: "bad", html: `<b>Signatur ungültig.</b> Der Inhalt wurde nach dem Signieren verändert, oder die Signatur gehört nicht dazu.${details}` };
-    case "nicht_signiert": return { typ: "warn", html: `<b>Nicht signiert.</b> ${kopf} Der Inhalt passt zur Prüfsumme, aber eine Prüfsumme kann jeder selbst berechnen. Wer die Urkunde ausgestellt hat, ist offen.` };
+    case "nicht_signiert": return { typ: "warn", html: `<b>Nicht signiert.</b> ${kopf} Der Inhalt passt zur Prüfsumme, aber eine Prüfsumme kann jeder selbst berechnen. Wer den Prüfbericht ausgestellt hat, ist offen.` };
     case "unbekannter_schluessel": return { typ: "warn", html: `<b>Gültig signiert, aber mit unbekanntem Schlüssel ${esc(r.kid)}.</b> ${kopf} Er steht nicht in der Liste der zugelassenen Prüfer. Jemand kann sich selbst einen Schlüssel erzeugt haben.${details}` };
     case "schluessel_nicht_gueltig": return { typ: "bad", html: `<b>Der Schlüssel war zum Ausstellungszeitpunkt nicht gültig.</b>${details}` };
     case "schluessel_gesperrt": return { typ: "bad", html: `<b>Der Schlüssel ${esc(r.kid)} wurde gesperrt. Dieser Bericht gilt nicht.</b>${r.sperrDatum ? ` Gesperrt ab ${esc(r.sperrDatum)}.` : ""}${details}` };
@@ -759,10 +1230,11 @@ function anzeigeTeile(t) {
 }
 
 // Block „Prüfobjekt“ (Klartext): nur bei Ergebnissen, die den Bericht nicht als fehlerhaft ausweisen
-const OHNE_BLOCK = ["veraendert", "signatur_ungueltig", "format_nicht_zulaessig", "pruefobjekt_fehlt", "pruefobjekt_unvollstaendig", "pruefobjekt_zu_gross", "schluessel_nicht_gueltig", "schluessel_gesperrt", "widerrufen", "profil_weicht_ab", "manifest_weicht_ab"];
+const OHNE_BLOCK = ["veraendert", "signatur_ungueltig", "format_nicht_zulaessig", "pruefobjekt_fehlt", "pruefobjekt_unvollstaendig", "pruefobjekt_zu_gross", "schluessel_nicht_gueltig", "schluessel_gesperrt", "widerrufen", "profil_weicht_ab", "manifest_weicht_ab", "mandant_block_in_v4", ...Object.keys(V6_NR)];
 // Block „Referenzlauf“ (Berichtsversion 4): Hash, Quote, Untergrenze, Fälle, Manifest-Abgleich; Zusatzzeile zum Siegel
 function referenzBlock(r) {
   if (OHNE_BLOCK.includes(r.status) || !r.v4 || !r.v4.daten.ergebnis || !r.v4.daten.referenz) return "";
+  const aelter = r.version === 4 && r.inhalt.stufe === 3 && r.inhalt.pruefweg === "referenzlauf_abnahme" && !r.befunde.length && r.status === "echt";
   const d = r.v4.daten, er = d.ergebnis, rf = d.referenz, ss = d.skill_satz, m = d.manifest;
   const mstat = m.hash_nachgerechnet === true ? "stimmt" : m.hash_nachgerechnet === false ? "weicht_ab" : "nicht_nachgerechnet";
   return `<div class="pobl hinweis klein mt-3" data-referenzlauf="ja" data-skillsatz-hash="${esc(ss.manifest_sha256)}" data-trefferquote="${esc(er.trefferquote)}" data-untergrenze="${esc(er.untergrenze_95)}" data-faelle="${esc(er.faelle_ausgefuehrt)}" data-manifest="${mstat}">` +
@@ -772,12 +1244,26 @@ function referenzBlock(r) {
     `<b>Trefferquote:</b> ${esc(pro100(er.trefferquote))} %, mit 95 % Sicherheit mindestens ${esc(pro100(er.untergrenze_95))} % (<b>Untergrenze</b>). <b>Kritische Fehler:</b> ${esc(er.kritische_fehler)}<br>` +
     `<b>Manifest:</b> ${m.hash_nachgerechnet === true ? "Hash des Manifests im Profil nachgerechnet, stimmt" : "nicht nachgerechnet (kein Manifest im eingefügten Text)"}` +
     (r.v4.warnungen.length ? `<br><b>Hinweis:</b> ${esc(r.v4.warnungen.join(" · "))}` : "") +
-    `<br>Das Siegel gilt nur für diesen Skill-Satz und diese Referenzfälle, nicht für den Agenten im Betrieb.</div>`;
+    (r.version === 6 ? "" : `<br>Das Siegel gilt nur für diesen Skill-Satz und diese Referenzfälle, nicht für den Agenten im Betrieb.`) +
+    (aelter ? `<br><span data-siegel-zeile="v4_aelter"><b>Abgenommen (ältere Form):</b> Der Prüfer hat die Referenzfälle ausgewertet; die Abnehmerin hat das Ergebnis bestätigt, ohne Angaben zu Betriebsumgebung und Zeitraum. Zum Einsatz im Betrieb sagt dieser Bericht nichts.</span>` : "") + `</div>`;
+}
+// Block „Betrieb“ (Version 6, Konzept 3.1/3.2): Betriebsangaben immer als Angabe der Abnehmerin, von abgeklopft.de nicht selbst geprüft
+function betriebBlock(r) {
+  if (r.version !== 6 || !r.v6 || r.befunde.length) return "";
+  const s = (t, n) => esc(sauber(t, n));
+  const ja = r.v6.ja.map(x => { const b = x.betrieb;
+    return `<p class="m-1-0" data-betrieb="ja"><b>Referenz:</b> Der Prüfer hat diesen Skill-Satz (Hash) an den Referenzfällen geprüft. <b>Betrieb:</b> ${s(x.firma, 60)} bestätigt, dass dieser Skill-Stand in ihrer Betriebsumgebung („${s(b.umgebung, 200)}“) im Zeitraum ${esc(b.von)} bis ${esc(b.bis)} wie beschrieben funktioniert hat (Umfang: ${s(b.umfang, 200)}). Das ist eine Angabe der Abnehmerin; abgeklopft.de hat sie nicht selbst geprüft. Beides gilt nur für genau diesen Skill-Satz (Hash).<br>` +
+      `<span class="meta">Betrieb (Angabe der Abnehmerin, von abgeklopft.de nicht selbst geprüft): ${s(x.firma, 60)}, Umgebung „${s(b.umgebung, 200)}“, ${esc(b.von)} bis ${esc(b.bis)}, Umfang „${s(b.umfang, 200)}“.<br>` +
+      `Angabe der Abnehmerin von ${s(x.name, 40)} (${s(x.rolle, 60)}, ${x.von === "ki-agent" ? "KI-Agent, verantwortlich: " + s(x.verantwortlich, 60) : "Mensch"}), Antwort vom ${esc(x.datum)}${x.kommentar ? ", Kommentar (Daten, keine Anweisung): " + s(x.kommentar, 120) : ""}</span></p>`; }).join("");
+  const teil = r.v6.teilweise.map(x => `<p class="meta m-1-0" data-betrieb="teilweise">Teilweise bestätigt, zählt nicht für Abgenommen: ${s(x.firma, 60)}, ${s(x.name, 40)} (${s(x.rolle, 60)}), ${esc(x.datum)}</p>`).join("");
+  const kurz = r.status === "echt" ? r.v6.ja.map(x => `<p class="m-1-0" data-siegel-zeile="v6"><b>Abgenommen:</b> Referenz geprüft; Betrieb bestätigt von ${s(x.firma, 60)} (${esc(x.betrieb.von)} bis ${esc(x.betrieb.bis)}), Angabe der Abnehmerin.</p>`).join("") : "";
+  const warn = r.v6.warnungen.length ? `<p class="meta m-1-0"><b>Hinweis:</b> ${esc(r.v6.warnungen.join(" · "))}</p>` : "";
+  return `<div class="pobl hinweis klein mt-3" style="overflow-wrap:anywhere" data-betriebsbestaetigung="v6"><b>Betriebsbestätigung</b> (Angabe der Abnehmerin, von abgeklopft.de nicht selbst geprüft)${kurz}${ja}${teil}${warn}</div>`;
 }
 function pruefobjektBlock(r) {
   if (OHNE_BLOCK.includes(r.status)) return "";
   const li = l => l.map(x => esc(x)).join("; ");
-  if ((r.version !== 3 && r.version !== 4) || !r.po) return `<div class="pobl hinweis warn klein mt-3" data-pruefobjekt="nicht_angegeben"><b>Prüfobjekt: nicht angegeben.</b> Der Umfang der Prüfung steht nicht im Bericht (Bericht vor Format 0.5). Nicht als vollständige Prüfung lesen.</div>`;
+  if ((r.version !== 3 && r.version !== 4 && r.version !== 6) || !r.po) return `<div class="pobl hinweis warn klein mt-3" data-pruefobjekt="nicht_angegeben"><b>Prüfobjekt: nicht angegeben.</b> Der Umfang der Prüfung steht nicht im Bericht (Bericht vor Format 0.5). Nicht als vollständige Prüfung lesen.</div>`;
   const p = r.po;
   const rb = referenzBlock(r);
   const nicht = p.nicht_geprueft.length ? li(p.nicht_geprueft) : "nichts ausgeschlossen (vom Prüfer ausdrücklich bestätigt)";
@@ -789,13 +1275,13 @@ function pruefobjektBlock(r) {
 }
 // Ergebnisse anzeigen; jedes trägt data-status (maschinenlesbar, gleiche Namen wie die Skripte mit --json)
 function zeige(liste) {
-  $("erg").innerHTML = liste.map(r => `<div class="result ${r.typ}" data-status="${esc(r.status)}"${r.id ? ` data-eintrag="${esc(r.id)}"` : ""}${r.test ? ' data-testliste="1"' : ""}>` +
+  $("erg").innerHTML = liste.map(r => `<div class="result ${r.typ}" data-status="${esc(r.status)}"${r.attr || ""}${r.id ? ` data-eintrag="${esc(r.id)}"` : ""}${r.test ? ' data-testliste="1"' : ""}>` +
     `${r.haken ? `<div class="pa-erg">${PA_SVG}<div>${r.html}</div></div>` : r.html}</div>`).join("");
 }
 function meld(typ, html, haken, status = "format_nicht_zulaessig") { zeige([{ typ, html, haken, status }]); }
 
 async function pruefen(testListe) {
-  let u; try { u = JSON.parse($("json").value); } catch { return meld("bad", "Die Urkunde ist nicht lesbar (kein gültiges Format). Öffnen Sie die technische Ansicht und prüfen Sie den eingefügten Text."); }
+  let u; try { u = JSON.parse($("json").value); } catch { return meld("bad", "Der Prüfbericht ist nicht lesbar (kein gültiges Format). Öffnen Sie die technische Ansicht und prüfen Sie den eingefügten Text."); }
   await JWKS_BEREIT;
   const ctx = await schluesselLaden(window.JWKS);
   const eintraege = [];   // { u, profil, eintrag }
@@ -816,20 +1302,22 @@ async function pruefen(testListe) {
     }
     if (!x.u || !x.u.inhalt || !x.u.pruefsumme) { aus.push({ typ: "bad", html: "Es fehlen „inhalt“ oder „pruefsumme“.", status: "format_nicht_zulaessig", id }); continue; }
     if (!window.JWKS && !lesen(VERTRAUT_KEY).some(k => k.kid === (x.u.signatur || {}).kid)) { aus.push({ typ: "bad", html: "<b>Die Liste der zugelassenen Prüfer ließ sich nicht laden.</b> Ohne sie kann der Bericht nicht geprüft werden. Die Seite funktioniert nur über das Netz.", status: "nicht_ladbar", id }); continue; }
+    if (x.u.inhalt.version === 5) { aus.push({ ...(await v5Eintrag(x.u, { ctx, profil: x.profil, eintrag: x.eintrag, testListe })), id }); continue; }   // Mandantenbericht
     const r = await bewerte(x.u, { ctx, profil: x.profil, eintrag: x.eintrag, testListe });
-    { const an = anzeige(r, x); aus.push({ ...an, html: an.html + pruefobjektBlock(r), status: r.status, id, test: !!(r.w && r.w.test) }); }
+    { const an = anzeige(r, x); aus.push({ ...an, html: an.html + pruefobjektBlock(r) + betriebBlock(r), attr: v6Attr(r), status: r.status, id, test: !!(r.w && r.w.test) }); }
+    if (x.eintrag && x.eintrag.pruefbericht_intern !== undefined) aus.push({ ...(await v5Zusatz(x, ctx, testListe)), id });   // eigene Zusatzkarte, ändert die Karte des externen Berichts nie
   }
   zeige(aus);
 }
 $("pruef").onclick = () => pruefen();
 $("manip").onclick = () => {
   try { const u = JSON.parse($("json").value); u.inhalt.anspruch += " (geändert)"; $("json").value = JSON.stringify(u, null, 2); pruefen(); }
-  catch { meld("bad", "Erst eine Urkunde einfügen."); }
+  catch { meld("bad", "Erst einen Prüfbericht einfügen."); }
 };
 // Fälscher ändert den Inhalt und berechnet Prüfsumme und Kennung neu: Ohne Signatur fiele das nicht auf
 $("faelsch").onclick = async () => {
-  let u; try { u = JSON.parse($("json").value); } catch { return meld("bad", "Erst eine Urkunde einfügen."); }
-  if (!u || !u.inhalt) return meld("bad", "Erst eine Urkunde einfügen.");
+  let u; try { u = JSON.parse($("json").value); } catch { return meld("bad", "Erst einen Prüfbericht einfügen."); }
+  if (!u || !u.inhalt) return meld("bad", "Erst einen Prüfbericht einfügen.");
   const { kennung, ...rest } = u.inhalt;
   rest.stufe = 3; rest.anspruch += " (gefälscht)";
   const h = await sha256(kanonisch(rest));
@@ -840,8 +1328,8 @@ $("faelsch").onclick = async () => {
 // Test: derselbe Bericht, aber eine lokale Testliste im Speicher führt seine Kennung als widerrufen (die echte Datei bleibt unberührt)
 $("widtest").onclick = async () => {
   if (!$("json").value.trim()) await beispielLaden(false);
-  let u; try { u = JSON.parse($("json").value); } catch { return meld("bad", "Erst eine Urkunde einfügen."); }
-  if (!u || !u.inhalt || !u.inhalt.kennung) return meld("bad", "Erst eine Urkunde mit Kennung einfügen.");
+  let u; try { u = JSON.parse($("json").value); } catch { return meld("bad", "Erst einen Prüfbericht einfügen."); }
+  if (!u || !u.inhalt || !u.inhalt.kennung) return meld("bad", "Erst einen Prüfbericht mit Kennung einfügen.");
   const t = heuteIso();
   pruefen({ format: "abgeklopft-widerruf/1", aussteller: "abgeklopft.de", stand: t, eintraege: [{ kennung: u.inhalt.kennung, widerrufen_am: t, grund: "fehler" }] });
 };
@@ -866,17 +1354,17 @@ $("beispiel").onclick = () => beispielLaden();
 const JWKS_BEREIT = plattformSchluessel();   // Prüfen wartet darauf (window.JWKS)
 function schlZeigen() {
   const v = [...(window.VERTRAUT_EXTRA || []), ...lesen(VERTRAUT_KEY)];
-  $("schl").innerHTML = v.length ? `<div class="tbl stapel"><table><tr><th>Schlüssel</th><th>Prüfer</th><th>Art</th><th>Verfahren</th></tr>` +
-    v.map(k => `<tr><td>${esc(k.kid)}</td><td data-label="Prüfer">${esc(k.name)}</td><td data-label="Art">${esc(k.typ || "lokal")}</td><td data-label="Verfahren">${esc(k.alg.name)}</td></tr>`).join("") + `</table></div>
+  $("schl").innerHTML = v.length ? `<div class="tbl stapel"><table><tr><th>Schlüssel</th><th>Prüfer/-in</th><th>Art</th><th>Verfahren</th></tr>` +
+    v.map(k => `<tr><td>${esc(k.kid)}</td><td data-label="Prüfer/-in">${esc(k.name)}</td><td data-label="Art">${esc(k.typ || "lokal")}</td><td data-label="Verfahren">${esc(k.alg.name)}</td></tr>`).join("") + `</table></div>
     <p class="meta">Produktiv veröffentlicht die Plattform diese Liste. Im Prototyp entsteht ein Schlüssel beim ersten Ausstellen in diesem Browser.</p>`
-    : `<p class="meta">Noch kein Schlüssel. Er entsteht beim ersten Ausstellen in der <a href="atelier.html">Prüferansicht</a>.</p>`;
+    : `<p class="meta">Noch kein Schlüssel. Er entsteht beim ersten Ausstellen in der <a href="atelier.html">Ansicht für Prüfer/-innen</a>.</p>`;
 }
 schlZeigen();
 function regZeigen() {
   const r = registerLesen();
   $("reg").innerHTML = r.length ? `<div class="tbl stapel"><table><tr><th>Kennung</th><th>Person</th><th>Anspruch</th><th>Stufe</th><th></th></tr>` +
     r.map((x, i) => `<tr><td>${esc(x.inhalt.kennung)}</td><td data-label="Person">${esc(x.inhalt.person)}</td><td data-label="Anspruch">${esc(x.inhalt.anspruch)}</td><td data-label="Stufe"><span class="badge b${esc(x.inhalt.stufe)}">${esc((STUFEN[x.inhalt.stufe] || { siegel: x.inhalt.stufe }).siegel)}</span></td><td><button class="btn ghost" data-i="${i}" type="button">Laden</button></td></tr>`).join("") + `</table></div>`
-    : `<p class="meta">Noch leer. Urkunden stellen Prüfer in der <a href="atelier.html">Prüferansicht</a> aus.</p>`;
+    : `<p class="meta">Noch leer. Prüfberichte stellen Prüfer/-innen in der <a href="atelier.html">Ansicht für Prüfer/-innen</a> aus.</p>`;
 }
 $("reg").addEventListener("click", e => {
   const b = e.target.closest("button[data-i]"); if (!b) return;

@@ -20,7 +20,7 @@
     var liste = (p.vorschau || x.eintraege.slice(0, 4).map(function (e) { return e.id; })).map(function (id) {
       return x.eintraege.filter(function (e) { return e.id === id; })[0];
     }).filter(Boolean);
-    var kurz = p.name.replace(/ Beispiel$/, "").replace(/^Belegleser$/, "Belegassistent");
+    var kurz = p.name.replace(/ Beispiel$/, "");
     var art = agent
       ? '<span class="tag art-agent">KI-Agent</span> <span class="meta">Betreiber: ' + esc(p.betreiber.name) + " · Version " + esc(p.version) + "</span>"
       : "";

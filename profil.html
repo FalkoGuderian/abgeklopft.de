@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://abgeklopft-api.falko-guderian.workers.dev http://localhost:8787; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://abgeklopft-api.falko-guderian.workers.dev; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Profil · abgeklopft.de</title>
-<link rel="stylesheet" href="/style.css?v=5cba65e7">
+<link rel="stylesheet" href="/style.css?v=e95acf3a">
 <link rel="alternate" type="application/json" href="/alex.json" title="Nachweise maschinenlesbar" id="jsonlink">
 <link rel="help" type="text/plain" href="/llms.txt" title="Anleitung für KI-Agenten">
 <script>
@@ -53,7 +53,7 @@
   </div>
 </main>
 <footer><div class="wrap mitte"><ul class="fuss"><li><a href="/index.html">Geprüft mit abgeklopft.de</a></li><li><a href="/verify.html">Wie lese ich die Stufen?</a></li><li><a href="/alex.json" id="jsonfuss">Für KI-Agenten</a></li><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li></ul></div></footer>
-<script src="/data.js?v=0cb47df9"></script><script src="/app.js?v=ba1da2e1"></script>
+<script src="/data.js?v=b32995e9"></script><script src="/app.js?v=1c6f8b1d"></script>
 <script>
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
@@ -68,7 +68,7 @@ const linkPfad = lesbar ? "/v1/p/" + pm[1] + "/" + pm[2] : linkId ? "/v1/l/" + e
 function kopf(p, adresse, beispiel) {
   const ag = p.art === "ki-agent";
   // Beispiele: gleiche Darstellung wie die Karten auf der Startseite (Band, kein Profilkreis, kein Etikett „Person“)
-  const kurz = p.name.replace(/ Beispiel$/, "").replace(/^Belegleser$/, "Belegassistent");
+  const kurz = p.name.replace(/ Beispiel$/, "");
   $("av").style.display = beispiel ? "none" : "";
   $("profilteil").classList.toggle("mock", !!beispiel);
   if (!$("profilteil").querySelector(".band")) { const b = document.createElement("span"); b.className = "band"; b.setAttribute("aria-hidden", "true"); b.textContent = "Fiktives Beispiel"; b.hidden = true; $("profilteil").prepend(b); }
@@ -114,14 +114,14 @@ if (linkId || vorschau || lesbar) {
   // Persönlicher Link oder Vorschau: nur das Logo, keine Navigation, keine Beispiele
   $("hauptnav").style.display = "none"; $("reiterleiste").style.display = "none";
   $("profilteil").hidden = true;
-  $("proto").textContent = vorschau ? "Vorschau · so sieht ein Abnehmer Ihr Profil" : "Persönlicher Link · abgeklopft.de";
+  $("proto").textContent = vorschau ? "Vorschau · so sieht eine abnehmende Person Ihr Profil" : "Persönlicher Link · abgeklopft.de";
 }
 
 if (vorschau) {
   const k = kontoLesen();
   if (!k) $("vorab").innerHTML = `<h1 class="meldung-h1">Vorschau nicht verfügbar</h1><div class="result bad mt-5">Auf diesem Gerät ist kein Profil geöffnet. <a href="/teilen.html">Zum Einreichen</a></div>`;
   else api("GET", "/v1/profile/" + k.id, undefined, k.schluessel).then(d => {
-    $("vorab").innerHTML = `<div class="note mt-5">Vorschau mit allen Einträgen. Ein Abnehmer sieht nur die Einträge, die Sie für seinen Link wählen. Diese Vorschau zählt nicht als Öffnung. <a href="/teilen.html">Zurück zu Mein Profil</a></div>`;
+    $("vorab").innerHTML = `<div class="note mt-5">Vorschau mit allen Einträgen. Eine abnehmende Person sieht nur die Einträge, die Sie für ihren Link wählen. Diese Vorschau zählt nicht als Öffnung. <a href="/teilen.html">Zurück zu Mein Profil</a></div>`;
     serverProfil(d, null);
   }, e => { $("vorab").innerHTML = `<h1 class="meldung-h1">Vorschau nicht verfügbar</h1><div class="result bad mt-5">${esc(e.message)} <a href="/teilen.html">Zum Einreichen</a></div>`; });
 } else if (linkId || lesbar) {
@@ -166,7 +166,7 @@ if (vorschau) {
     betreiberKasten(PROFIL.betreiber, PROFIL.version, PROFIL.versionHinweis, `<span class="badge b${st}">${STUFEN[st].siegel}</span>`);
   }
   $("wahl").innerHTML = Object.entries(PROFILE).map(([id, x]) =>
-    `<a href="profil.html${id === "alex" ? "" : "?p=" + id}"${id === PROFIL_ID ? ' aria-current="page"' : ""}>${esc(x.profil.name.replace(/ Beispiel$/, "").replace(/^Belegleser$/, "Belegassistent"))}${x.profil.art === "ki-agent" ? ' <span class="tag art-agent">KI-Agent</span>' : ""}</a>`).join("");
+    `<a href="profil.html${id === "alex" ? "" : "?p=" + id}"${id === PROFIL_ID ? ' aria-current="page"' : ""}>${esc(x.profil.name.replace(/ Beispiel$/, ""))}${x.profil.art === "ki-agent" ? ' <span class="tag art-agent">KI-Agent</span>' : ""}</a>`).join("");
   if (!PROFIL.erfunden) $("hinweis").hidden = true;
   else if (agent) $("hinweis").textContent = "Fiktives Beispiel. Agent, Betreiber, Firmen und Personen sind Platzhalter. Klicken Sie auf einen Eintrag, um Prüfweg, Prüfvermerk und Bestätigungen zu sehen.";
   profilZeigen("liste", PORTFOLIO, null);

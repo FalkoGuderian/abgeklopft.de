@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://abgeklopft-api.falko-guderian.workers.dev http://localhost:*; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://abgeklopft-api.falko-guderian.workers.dev; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<title>Prüferbereich · Login · abgeklopft.de</title>
-<link rel="stylesheet" href="style.css?v=aaa6c85d">
+<title>Bereich für Prüfer/-innen · Login · abgeklopft.de</title>
+<link rel="stylesheet" href="style.css?v=e95acf3a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body class="pb">
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-<div class="proto">Prüferbereich · nur für zugelassene Prüfer</div>
+<div class="proto">Bereich für <span class="nb">Prüfer/-innen</span> · nur für zugelassene <span class="nb">Prüfer/-innen</span></div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/index.html">abge<span>klopft</span><small class="claim">Prüferbereich</small></a>
+  <a class="logo" href="/index.html">abge<span>klopft</span><small class="claim">Für Prüfer/-innen</small></a>
   <nav aria-label="Hauptmenü"><a href="/index.html">Start</a><a href="/teilen.html">Einreichen</a><a href="/gutachter.html" aria-current="page">Prüfen</a><a href="/abnehmer.html">Abnehmen</a><a href="/so-gehts.html">So geht's</a></nav>
 </div></header>
-<nav class="reiter wrap" aria-label="Bereiche von Prüfen"><a href="/gutachter.html">Prüfer werden</a><a href="/pruefer.html" aria-current="page">Login</a></nav>
+<nav class="reiter wrap" aria-label="Bereiche von Prüfen"><a href="/gutachter.html">Prüfer/-in werden</a><a href="/pruefer.html" aria-current="page">Login</a></nav>
 <main id="inhalt" tabindex="-1" class="wrap schmal">
-  <h1 class="mt-0">Prüferbereich</h1>
+  <h1 class="mt-0">Bereich für Prüfer/-innen</h1>
   <p class="meta">Hier holen Sie sich Prüfaufträge aus der Warteschlange, prüfen die Einträge und stellen sie auf „Geprüft“. Ihr Schlüssel bleibt nur im Arbeitsspeicher dieser Seite: Er wird nirgends gespeichert und verschwindet beim Neuladen oder Abmelden. Der Server setzt den Inhalt des Berichts selbst zusammen, hier wählen Sie nur aus.</p>
   <div id="serverhinweis" class="note" hidden></div>
 
-  <div class="reiter-leiste" role="tablist" hidden aria-label="Bereiche des Prüferbereichs" id="reiter">
+  <div class="reiter-leiste" role="tablist" hidden aria-label="Bereiche für Prüfer/-innen" id="reiter">
     <button type="button" role="tab" id="t-warte" aria-selected="true" aria-controls="p-warte">Warteschlange</button>
     <button type="button" role="tab" id="t-meine" aria-selected="false" aria-controls="p-meine">Meine Aufträge</button>
     <button type="button" role="tab" id="t-frei" aria-selected="false" aria-controls="p-pruefen" hidden>Ohne Auftrag (Admin)</button>
@@ -35,13 +35,13 @@
   <section class="card" id="s-anmelden">
     <h2>Anmelden</h2>
     <form id="f-anmelden" autocomplete="off">
-      <label for="schluessel">Prüfer-Schlüssel</label>
+      <label for="schluessel">Schlüssel (Prüfer/-in)</label>
       <input id="schluessel" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" required>
       <div class="knoepfe"><button class="btn" type="submit" id="b-anmelden">Anmelden</button></div>
     </form>
     <div id="m-anmelden" role="status" aria-live="polite"></div>
     <div id="angemeldet" hidden>
-      <dl class="kv"><dt>Prüfer</dt><dd id="a-name"></dd><dt>Signierschlüssel</dt><dd id="a-kid"></dd></dl>
+      <dl class="kv"><dt>Prüfer/-in</dt><dd id="a-name"></dd><dt>Signierschlüssel</dt><dd id="a-kid"></dd></dl>
     </div>
   </section>
 
@@ -49,7 +49,7 @@
     <!-- Warteschlange -->
     <section class="card" id="p-warte" role="tabpanel" aria-labelledby="t-warte">
       <h2>Warteschlange</h2>
-      <p class="meta">Aufträge, die ein Prüfer übernehmen kann. Sie sehen Name und Adresse des Einreichers, damit Sie Bindungen erkennen. Ihr eigenes Profil und Profile mit eingetragener Bindung erscheinen hier nie. Mit „Übernehmen“ erklären Sie, dass Sie keine Bindung zum Einreicher haben.</p>
+      <p class="meta">Aufträge, die eine prüfende Person übernehmen kann. Sie sehen Name und Adresse der einreichenden Person, damit Sie Bindungen erkennen. Ihr eigenes Profil und Profile mit eingetragener Bindung erscheinen hier nie. Mit „Übernehmen“ erklären Sie, dass Sie keine Bindung zur einreichenden Person haben.</p>
       <div class="knoepfe mt-2"><button class="btn ghost" type="button" id="b-warte-neu">Aktualisieren</button><span class="meta as-center" id="w-kapazitaet"></span></div>
       <div id="m-warte" role="status" aria-live="polite"></div>
       <div id="l-warte"></div>
@@ -77,7 +77,7 @@
           <button class="btn ghost" type="button" id="b-zurueck">Zu „Meine Aufträge“</button>
         </div>
         <div id="a-fragebox" hidden class="mt-4">
-          <label for="a-frage">Rückfrage an den Einreicher (höchstens 500 Zeichen)</label>
+          <label for="a-frage">Rückfrage an die einreichende Person (höchstens 500 Zeichen)</label>
           <textarea id="a-frage" maxlength="500"></textarea>
           <div class="knoepfe"><button class="btn ghost" type="button" id="b-frage">Rückfrage stellen</button></div>
         </div>
@@ -134,13 +134,21 @@
         <p class="meta" id="ziel-hinweis"></p>
       </div>
       <div class="zeile">
-        <div><label for="stufe">Stufe</label><select id="stufe"><option value="S2">S2 · Geprüft</option><option value="S3">S3 · Geprüft und von Dritten bestätigt</option></select></div>
+        <div><label for="stufe">Stufe</label><select id="stufe"><option value="S2">S2 · Geprüft</option><option value="S3">S3 · Abgenommen (von Dritten bestätigt)</option></select></div>
         <div><label for="weg">Prüfweg</label><select id="weg"></select></div>
         <div><label for="tage">Laufzeit</label><select id="tage"></select></div>
       </div>
       <div id="bestaetigungen" hidden>
         <label>Bestätigungen für diesen Bericht (nur „ja“ und „teilweise“)</label>
+        <p class="meta" id="best-hinweis" hidden>Bei Skill-Sätzen zählt für S3 nur „Ja“ mit vollständigen Betriebsangaben und gesetztem Haken. „Teilweise“ kann zusätzlich im Bericht stehen, begründet aber kein S3. Die Betriebsangaben sind Angaben der abnehmenden Person; Sie prüfen Herkunft und Stimmigkeit, nicht die Richtigkeit im Betrieb.</p>
         <div id="bestaetigungen-liste"></div>
+      </div>
+      <div id="unab-box" class="card mt-3" hidden>
+        <h3 class="m-4-0-1">Fragen an Prüfer/-innen zur Abnahme (S3)</h3>
+        <label class="wahl"><input type="checkbox" id="unab-ok"><span>Die abnehmende Person ist vom Betreiber des Agenten unabhängig (kein Interessenkonflikt).</span></label>
+        <label for="unab-herkunft">Wie haben Sie die Herkunft der Antwort geprüft?</label>
+        <select id="unab-herkunft"><option value="">Bitte wählen</option><option value="rueckruf">Rückruf</option><option value="dienst_email">Dienst-E-Mail</option><option value="unterlage">Unterlage</option><option value="sonstiges">Sonstiges</option></select>
+        <p class="meta">Beide Angaben sind Pflicht und stehen im Protokoll der Prüfer/-innen, nicht im Bericht. Der Server weist nur darauf hin, wenn Name oder Firma der abnehmenden Person mit dem Betreiber übereinstimmen; das ist kein Beweis.</p>
       </div>
       <div id="ss-box" hidden>
         <h2 class="mt-5">Skill-Satz und Referenzlauf</h2>
@@ -191,7 +199,7 @@
           <button class="btn" type="button" id="b-signieren" disabled>Signieren</button>
           <button class="btn ghost" type="button" id="b-ablehnen">Ablehnen (nur Protokoll)</button>
         </div>
-        <div id="grund-zeile" hidden class="mt-3"><label for="a-grund">Grund der Ablehnung (sieht der Einreicher)</label><select id="a-grund"><option value="nicht_nachweisbar">Die Angabe ließ sich nicht nachweisen</option><option value="beleg_fehlt">Der Beleg fehlt oder war nicht erreichbar</option></select></div>
+        <div id="grund-zeile" hidden class="mt-3"><label for="a-grund">Grund der Ablehnung (sieht die einreichende Person)</label><select id="a-grund"><option value="nicht_nachweisbar">Die Angabe ließ sich nicht nachweisen</option><option value="beleg_fehlt">Der Beleg fehlt oder war nicht erreichbar</option></select></div>
         <div id="m-signieren" role="status" aria-live="polite"></div>
       </div>
     </section>
@@ -203,7 +211,7 @@
       <p class="meta">Der Eintrag fällt sofort auf S1 zurück. Die öffentliche Widerrufsliste (Format abgeklopft-widerruf/2) auf der Webseite ändert sich dadurch nicht von selbst: Kennung und Prüfsumme gehören danach in widerruf_eingabe.json, dann signiert widerruf_signieren.mjs die Liste neu (siehe Hinweis nach dem Widerruf).</p>
       <div id="w-code-zeile" hidden>
         <label for="w-code">Grund des Widerrufs (fest vorgegeben; bei einer normalen Änderung des Skill-Satzes wird nie widerrufen, der Bericht gilt dann einfach nur für seinen alten Hash)</label>
-        <select id="w-code"><option value="satz_kompromittiert">Geheimer Referenzsatz ist kompromittiert</option><option value="leckage">Leckage entdeckt (Antworten stecken im Skill-Satz)</option><option value="pruefer_fehler">Fehler im Verfahren oder beim Prüfer</option><option value="fehlverhalten_im_betrieb">Fehlverhalten der geprüften Version im Betrieb</option><option value="auf_wunsch">Auf Wunsch des Betreibers</option></select>
+        <select id="w-code"><option value="satz_kompromittiert">Geheimer Referenzsatz ist kompromittiert</option><option value="leckage">Leckage entdeckt (Antworten stecken im Skill-Satz)</option><option value="pruefer_fehler">Fehler im Verfahren oder bei der prüfenden Person</option><option value="fehlverhalten_im_betrieb">Fehlverhalten der geprüften Version im Betrieb</option><option value="auf_wunsch">Auf Wunsch des Betreibers</option></select>
       </div>
       <label for="w-grund">Grund (kurz, höchstens 200 Zeichen, wird nicht gespeichert)</label>
       <input id="w-grund" maxlength="200">
@@ -229,13 +237,13 @@
       <div id="m-bew" role="status" aria-live="polite"></div>
       <div id="bew-liste"></div>
       <div id="neuer-schluessel" hidden class="result warn">
-        <b>Neuer Prüfer-Schlüssel für <span id="ns-name"></span></b>
+        <b>Neuer Schlüssel (Prüfer/-in) für <span id="ns-name"></span></b>
         <p class="meta m-2-0">Der Schlüssel wird nur jetzt angezeigt. Bitte persönlich übergeben. Er ist nirgends gespeichert.</p>
         <div id="ns-wert" class="code-gross"></div>
         <div class="knoepfe mt-2"><button class="btn" type="button" id="b-ns-kopieren">Kopieren</button><button class="btn ghost" type="button" id="b-ns-weg">Ausblenden</button></div>
         <div id="m-ns" role="status" aria-live="polite"></div>
       </div>
-      <h3 class="m-5-0-1">Prüfer</h3>
+      <h3 class="m-5-0-1">Prüfer/-in</h3>
       <div id="m-prl" role="status" aria-live="polite"></div>
       <div id="t-pruefer" hidden></div>
     </section>
@@ -265,9 +273,9 @@ let vorschau = null;
 let meineId = "";
 let modus = null;               // null | { typ: "auftrag", id } | { typ: "frei" } (frei: nur Administratoren, ohne Auftrag)
 let auftrag = null;             // zuletzt geladener Auftrag (Prüfer-Ansicht)
-const FRIST_NAME = { liegt_bis: "Liegt in der Warteschlange bis", start_bis: "Beginnen bis", pruefung_bis: "Prüfen bis", antwort_bis: "Antwort des Einreichers bis" };
-const GRUND_NAME = { nicht_nachweisbar: "Die Angabe ließ sich nicht nachweisen.", beleg_fehlt: "Der Beleg fehlt oder war nicht erreichbar.", keine_antwort: "Der Einreicher hat auf die Rückfrage nicht geantwortet.", frist_abgelaufen: "Der Auftrag wurde nicht rechtzeitig übernommen.", zurueckgezogen: "Der Einreicher hat den Auftrag zurückgezogen." };
-const EREIGNIS = { beantragt: "Beantragt", art_gewaehlt: "Prüfart gewählt", art_bestaetigt: "Prüfart bestätigt", art_geaendert: "Prüfart geändert", uebernommen: "Von einem Prüfer übernommen", zugewiesen: "Vom Admin zugewiesen", gestartet: "Prüfung begonnen", rueckfrage: "Rückfrage gestellt", antwort: "Einreicher hat geantwortet", abgegeben: "Zurück in die Warteschlange", abgegeben_in_rueckfrage: "Zurück in die Warteschlange (aus der Rückfrage)", freigegeben_in_rueckfrage: "Vom Admin freigegeben (aus der Rückfrage)", freigegeben_ausschluss_in_rueckfrage: "Freigegeben (Bindung)", freigegeben: "Vom Admin freigegeben", freigegeben_ausschluss: "Freigegeben (Bindung)", signiert: "Geprüft", widerrufen: "Bericht widerrufen", zurueck_in_warteschlange: "Nicht begonnen: zurück in die Warteschlange", erinnerung_an_pruefer: "Erinnerung: Prüffrist überschritten", keine_antwort: "Abgelehnt: keine Antwort", frist_abgelaufen: "Abgelaufen", eintrag_geaendert: "Eintrag geändert", zurueckgezogen: "Zurückgezogen", nicht_nachweisbar: "Abgelehnt: nicht nachweisbar", beleg_fehlt: "Abgelehnt: Beleg fehlt" };
+const FRIST_NAME = { liegt_bis: "Liegt in der Warteschlange bis", start_bis: "Beginnen bis", pruefung_bis: "Prüfen bis", antwort_bis: "Antwort der einreichenden Person bis" };
+const GRUND_NAME = { nicht_nachweisbar: "Die Angabe ließ sich nicht nachweisen.", beleg_fehlt: "Der Beleg fehlt oder war nicht erreichbar.", keine_antwort: "Die einreichende Person hat auf die Rückfrage nicht geantwortet.", frist_abgelaufen: "Der Auftrag wurde nicht rechtzeitig übernommen.", zurueckgezogen: "Die einreichende Person hat den Auftrag zurückgezogen." };
+const EREIGNIS = { beantragt: "Beantragt", art_gewaehlt: "Prüfart gewählt", art_bestaetigt: "Prüfart bestätigt", art_geaendert: "Prüfart geändert", uebernommen: "Von einer prüfenden Person übernommen", zugewiesen: "Vom Admin zugewiesen", gestartet: "Prüfung begonnen", rueckfrage: "Rückfrage gestellt", antwort: "Einreicher/-in hat geantwortet", abgegeben: "Zurück in die Warteschlange", abgegeben_in_rueckfrage: "Zurück in die Warteschlange (aus der Rückfrage)", freigegeben_in_rueckfrage: "Vom Admin freigegeben (aus der Rückfrage)", freigegeben_ausschluss_in_rueckfrage: "Freigegeben (Bindung)", freigegeben: "Vom Admin freigegeben", freigegeben_ausschluss: "Freigegeben (Bindung)", signiert: "Geprüft", widerrufen: "Bericht widerrufen", zurueck_in_warteschlange: "Nicht begonnen: zurück in die Warteschlange", erinnerung_an_pruefer: "Erinnerung: Prüffrist überschritten", keine_antwort: "Abgelehnt: keine Antwort", frist_abgelaufen: "Abgelaufen", eintrag_geaendert: "Eintrag geändert", zurueckgezogen: "Zurückgezogen", nicht_nachweisbar: "Abgelehnt: nicht nachweisbar", beleg_fehlt: "Abgelehnt: Beleg fehlt" };
 const TABS = { "t-warte": "p-warte", "t-meine": "p-meine", "t-frei": "p-pruefen", "t-prot": "p-prot", "t-verw": "s-verwaltung" };
 function zeige(tabId, panelId) {
   const ziel = panelId || TABS[tabId];
@@ -302,7 +310,14 @@ async function api(methode, pfad, body) {
   if (!r.ok) throw { status: r.status, code: j && j.fehler, meldung: (j && j.meldung) || "Fehler " + r.status };
   return j;
 }
-const fehlerText = e => e.status === 429 ? "Zu viele Versuche. Bitte warten Sie eine Minute." : e.meldung || "Unbekannter Fehler.";
+const CODE_TEXT = {
+  abnahme_derzeit_nicht_moeglich: "Die Abnahme (S3) für Skill-Sätze ist derzeit nicht möglich. S2 und die übrigen Prüfwege sind davon nicht betroffen.",
+  unabhaengigkeit_fehlt: "Für S3 brauchen wir zwei Angaben von Ihnen: dass die abnehmende Person vom Betreiber unabhängig ist, und wie Sie die Herkunft der Antwort geprüft haben.",
+  unabhaengigkeit: "Für S3 brauchen wir zwei Angaben von Ihnen: dass die abnehmende Person vom Betreiber unabhängig ist, und wie Sie die Herkunft der Antwort geprüft haben.",
+  betriebsbestaetigung_fehlt: "Für S3 braucht es mindestens eine Antwort „Ja“ mit vollständigen Betriebsangaben zum aktuellen Hash. „Teilweise“ und „Nein“ begründen kein S3.",
+  bestaetigung_widerrufen: "Eine gewählte Antwort gehörte zu einem widerrufenen Bericht und ist nicht wiederverwendbar. Bitte eine neue Anfrage stellen."
+};
+const fehlerText = e => e.status === 429 ? "Zu viele Versuche. Bitte warten Sie eine Minute." : e.code === "betrieb_zeitraum" ? (e.meldung || "Der Einsatzzeitraum ist unzulässig.") : CODE_TEXT[e.code] || e.meldung || "Unbekannter Fehler.";
 const datum = z => z ? String(z).replace("T", " ").replace("Z", " UTC") : "–";
 const urlOk = u => { try { const x = new URL(u); return x.protocol === "https:" || x.protocol === "http:"; } catch { return false; } };
 
@@ -323,14 +338,14 @@ $("f-anmelden").addEventListener("submit", async ev => {
   ev.preventDefault();
   const k = $("schluessel").value.trim().toUpperCase().replace(/[\s-]/g, "");
   meldung("m-anmelden");
-  if (!/^[0-9A-Z]{20,64}$/.test(k)) { meldung("m-anmelden", "bad", "Das ist kein Prüfer-Schlüssel. Er besteht aus Großbuchstaben und Ziffern."); return; }
+  if (!/^[0-9A-Z]{20,64}$/.test(k)) { meldung("m-anmelden", "bad", "Das ist kein Schlüssel für Prüfer/-innen. Er besteht aus Großbuchstaben und Ziffern."); return; }
   schluessel = k;
   $("b-anmelden").disabled = true;
   try {
     const j = await api("GET", "/v1/pruefer/ich");
     meineId = j.pruefer.id; $("a-name").textContent = j.pruefer.name;
     $("a-kid").textContent = j.signierschluessel ? j.signierschluessel.kid + " (" + (j.signierschluessel.modus === "pilot" ? "Pilot-Testschlüssel, Berichte tragen „beispiel“" : j.signierschluessel.modus) + ")" : "keiner eingerichtet, Signieren nicht möglich";
-    $("schluessel").value = ""; $("f-anmelden").hidden = true; $("angemeldet").hidden = false; AKProfilMenue.setzen({ label: "Prüferbereich", name: j.pruefer.name, abmelden: abmelden }); $("hauptteil").hidden = false; $("reiter").hidden = false; $("inhalt").className = "wrap mittel";
+    $("schluessel").value = ""; $("f-anmelden").hidden = true; $("angemeldet").hidden = false; AKProfilMenue.setzen({ label: "Bereich für Prüfer/-innen", name: j.pruefer.name, abmelden: abmelden }); $("hauptteil").hidden = false; $("reiter").hidden = false; $("inhalt").className = "wrap mittel";
     meldung("m-anmelden", "ok", "Angemeldet.");
     $("t-frei").hidden = j.admin !== true; $("t-verw").hidden = j.admin !== true; $("t-prot").hidden = j.admin !== true;   // Protokoll nur für Administratoren (Server: 403 für andere)
     zeige("t-warte"); warteLaden();
@@ -340,7 +355,8 @@ $("f-anmelden").addEventListener("submit", async ev => {
 });
 
 // ---- 2. Eintrag laden ----
-function stufeText(n) { return n === 3 ? "S3 · Geprüft und bestätigt" : n === 2 ? "S2 · Geprüft" : "S1 · Selbstangabe"; }
+function stufeText(n) { return n === 3 ? "S3 · Abgenommen" : n === 2 ? "S2 · Geprüft" : "S1 · Eingereicht"; }
+const betriebText = a => "Betrieb (Angabe der Abnehmerin, von abgeklopft.de nicht geprüft): " + a.betrieb.umgebung + " · " + a.betrieb.von + " bis " + a.betrieb.bis + " · Umfang: " + a.betrieb.umfang + (a.betrieb_widerrufen ? " · gehörte zu einem widerrufenen Bericht, nicht wiederverwendbar" : "");
 function ansichtFuellen(j) {
   const e = j.eintrag, p = j.profil;
   $("e-titel").textContent = e.titel;
@@ -365,6 +381,7 @@ function ansichtFuellen(j) {
     k.appendChild(el("b", "An " + a.an + " (" + a.angefragt + "): " + (STATUS[a.status] || a.status)));
     if (a.status !== "angefragt") {
       k.appendChild(el("div", a.name + ", " + a.rolle + ", " + a.firma + " · als " + (a.von === "ki-agent" ? "KI-Agent" : "Person") + (a.verantwortlich ? ", verantwortlich: " + a.verantwortlich : "") + " · " + a.datum, { class: "meta" }));
+      if (a.betrieb) k.appendChild(el("div", betriebText(a), { class: "meta umbruch" }));
       if (a.kommentar) k.appendChild(el("div", "„" + a.kommentar + "“", { class: "mehrzeilig" }));
     }
     af.appendChild(k);
@@ -383,9 +400,17 @@ function ansichtFuellen(j) {
   const bl = $("bestaetigungen-liste"); bl.replaceChildren();
   const waehlbar = j.anfragen.filter(a => a.waehlbar);
   if (!waehlbar.length) bl.appendChild(el("p", "Es gibt keine Antwort „ja“ oder „teilweise“. Ohne sie ist nur S2 möglich.", { class: "meta" }));
+  const istSS = e.kategorie === "Skill-Satz";
+  $("best-hinweis").hidden = !istSS;
   for (const a of waehlbar) {
     const l = el("label", undefined, { class: "wahl" }), c = el("input", undefined, { type: "checkbox", value: a.ref, name: "best" });
-    l.appendChild(c); l.appendChild(el("span", a.name + " (" + a.firma + "): " + STATUS[a.status]));
+    const sp = el("span"); sp.appendChild(el("b", a.name + " (" + a.firma + "): " + STATUS[a.status]));
+    if (a.betrieb) sp.appendChild(el("div", betriebText(a), { class: "meta umbruch" }));
+    if (istSS) {
+      const z = a.status === "ja" && a.betrieb && a.betrieb_bestaetigt ? "Zählt für S3." : a.status === "ja" ? "Ohne vollständige Betriebsangaben: zählt nicht für S3." : "Zählt nicht für S3.";
+      sp.appendChild(el("div", z, { class: "meta" }));
+    }
+    l.appendChild(c); l.appendChild(sp);
     bl.appendChild(l);
   }
   $("stufe").value = "S2"; $("vermerk").value = "";
@@ -429,7 +454,7 @@ function ssAnsicht(j) {
   const dl = $("ss-kv"); dl.replaceChildren();
   if (!ist) return;
   const z = (t, v) => { dl.appendChild(el("dt", t)); dl.appendChild(el("dd", v)); };
-  if (!s) { z("Skill-Satz", "Noch nicht gemeldet: Der Einreicher muss zuerst das Manifest melden. Ohne Skill-Satz kann nichts geprüft werden."); $("ss-entwurf-teil").hidden = true; return; }
+  if (!s) { z("Skill-Satz", "Noch nicht gemeldet: Die einreichende Person muss zuerst das Manifest melden. Ohne Skill-Satz kann nichts geprüft werden."); $("ss-entwurf-teil").hidden = true; return; }
   $("ss-entwurf-teil").hidden = false;
   const m = s.manifest;
   z("Skill-Satz (Hash)", s.manifest_sha256); z("ni-URI", s.ni); z("Gemeldet", datum(s.gemeldet));
@@ -458,9 +483,9 @@ function ssKlartext(r) {
   const u = el("ul"); for (const [c, t] of KLASSEN_TEXT) u.appendChild(el("li", t + ": " + er.fehlerklassen[c])); k.appendChild(u);
   zeile("Kritische Fehler: ", er.kritische_fehler + (er.kritische_faelle.length ? " (Fälle: " + er.kritische_faelle.join(", ") + ")" : "") + " · offene Rubrikfälle: " + er.rubrik_offen);
   zeile("Schwelle des Prüfwerkzeugs: ", "Trefferquote mindestens " + pct(er.schwelle.trefferquote) + " %, " + er.schwelle.kritisch + " kritische Fehler, mindestens " + er.schwelle.min_faelle + " Fälle · Lauf „bestanden“: " + (er.bestanden ? "ja" : "nein"));
-  zeile("Schwelle erreicht: ", "S2 (mindestens 30 geheime Fälle, Quote 90 %, 0 kritische Fehler): " + (r.schwelle_erreicht.S2 ? "ja" : "nein") + " · S3 (zusätzlich mindestens 59 Fälle und Bestätigung des Abnehmers mit dem Hash): " + (r.schwelle_erreicht.S3 ? "Zahlen ja, Bestätigung noch zu wählen" : "nein"));
+  zeile("Schwelle erreicht: ", "S2 (mindestens 30 geheime Fälle, Quote 90 %, 0 kritische Fehler): " + (r.schwelle_erreicht.S2 ? "ja" : "nein") + " · S3 (zusätzlich mindestens 59 Fälle und die Betriebsbestätigung der abnehmenden Person zum Hash): " + (r.schwelle_erreicht.S3 ? "Zahlen ja, Bestätigung noch zu wählen" : "nein"));
   for (const t of (r.schwelle_erreicht.S2 ? [] : r.hinweise.S2)) k.appendChild(el("p", "Für S2 fehlt: " + t));
-  k.appendChild(el("p", "Der Bericht gilt nur für diesen Hash und nur für diese Referenzfälle, nicht für den Agenten im Betrieb. Die vier festen Standardausschlüsse stehen unter „Was wurde ausdrücklich NICHT geprüft?“ und lassen sich nicht entfernen."));
+  k.appendChild(el("p", "Der Bericht gilt für genau diesen Hash. Bei S2 bestätigt er die Referenzfälle, bei S3 zusätzlich die Betriebsbestätigung der abnehmenden Person, die Sie als Prüfer/-in auf Stimmigkeit und Herkunft prüfen, nicht auf ihre Richtigkeit im Betrieb. Die vier festen Standardausschlüsse stehen unter „Was wurde ausdrücklich NICHT geprüft?“ und lassen sich nicht entfernen."));
 }
 async function ssHochladen() {
   meldung("m-ss"); ssEntwurf = null; ssKlartext(null);
@@ -554,7 +579,7 @@ function zielGewechselt() {
 // ---- Prüfobjekt (Berichtsversion 3) ----
 let grenzen = { max_text: 500, max_liste: 20 };
 let vorlagen = {};          // Prüfweg -> Vorlage vom Server (auswahl.vorlagen)
-let poAngefasst = false;    // der Prüfer hat in den Listenfeldern selbst getippt: Vorlagen überschreiben dann nichts
+let poAngefasst = false;    // die prüfende Person hat in den Listenfeldern selbst getippt: Vorlagen überschreiben dann nichts
 const PO_CODES = ["pruefobjekt_fehlt", "pruefobjekt_unvollstaendig", "pruefobjekt_zu_gross", "unbekanntes_feld"];
 const PO_FEHLER = { pruefobjekt_fehlt: "Das Prüfobjekt fehlt.", pruefobjekt_unvollstaendig: "Das Prüfobjekt ist unvollständig.", pruefobjekt_zu_gross: "Das Prüfobjekt ist zu lang.", unbekanntes_feld: "Das Prüfobjekt enthält ein unbekanntes Feld." };
 const zeilen = s => String(s).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
@@ -593,7 +618,7 @@ function poAktualisieren() {
   $("b-vorschau").disabled = !!pr.length;
   $("po-offen").textContent = pr.length ? "Noch offen: " + pr.join("; ") + "." : "";
 }
-// Feste Zeilen (Standardausschlüsse), Option „nichts ausgeschlossen“ und Hinweis für den gewählten Prüfweg; Vorschläge eintragen, solange der Prüfer nichts getippt hat
+// Feste Zeilen (Standardausschlüsse), Option „nichts ausgeschlossen“ und Hinweis für den gewählten Prüfweg; Vorschläge eintragen, solange die prüfende Person nichts getippt hat
 function poWegGewechselt() {
   const v = vorlagen[$("weg").value] || {}, std = v.standardausschluesse || [];
   const ul = $("po-std-liste"); ul.replaceChildren();
@@ -651,20 +676,23 @@ function auswahl() {
   const s = $("stufe").value;
   const o = { stufe: s, pruefweg: $("weg").value, gueltig_tage: Number($("tage").value) };
   if (s === "S3") o.bestaetigungen = [...document.querySelectorAll('input[name="best"]:checked')].map(c => c.value);
+  if (abnahmeAktiv() && $("unab-ok").checked && $("unab-herkunft").value) o.unabhaengigkeit = { abnehmerin_unabhaengig: true, herkunft_geprueft: $("unab-herkunft").value };
   const v = $("vermerk").value.trim(); if (v) o.vermerk = v;
   if (teileDes().length && zielTeil()) o.teil = zielTeil();
   if (istRefWeg() && ssEntwurf) o.entwurf = ssEntwurf.id;
   return o;
 }
-function stufeGewechselt() { $("bestaetigungen").hidden = $("stufe").value !== "S3"; }
+const abnahmeAktiv = () => $("stufe").value === "S3" && $("weg").value === "referenzlauf_abnahme";
+function stufeGewechselt() { $("bestaetigungen").hidden = $("stufe").value !== "S3"; $("unab-box").hidden = !abnahmeAktiv(); }
 function vorschauZuruecksetzen() {
   vorschau = null; $("vorschau").hidden = true; $("bestaetigt").checked = false; $("ersetzen").checked = false; $("b-signieren").disabled = true; meldung("m-signieren"); meldung("m-auswahl"); meldung("m-po");
 }
 $("ziel").addEventListener("change", () => { zielGewechselt(); vorschauZuruecksetzen(); });
-for (const id of ["stufe", "weg", "tage", "vermerk"]) $(id).addEventListener("input", () => { if (id === "stufe") stufeGewechselt(); if (id === "weg") poWegGewechselt(); vorschauZuruecksetzen(); });
+for (const id of ["stufe", "weg", "tage", "vermerk"]) $(id).addEventListener("input", () => { if (id === "stufe") stufeGewechselt(); if (id === "weg") { poWegGewechselt(); stufeGewechselt(); } vorschauZuruecksetzen(); });
 for (const id of ["po-gegenstand", "po-version", "po-umfang", "po-nicht", "po-methode", "po-nichts"]) $(id).addEventListener("input", () => { if (id === "po-umfang" || id === "po-nicht") poAngefasst = true; if (id === "po-gegenstand") gegenstandAngefasst = true; poAktualisieren(); vorschauZuruecksetzen(); });
 $("b-vorlage").addEventListener("click", () => { poVorlage(); poAktualisieren(); vorschauZuruecksetzen(); });
 $("bestaetigungen-liste").addEventListener("change", vorschauZuruecksetzen);
+$("unab-box").addEventListener("input", vorschauZuruecksetzen);
 $("bestaetigt").addEventListener("change", () => { $("b-signieren").disabled = !($("bestaetigt").checked && vorschau); });
 
 $("b-vorschau").addEventListener("click", async () => {
@@ -751,7 +779,7 @@ const alter = n => n === 0 ? "heute eingegangen" : n === 1 ? "seit 1 Tag in der 
 function kopf(a) {
   const k = el("div", undefined, { class: "auftrag" });
   k.appendChild(el("h3", a.eintrag.titel));
-  k.appendChild(el("div", a.eintrag.kategorie + " · Einreicher: " + a.profil.name + " (abgeklopft.de/" + a.profil.adresse + ")", { class: "meta" }));
+  k.appendChild(el("div", a.eintrag.kategorie + " · Einreicher/-in: " + a.profil.name + " (abgeklopft.de/" + a.profil.adresse + ")", { class: "meta" }));
   return k;
 }
 
@@ -766,7 +794,7 @@ async function warteLaden() {
       const k = kopf(q);
       k.appendChild(el("div", alter(q.alter_tage) + " · läuft ab nach dem " + q.liegt_bis, { class: "meta" }));
       const lb = el("label", undefined, { class: "wahl" }), cb = el("input", undefined, { type: "checkbox" });
-      lb.appendChild(cb); lb.appendChild(el("span", "Ich habe keine Bindung zum Einreicher."));
+      lb.appendChild(cb); lb.appendChild(el("span", "Ich habe keine Bindung zur einreichenden Person."));
       k.appendChild(lb);
       const z = el("div", undefined, { class: "knoepfe" }); z.style.marginTop = "8px";
       const b = el("button", "Übernehmen", { class: "btn", type: "button" }); b.disabled = true;
@@ -826,7 +854,7 @@ async function auftragLaden(still) {
 }
 function auftragAnzeigen(a) {
   auftrag = a;
-  const k = $("k-kontext"); k.className = "kontext"; k.textContent = "Prüfauftrag · " + a.eintrag.titel + " · Einreicher: " + a.profil.name + " (abgeklopft.de/" + a.profil.adresse + ")";
+  const k = $("k-kontext"); k.className = "kontext"; k.textContent = "Prüfauftrag · " + a.eintrag.titel + " · Einreicher/-in: " + a.profil.name + " (abgeklopft.de/" + a.profil.adresse + ")";
   const kv = $("a-kv"); kv.replaceChildren();
   const zeile = (t, v) => { kv.appendChild(el("dt", t)); kv.appendChild(el("dd", v)); };
   zeile("Zustand", a.zustand_anzeige + (a.ueberfaellig ? " (Frist überschritten)" : ""));
@@ -839,7 +867,7 @@ function auftragAnzeigen(a) {
     const d = el("div", undefined, { class: "result mt-2" });
     d.appendChild(el("b", "Rückfrage (" + String(r.gefragt).slice(0, 10) + ")"));
     d.appendChild(el("div", r.frage, { class: "mehrzeilig" }));
-    d.appendChild(el("div", r.antwort ? "Antwort: " + r.antwort : r.beantwortet ? "Nicht beantwortet (der Auftrag wurde zurückgegeben)." : "Noch keine Antwort des Einreichers.", { class: "meta" }));
+    d.appendChild(el("div", r.antwort ? "Antwort: " + r.antwort : r.beantwortet ? "Nicht beantwortet (der Auftrag wurde zurückgegeben)." : "Noch keine Antwort der einreichenden Person.", { class: "meta" }));
     rf.appendChild(d);
   }
   $("b-starten").hidden = a.zustand !== "zugewiesen";
@@ -852,7 +880,7 @@ function auftragAnzeigen(a) {
     $("s-widerruf").hidden = !(a.zustand === "geprueft" && (a.pruefung.bericht || (a.pruefung.teile || []).some(x => x.bericht)));
   } else { geladen = null; $("ansicht").hidden = true; $("s-auswahl").hidden = true; $("s-widerruf").hidden = true; }
   if (a.zustand === "zugewiesen") meldung("m-eintrag", "warn", "Lesen Sie den Eintrag. Mit „Prüfung beginnen“ starten Sie die Prüfung, erst danach können Sie eine Vorschau erzeugen.");
-  else if (a.zustand === "rueckfrage") meldung("m-eintrag", "warn", "Der Einreicher ist am Zug. Bis zu seiner Antwort ist keine Vorschau und kein Signieren möglich.");
+  else if (a.zustand === "rueckfrage") meldung("m-eintrag", "warn", "Die einreichende Person ist am Zug. Bis zur Antwort ist keine Vorschau und kein Signieren möglich.");
   else if (!a.offen && a.zustand !== "geprueft") meldung("m-eintrag", "warn", "Dieser Auftrag ist abgeschlossen.");
   else meldung("m-eintrag");
 }
@@ -866,7 +894,7 @@ $("b-abgeben").addEventListener("click", () => auftragAktion("/abgeben", {}, nul
 $("b-frage").addEventListener("click", () => {
   const t = $("a-frage").value.trim();
   if (!t) { meldung("m-auftrag", "bad", "Bitte schreiben Sie eine Frage."); return; }
-  auftragAktion("/rueckfrage", { text: t }, "Die Rückfrage ist beim Einreicher. Er hat 14 Tage Zeit zu antworten.");
+  auftragAktion("/rueckfrage", { text: t }, "Die Rückfrage ist bei der einreichenden Person. Für die Antwort bleiben 14 Tage Zeit.");
   $("a-frage").value = "";
 });
 $("b-zurueck").addEventListener("click", () => { modus = null; zeige("t-meine"); meineLaden(); });
@@ -904,7 +932,7 @@ function bewKarte(b) {
   const z = el("div", undefined, { class: "knoepfe" }); z.style.marginTop = "8px";
   if (b.status === "offen") {
     const l = el("label", undefined, { class: "wahl" }), ok = el("input", undefined, { type: "checkbox" });
-    l.appendChild(ok); l.appendChild(el("span", "Ich nehme diese Person als Prüfer an."));
+    l.appendChild(ok); l.appendChild(el("span", "Ich nehme diese Person als Prüfer/-in an."));
     k.appendChild(l);
     const an = el("button", "Annehmen", { class: "btn", type: "button" }); an.disabled = true;
     ok.addEventListener("change", () => { an.disabled = !ok.checked; });
@@ -943,9 +971,21 @@ async function verwaltungLaden(still) {
       t.appendChild(el("div", "angelegt " + String(p.angelegt).slice(0, 10) + " · " + (p.aktiv ? "aktiv" : "gesperrt"), { class: "meta" }));
       k.appendChild(t);
       if (p.aktiv && p.id !== meineId) {
+        // Sperren braucht eine Begründung (steht im Betriebsprotokoll): erster Klick zeigt das Feld, zweiter sendet (wie beim Ablehnen mit Grund)
         const sp = el("button", "Sperren", { class: "btn ghost", type: "button" });
-        sp.addEventListener("click", async () => { try { await api("POST", "/v1/pruefer/admin/pruefer/" + p.id + "/sperren", {}); verwaltungLaden(true); } catch (e) { meldung("m-prl", "bad", fehlerText(e)); } });
-        k.appendChild(sp);
+        const gz = el("div", undefined, { class: "mt-3" }); gz.hidden = true; gz.style.cssText = "flex-basis:100%";
+        const gid = "sp-grund-" + p.id;
+        gz.appendChild(el("label", "Grund der Sperre (steht im Betriebsprotokoll; offene Aufträge gehen zurück in die Warteschlange)", { for: gid }));
+        const gf = el("input", undefined, { type: "text", id: gid, maxlength: "500", autocomplete: "off" }); gf.style.width = "100%";
+        gz.appendChild(gf);
+        sp.addEventListener("click", async () => {
+          if (gz.hidden) { gz.hidden = false; sp.textContent = "Sperre bestätigen"; gf.focus(); return; }
+          const grund = gf.value.trim();
+          if (grund.length < 5) { meldung("m-prl", "bad", "Bitte geben Sie einen Grund an (mindestens 5 Zeichen)."); gf.focus(); return; }
+          sp.disabled = true;
+          try { await api("POST", "/v1/pruefer/admin/pruefer/" + p.id + "/sperren", { begruendung: grund }); meldung("m-prl"); verwaltungLaden(true); } catch (e) { meldung("m-prl", "bad", fehlerText(e)); sp.disabled = false; }
+        });
+        k.appendChild(sp); k.appendChild(gz);
       }
       tb.appendChild(k);
     }

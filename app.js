@@ -1,5 +1,5 @@
 // Gemeinsame Funktionen: Hash, Speicher, Profil-Darstellung
-const REG_KEY = "gaa_register_v1";       // ausgestellte Attestationen (Prüferansicht)
+const REG_KEY = "gaa_register_v1";       // ausgestellte Prüfberichte (Prüferansicht)
 const LINK_KEY = "gaa_links_v1";         // persönliche Links je Empfänger
 const OEFF_KEY = "gaa_oeffnungen_v1";    // Öffnungen der Links
 const BEST_KEY = "gaa_bestaetigungen_v1"; // Bestätigungsanfragen an Auftraggeber
@@ -157,9 +157,10 @@ function datumDe(iso) {
 }
 const ANTWORT_TEXT = { ja: "Ja, stimmt so", teilweise: "Teilweise", nein: "Nein" };
 // Antwort eines Auftraggebers als Zeile: noch nicht geprüft, hebt die Stufe NICHT
+const betriebZeile = (bt, firma) => `<p class="meta ss-betrieb">Betrieb (Angabe der Abnehmerin${firma ? ", " + esc(firma) : ""}; von abgeklopft.de nicht geprüft): ${esc(bt.umgebung)} · ${esc(bt.von)} bis ${esc(bt.bis)} · Umfang: ${esc(bt.umfang)}</p>`;
 function bestaetigungHtml(b) {
   if (b.status === "angefragt") return `<p class="meta">Bestätigung angefragt am ${esc(b.angefragt)}${b.an ? " bei " + esc(b.an) : ""}.</p>`;
-  return `<p class="meta"><b>Bestätigung erhalten – noch nicht geprüft.</b> ${esc(ANTWORT_TEXT[b.antwort] || b.antwort)} · ${b.von === "ki-agent" ? '<span class="tag art-agent">KI-Agent</span> ' : ""}${esc(b.name)} (${esc(b.rolle)}, ${esc(b.firma)}${b.verantwortlich ? ", verantwortlich: " + esc(b.verantwortlich) : ""}) am ${esc(b.datum)}${b.kommentar ? ": „" + esc(b.kommentar) + "“" : ""}</p>`;
+  return `<p class="meta"><b>Bestätigung erhalten – noch nicht geprüft.</b> ${esc(ANTWORT_TEXT[b.antwort] || b.antwort)} · ${b.von === "ki-agent" ? '<span class="tag art-agent">KI-Agent</span> ' : ""}${esc(b.name)} (${esc(b.rolle)}, ${esc(b.firma)}${b.verantwortlich ? ", verantwortlich: " + esc(b.verantwortlich) : ""}) am ${esc(b.datum)}${b.kommentar ? ": „" + esc(b.kommentar) + "“" : ""}</p>${b.betrieb && typeof b.betrieb === "object" ? betriebZeile(b.betrieb) : ""}`;
 }
 // Prüfobjekt eines Eintrags: feste Kurzzeile unter dem Siegel (nie eingeklappt), Details darunter einklappbar.
 // Maßgeblich ist die signierte Fassung im Bericht; die Kopie unter "pruefung" dient nur als Rückfall. Alle Texte werden escaped.
@@ -250,7 +251,11 @@ function skillSatzHtml(e, st) {
   const stand = `Stand laut Betreiber${ss.gemeldet ? ": gemeldet am " + esc(datumDe(ss.gemeldet)) : ""}`;
   const ver = ss.agent_version ? `, Version ${esc(ss.agent_version)} (Freitext des Betreibers, maßgeblich ist der Hash)` : "";
   const bh = pb && ((pb.skill_satz && pb.skill_satz.manifest_sha256) || (pb.inhalt && pb.inhalt.skill_satz && pb.inhalt.skill_satz.manifest_sha256));
-  const gueltig = st >= 2 && pb && (pb.version === 4 || (pb.inhalt && pb.inhalt.version === 4));
+  const ver6 = pb && (pb.version === 6 || (pb.inhalt && pb.inhalt.version === 6));
+  const gueltig = st >= 2 && pb && (pb.version === 4 || (pb.inhalt && pb.inhalt.version === 4) || ver6);
+  // Die Profilseite bekommt vom Server nur die Kurzform des Berichts (ohne Bestätigungen); dann zählen die Antworten am Eintrag (gleiche Felder)
+  const ja6 = l => (Array.isArray(l) ? l : []).filter(x => x && x.antwort === "ja" && x.betrieb && typeof x.betrieb === "object");
+  const jaMitBetrieb = ver6 ? (ja6(pb.bestaetigungen || (pb.inhalt && pb.inhalt.bestaetigungen)).length ? ja6(pb.bestaetigungen || (pb.inhalt && pb.inhalt.bestaetigungen)) : ja6(e.bestaetigungen)) : [];
   if (!gueltig) return `<div class="po-zeile ss-zeile" data-hashstatus="gemeldet_ungeprueft">
       <p class="po-kurz"><b>Skill-Satz eingereicht, nicht geprüft.</b> Hash ${hash}${ver}. Hash-Status: gemeldet, ohne gültigen Bericht. ${stand}.</p>${skillFruehHtml(ss.frueher_geprueft)}</div>`;
   const passt = bh ? bh === ss.manifest_sha256 : ss.geprueft === true;
@@ -261,11 +266,19 @@ function skillSatzHtml(e, st) {
     ? `<p class="po-kurz"><b>Geprüft:</b> ${esc(rf.faelle_geheim)} geheime und ${esc(rf.faelle_oeffentlich)} öffentliche Referenzfälle, Trefferquote ${esc(ssProzent(er.trefferquote))} % (mit 95 % Sicherheit mindestens ${esc(ssProzent(er.untergrenze_95))} %), ${esc(er.kritische_fehler)} kritische Fehler, Skill-Satz ${hash}${ver}.</p>`
     : `<p class="po-kurz"><b>Geprüft:</b> gegen Referenzfälle, Skill-Satz ${hash}${ver}. Quote, Untergrenze und Fallzahl stehen im Prüfbericht (nachrechnen: <a href="/verify.html">verify.html</a>).</p>`;
   const ki = (pb.pruefer_art || (pb.inhalt && pb.inhalt.pruefer_art)) === "ki" ? ` <span class="tag">KI</span> geprüft von einer KI (nicht menschlich).` : "";
+  // Siegelzeile nach Konzept 3.1: S2 (Geprüft), S3 mit Betriebsbestätigung (Version 6), S3 ältere Form (Version 4)
+  const siegelZeile = st === 3 && ver6 && jaMitBetrieb.length
+    ? `<p class="po-kurz ss-betrieb-kurz"><b>Abgenommen:</b> Referenz geprüft; ${jaMitBetrieb.map(x => `Betrieb bestätigt von ${esc(x.firma)} (${esc(x.betrieb.von)} bis ${esc(x.betrieb.bis)})`).join("; ")}, Angabe der Abnehmerin.</p>`
+    : st === 3 && ver6 ? `<p class="po-kurz ss-betrieb-kurz"><b>Abgenommen:</b> Referenz geprüft; Betriebsbestätigung der Abnehmerin im Bericht (Angabe der Abnehmerin, von abgeklopft.de nicht geprüft). Nachrechnen: <a href="/verify.html">verify.html</a>.</p>`
+    : st === 3 ? `<p class="po-kurz ss-alt"><b>Abgenommen (ältere Form):</b> Der Prüfer hat die Referenzfälle ausgewertet; die Abnehmerin hat das Ergebnis bestätigt, ohne Angaben zu Betriebsumgebung und Zeitraum. Zum Einsatz im Betrieb sagt dieser Bericht nichts.</p>` : "";
+  const schluss = st === 3 && ver6 && jaMitBetrieb.length
+    ? `<p class="po-kurz"><b>Referenz:</b> Der Prüfer hat diesen Skill-Satz (Hash) an den Referenzfällen geprüft. <b>Betrieb:</b> ${jaMitBetrieb.map(x => `${esc(x.firma)} bestätigt, dass dieser Skill-Stand in ihrer Betriebsumgebung („${esc(x.betrieb.umgebung)}“) im Zeitraum ${esc(x.betrieb.von)} bis ${esc(x.betrieb.bis)} wie beschrieben funktioniert hat (Umfang: ${esc(x.betrieb.umfang)})`).join("; ")}. Das ist eine Angabe der Abnehmerin; abgeklopft.de hat sie nicht selbst geprüft. Beides gilt nur für genau diesen Skill-Satz (Hash).</p>`
+    : st === 3 ? "" : `<p class="po-kurz">Geprüft ist dieser Skill-Satz (Hash) an den Referenzfällen des Prüfers. Zum Einsatz im Betrieb sagt dieses Siegel nichts. Eine Betriebsbestätigung gehört erst zu „Abgenommen“.</p>`;
   return `<div class="po-zeile ss-zeile" data-hashstatus="${passt ? "passt" : "weicht_ab"}">
       <p class="po-kurz"><span class="ss-zusatz">Referenzlauf</span> · ${esc(SS_WEG_NAME[pb.pruefweg] || pb.pruefweg || "")}${ki}. Hash-Status: <b>${status}</b>. ${stand}.</p>
-      ${kenn}
+      ${siegelZeile}${kenn}
       <p class="po-kurz"><b>Nicht geprüft:</b></p>${nicht.length ? `<ul class="ss-nicht">${nicht.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="meta">–</p>`}
-      <p class="po-kurz">Das Siegel gilt nur für diesen Skill-Satz und diese Referenzfälle, nicht für den Agenten im Betrieb.</p>${skillFruehHtml(ss.frueher_geprueft)}</div>`;
+      ${schluss || (st === 3 ? `<p class="po-kurz">Der Bericht gilt nur für genau diesen Skill-Satz (Hash).</p>` : "")}${skillFruehHtml(ss.frueher_geprueft)}</div>`;
 }
 // Eintrag eines selbst angelegten Profils (immer Stufe 1)
 function serverEintragHtml(e, i) {

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://abgeklopft-api.falko-guderian.workers.dev http://localhost:8787; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://abgeklopft-api.falko-guderian.workers.dev; base-uri 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <title>Einreichen · abgeklopft.de</title>
-<link rel="stylesheet" href="style.css?v=aaa6c85d">
+<link rel="stylesheet" href="style.css?v=e95acf3a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
@@ -27,7 +27,7 @@
 
   <!-- A: noch kein Profil auf diesem Gerät -->
   <div id="ohne" hidden>
-    <p class="c-muted mw-44em">Legen Sie Ihr Profil an, tragen Sie Ihre Arbeitsergebnisse ein und schicken Sie jedem Abnehmer einen eigenen Link. Ohne Link sieht niemand Ihr Profil. Sie brauchen kein Konto und keine E-Mail-Adresse.</p>
+    <p class="c-muted mw-44em">Legen Sie Ihr Profil an, tragen Sie Ihre Arbeitsergebnisse ein und schicken Sie jeder abnehmenden Person einen eigenen Link. Ohne Link sieht niemand Ihr Profil. Sie brauchen kein Konto und keine E-Mail-Adresse.</p>
     <div class="two">
       <form id="anlegen" autocomplete="off" class="card">
         <h2 class="mt-0">Profil anlegen</h2>
@@ -92,7 +92,7 @@
       <div class="abschnitt-kopf"><h2 id="h-1">Einträge</h2><p class="untertitel">Was Sie über sich und Ihre Arbeit eintragen</p></div>
       <div class="abschnitt-kasten">
       <details class="erklaer"><summary>Mehr dazu</summary>
-        <p>Projekte, Produkte, Dienstleistungen, Abschlüsse und Erfahrungen mit Links als Beleg. Alle Einträge sind <span class="badge b1">Eingereicht</span> eigene Angaben. Geprüft oder bestätigt wird ein Eintrag erst durch einen Prüfer.</p></details>
+        <p>Projekte, Produkte, Dienstleistungen, Abschlüsse und Erfahrungen mit Links als Beleg. Alle Einträge sind <span class="badge b1">Eingereicht</span> eigene Angaben. Geprüft oder bestätigt wird ein Eintrag erst durch eine prüfende Person.</p></details>
       <div id="eliste"></div>
       <details id="eneu" class="mt-3">
         <summary id="eneutitel">Eintrag hinzufügen</summary>
@@ -136,7 +136,7 @@
           </div>
           <details class="tf-box" id="tfbox">
             <summary><b>Teile (optional)</b></summary>
-            <p class="meta">Ein größeres Projekt lässt sich in Teile gliedern (bis 12), die einzeln geprüft werden. <b>Gesamtstufe = niedrigste Stufe der Pflichtteile.</b> Optionale Teile senken die Gesamtstufe nicht; der Prüfer kann einen Teil ablehnen. Ein Teil ohne gültigen Prüfbericht zählt als „Eingereicht“ (S1).</p>
+            <p class="meta">Ein größeres Projekt lässt sich in Teile gliedern (bis 12), die einzeln geprüft werden. <b>Gesamtstufe = niedrigste Stufe der Pflichtteile.</b> Optionale Teile senken die Gesamtstufe nicht; die prüfende Person kann einen Teil ablehnen. Ein Teil ohne gültigen Prüfbericht zählt als „Eingereicht“ (S1).</p>
             <div id="tfwarn" class="tf-warn" hidden><b>Berichte entfallen.</b> Dieser Eintrag hat schon Prüfberichte. Ändern Sie den Eintrag oder seine Teile, entfallen die betroffenen Berichte und müssen neu ausgestellt werden: bei einer Änderung am Eintrag selbst alle, bei geänderten oder entfernten Teilen die Berichte dieser Teile und der Bericht des Ganzen.</div>
             <div id="tfliste"></div>
             <div class="row"><button class="btn ghost klein" type="button" id="tfneu">Teil hinzufügen</button> <span class="meta" id="tfzaehler"></span></div>
@@ -156,10 +156,10 @@
         <h3 id="pdtitel" class="mt-0">Prüfung beantragen</h3>
         <fieldset class="artwahl b-0 p-0 m-0">
           <legend class="meta p-0">Wie soll geprüft werden?</legend>
-          <label class="wahl"><input type="radio" name="part" value="manuell" id="part_manuell" checked> <span><b>Ein Prüfer prüft</b> (manuell). Ein zugelassener Prüfer sichtet Ihren Eintrag und den Beleg. Es prüft nie jemand mit Bindung zu Ihnen.</span></label>
+          <label class="wahl"><input type="radio" name="part" value="manuell" id="part_manuell" checked> <span><b>Eine prüfende Person prüft</b> (manuell). Eine zugelassene prüfende Person sichtet Ihren Eintrag und den Beleg. Es prüft nie jemand mit Bindung zu Ihnen.</span></label>
           <label class="wahl gesperrt"><input type="radio" name="part" value="ki" id="part_ki" disabled> <span><b>KI prüft</b> <span class="tag">KI-Prüfung: geplant, noch nicht verfügbar</span></span></label>
         </fieldset>
-        <div class="fristkasten">Fristen: Ihr Auftrag wartet bis zu <b>30 Tage</b> auf einen Prüfer. Ein Prüfer beginnt innerhalb von <b>3 Tagen</b> nach der Übernahme, die Prüfung dauert höchstens <b>7 Tage</b>. Auf eine Rückfrage haben Sie <b>14 Tage</b> Zeit. Nach dem Antrag steht bei jedem Schritt, bis wann er dauert.</div>
+        <div class="fristkasten">Fristen: Ihr Auftrag wartet bis zu <b>30 Tage</b> auf eine prüfende Person. Eine prüfende Person beginnt innerhalb von <b>3 Tagen</b> nach der Übernahme, die Prüfung dauert höchstens <b>7 Tage</b>. Auf eine Rückfrage haben Sie <b>14 Tage</b> Zeit. Nach dem Antrag steht bei jedem Schritt, bis wann er dauert.</div>
         <div class="row"><button class="btn" type="button" id="pdsenden">Prüfung beantragen</button><button class="btn ghost" type="button" id="pdabbr">Abbrechen</button></div>
       </div>
       <div id="auftraege"></div>
@@ -167,16 +167,16 @@
     </section>
 
     <section class="abschnitt schritt-ziel" id="schritt-3" aria-labelledby="h-3">
-      <div class="abschnitt-kopf"><h2 id="h-3">Persönliche Links</h2><p class="untertitel">Ein eigener Link je Abnehmer</p></div>
+      <div class="abschnitt-kopf"><h2 id="h-3">Persönliche Links</h2><p class="untertitel">Ein eigener Link je Abnehmer/-in</p></div>
       <div class="abschnitt-kasten">
       <details class="erklaer"><summary>Mehr dazu</summary>
-        <p>Ein eigener Link je Abnehmer. Sie wählen die Einträge und die Laufzeit. Sie sehen, wann der Link geöffnet wurde. Der Abnehmer erfährt das vor dem Öffnen. Dass ein Link nicht geöffnet wird, sagt nichts über das Ergebnis.</p></details>
+        <p>Ein eigener Link je Abnehmer/-in. Sie wählen die Einträge und die Laufzeit. Sie sehen, wann der Link geöffnet wurde. Die abnehmende Person erfährt das vor dem Öffnen. Dass ein Link nicht geöffnet wird, sagt nichts über das Ergebnis.</p></details>
       <p class="meta" id="madr"></p>
       <form id="lf" autocomplete="off" class="two">
         <div>
-          <label for="emp">Abnehmer (Firma, Person oder KI-Agent)</label>
+          <label for="emp">Abnehmer/-in (Firma, Person oder KI-Agent)</label>
           <input id="emp" required maxlength="160" placeholder="z. B. Musterfirma GmbH, Bereich KI" aria-describedby="emphilfe">
-          <p class="meta" id="emphilfe">Der Abnehmername steht lesbar im Link. Jeder, an den der Link weitergeleitet wird, sieht ihn.</p>
+          <p class="meta" id="emphilfe">Der Name der Abnehmer/-in steht lesbar im Link. Jeder, an den der Link weitergeleitet wird, sieht ihn.</p>
           <label for="eart">Der Link geht an</label>
           <select id="eart"><option value="mensch">eine Person (Seite im Browser)</option><option value="ki-agent">einen KI-Agenten (Seite und maschinenlesbar)</option></select>
           <label for="tage">Gültig für Tage</label>
@@ -184,7 +184,7 @@
           <div class="row"><button class="btn" type="submit">Link erstellen</button></div>
         </div>
         <div>
-          <label>Diese Einträge sieht der Abnehmer</label>
+          <label>Diese Einträge sieht die abnehmende Person</label>
           <div id="auswahl"></div>
         </div>
       </form>
@@ -197,7 +197,7 @@
     <section class="abschnitt schritt-ziel" id="schritt-4" aria-labelledby="h-4">
       <div class="abschnitt-kopf"><h2 id="h-4">Bestätigung anfragen</h2><p class="untertitel">Antworten von Auftraggebern</p></div>
       <div class="abschnitt-kasten">
-      <p class="sub">Wer ein Ergebnis abgenommen hat, antwortet über einen Link mit Name, Rolle, Firma und einem Satz. Die Antwort steht dann am Eintrag als „Bestätigung erhalten – noch nicht geprüft“. Zu „Abgenommen“ wird sie erst, wenn ein Prüfer sie geprüft hat. Der Prüfer stellt sicher, dass die Antwort wirklich von dieser Person stammt und sie das Ergebnis tatsächlich abgenommen hat. Sonst könnte sich jeder selbst bestätigen.</p>
+      <p class="sub">Wer ein Ergebnis abgenommen hat, antwortet über einen Link mit Name, Rolle, Firma und einem Satz. Die Antwort steht dann am Eintrag als „Bestätigung erhalten – noch nicht geprüft“. Zu „Abgenommen“ wird sie erst, wenn eine prüfende Person sie geprüft hat. Die prüfende Person prüft Herkunft und Stimmigkeit der Antwort, nicht ihre Richtigkeit im Betrieb. Sonst könnte sich jeder selbst bestätigen. Bei Skill-Sätzen fragt die Bestätigung nach Betriebsumgebung, Einsatzzeitraum und Umfang; das sind Angaben der abnehmenden Person, die abgeklopft.de nicht selbst prüft.</p>
       <form id="bf" autocomplete="off" class="two">
         <div>
           <label for="bein">Eintrag</label><select id="bein"></select>
@@ -229,7 +229,7 @@
   </section>
 </main>
 <footer><div class="wrap"><p class="fuss-text">Pilotphase: Einladungscode von kontakt@abgeklopft.de · Ihre Angaben werden verschlüsselt übertragen und in der EU gespeichert.</p><ul class="fuss"><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div></footer>
-<script src="data.js?v=624333d1"></script><script src="app.js?v=e892d704"></script><script src="nav-profil.js?v=81f91258"></script>
+<script src="data.js?v=b32995e9"></script><script src="app.js?v=1c6f8b1d"></script><script src="nav-profil.js?v=81f91258"></script>
 <script>
 const $ = id => document.getElementById(id);
 const basis = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "");
@@ -261,7 +261,7 @@ $("part").addEventListener("change", () => {
   $("agentfelder").hidden = !ag;
   for (const id of ["bname", "bsitz", "bverantw", "bversion"]) $(id).required = ag;
   $("pnamel").textContent = ag ? "Name des Agenten" : "Ihr Name";
-  $("pname").placeholder = ag ? "z. B. Belegassistent" : "z. B. Alex Beispiel";
+  $("pname").placeholder = ag ? "z. B. Belegleser" : "z. B. Alex Beispiel";
 });
 $("anlegen").addEventListener("submit", e => {
   e.preventDefault(); still();
@@ -396,7 +396,7 @@ function zeichnen() {
   $("eliste").innerHTML = E.length ? E.map(e => `<div class="eintrag-zeile">
       <div class="flex-1 minw-200"><span class="badge b1">${STUFEN[1].siegel}</span> <b>${esc(e.titel)}</b> <span class="meta">${esc(e.kategorie)}${e.zeitraum ? " · " + (e.kategorie === "Prozess" ? "Beobachtungszeitraum " : "") + esc(e.zeitraum) : ""}</span>${e.teile && e.gesamt ? `<br><span class="meta">${e.teile.length} Teile (${e.teile.filter(t => t.pflicht !== false).length} Pflicht) · Gesamtstufe S${esc(e.gesamt.stufe)}${e.gesamt.abgeleitet ? " (abgeleitet)" : ""}</span>` : ""}
         ${ssBlock(e)}
-        ${e.bestaetigungen.filter(b => b.status === "erhalten").map(b => `<br><span class="meta">Bestätigung erhalten – noch nicht geprüft: ${esc(ANTWORT_TEXT[b.antwort])} von ${esc(b.name)}</span>`).join("")}</div>
+        ${e.bestaetigungen.filter(b => b.status === "erhalten").map(b => `<br><span class="meta">Bestätigung erhalten – noch nicht geprüft: ${esc(ANTWORT_TEXT[b.antwort])} von ${esc(b.name)}</span>${b.betrieb ? `<br><span class="meta">Betrieb (Angabe der Abnehmerin): ${esc(b.betrieb.umgebung)} · ${esc(b.betrieb.von)} bis ${esc(b.betrieb.bis)} · Umfang: ${esc(b.betrieb.umfang)}</span>` : ""}`).join("")}</div>
       <div class="knoepfe">${pruefKnopf(e)}<button class="btn ghost klein" type="button" data-bearb="${esc(e.id)}">bearbeiten</button><button class="btn ghost klein" type="button" data-eweg="${esc(e.id)}">löschen</button></div>
     </div>`).join("") : `<p class="meta">Noch keine Einträge. Fügen Sie Ihren ersten Eintrag hinzu.</p>`;
   if (!E.length) $("eneu").open = true;
@@ -432,23 +432,23 @@ function zeichnen() {
 }
 
 // ---------- Prüfaufträge: nur Zustand, Fristen und Verlauf, nie eine Wertung der Person ----------
-const AM_ZUG = { einreicher: "Sie", pruefer: "ein Prüfer", system: "das System" };
+const AM_ZUG = { einreicher: "Sie", pruefer: "eine prüfende Person", system: "das System" };
 const ABLAUF_TEXT = {
   auftrag_laeuft_ab: "Der Auftrag läuft ab und wird beendet.",
-  zurueck_in_warteschlange: "Der Auftrag geht zurück in die Warteschlange, ein anderer Prüfer kann ihn übernehmen.",
-  erinnerung_an_pruefer: "Prüfer und Verwaltung werden erinnert, der Auftrag bleibt bestehen.",
+  zurueck_in_warteschlange: "Der Auftrag geht zurück in die Warteschlange, eine andere prüfende Person kann ihn übernehmen.",
+  erinnerung_an_pruefer: "Prüfer/-in und Verwaltung werden erinnert, der Auftrag bleibt bestehen.",
   abgelehnt_keine_antwort: "Der Auftrag wird beendet, weil keine Antwort kam (Zustand „Abgelehnt“)."
 };
-const FRIST_NAME = { liegt_bis: "Wartezeit bis zur Zuweisung", start_bis: "Prüfer beginnt", pruefung_bis: "Prüfung", antwort_bis: "Ihre Antwort" };
+const FRIST_NAME = { liegt_bis: "Wartezeit bis zur Zuweisung", start_bis: "Prüfer/-in beginnt", pruefung_bis: "Prüfung", antwort_bis: "Ihre Antwort" };
 const GRUND_TEXT = { zurueckgezogen: "Von Ihnen zurückgezogen.", frist: "Die Wartezeit ist abgelaufen.", frist_abgelaufen: "Der Auftrag wurde innerhalb von 30 Tagen nicht übernommen und ist abgelaufen.", keine_antwort: "Es kam keine Antwort auf die Rückfrage.", nicht_nachweisbar: "Nicht nachweisbar.", beleg_fehlt: "Beleg fehlt." };
-// Ereignisse, die dem Einreicher im Verlauf erklärt werden (ohne Prüfername): Rückgaben, Fristen des Systems
+// Ereignisse, die der einreichenden Person im Verlauf erklärt werden (ohne Prüfername): Rückgaben, Fristen des Systems
 const HINWEIS_TEXT = {
-  uebernommen: "Ein Prüfer hat den Auftrag übernommen.", zugewiesen: "Die Verwaltung hat den Auftrag einem Prüfer zugewiesen.", gestartet: "Die Prüfung hat begonnen.",
+  uebernommen: "Eine prüfende Person hat den Auftrag übernommen.", zugewiesen: "Die Verwaltung hat den Auftrag einer prüfenden Person zugewiesen.", gestartet: "Die Prüfung hat begonnen.",
   abgegeben: "Der Auftrag liegt wieder in der Warteschlange.", abgegeben_in_rueckfrage: "Der Auftrag liegt wieder in der Warteschlange. Die offene Rückfrage hat sich erledigt, Sie müssen sie nicht mehr beantworten.",
   freigegeben: "Die Verwaltung hat den Auftrag zurück in die Warteschlange gegeben.", freigegeben_in_rueckfrage: "Die Verwaltung hat den Auftrag zurück in die Warteschlange gegeben. Die offene Rückfrage hat sich erledigt.",
-  freigegeben_ausschluss: "Der Auftrag liegt wieder in der Warteschlange (anderer Prüfer).", freigegeben_ausschluss_in_rueckfrage: "Der Auftrag liegt wieder in der Warteschlange (anderer Prüfer). Die offene Rückfrage hat sich erledigt.",
+  freigegeben_ausschluss: "Der Auftrag liegt wieder in der Warteschlange (andere prüfende Person).", freigegeben_ausschluss_in_rueckfrage: "Der Auftrag liegt wieder in der Warteschlange (andere prüfende Person). Die offene Rückfrage hat sich erledigt.",
   zurueck_in_warteschlange: "Die Prüfung wurde nicht rechtzeitig begonnen: Der Auftrag liegt wieder in der Warteschlange.",
-  erinnerung_an_pruefer: "Die Prüffrist ist überschritten. Prüfer und Verwaltung wurden erinnert.",
+  erinnerung_an_pruefer: "Die Prüffrist ist überschritten. Prüfer/-in und Verwaltung wurden erinnert.",
   keine_antwort: "Auf die Rückfrage kam keine Antwort. Der Auftrag wurde beendet.", frist_abgelaufen: "Der Auftrag wurde nicht rechtzeitig übernommen und ist abgelaufen."
 };
 const fristDatum = d => d ? new Date(d + "T00:00:00Z").toLocaleDateString("de-DE", { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" }) : "";
@@ -490,7 +490,7 @@ function fristZeile(a) {
   return `<span class="meta c-ink">${wer}${bis}${folge}</span>`;
 }
 function auftragHtml(a) {
-  const arttext = a.art === "manuell" ? "Ein Prüfer prüft" : a.art === "ki" ? "KI prüft" : "Prüfart noch nicht gewählt";
+  const arttext = a.art === "manuell" ? "Eine prüfende Person prüft" : a.art === "ki" ? "KI prüft" : "Prüfart noch nicht gewählt";
   const aktiv = a.offen;
   const rueck = a.zustand === "rueckfrage" && a.rueckfrage ? `<div class="rueckfragekasten"><b>Rückfrage${a.rueckfrage.code === "eintrag_geaendert" ? " (Eintrag geändert)" : ""}</b>
       <p class="m-2-0">${esc(a.rueckfrage.frage)}</p>
@@ -498,7 +498,7 @@ function auftragHtml(a) {
       <textarea id="ant-${esc(a.id)}" maxlength="500" required></textarea>
       <div class="row"><button class="btn" type="submit">Antworten</button></div></form></div>` : "";
   const art = aktiv && (a.zustand === "eingereicht" || a.zustand === "art_gewaehlt") && a.art === null
-    ? `<div class="row mt-2"><button class="btn klein" type="button" data-artwahl="${esc(a.id)}">Prüfart wählen: Ein Prüfer prüft</button></div>` : "";
+    ? `<div class="row mt-2"><button class="btn klein" type="button" data-artwahl="${esc(a.id)}">Prüfart wählen: Eine prüfende Person prüft</button></div>` : "";
   return `<div class="auftrag" id="auftrag-${esc(a.id)}">
     <div class="auftrag-kopf"><div><h3>${esc(a.eintrag.titel)}</h3><span class="meta">${esc(arttext)} · beantragt ${esc(datumDe(a.erstellt))}</span></div>
       <span class="zustand ${aktiv ? "jetzt" : "zu"}">${esc(a.zustand_anzeige)}</span></div>
@@ -541,7 +541,7 @@ $("eliste").addEventListener("click", e => { const b = e.target.closest("[data-p
 $("auftraege").addEventListener("click", e => {
   const w = e.target.closest("[data-artwahl]"), z = e.target.closest("[data-zurueck]");
   if (w) mitSperre(w, async () => {
-    try { await api("POST", `/v1/profile/${konto.id}/auftraege/${w.dataset.artwahl}/art`, { art: "manuell" }, konto.schluessel); await laden(); erfolg("Prüfart gewählt: Ein Prüfer prüft."); }
+    try { await api("POST", `/v1/profile/${konto.id}/auftraege/${w.dataset.artwahl}/art`, { art: "manuell" }, konto.schluessel); await laden(); erfolg("Prüfart gewählt: Eine prüfende Person prüft."); }
     catch (err) { fehler(err); }
   });
   if (z) zweimal(z, "wirklich zurückziehen?", () => api("POST", `/v1/profile/${konto.id}/auftraege/${z.dataset.zurueck}/zurueckziehen`, {}, konto.schluessel)
@@ -595,7 +595,7 @@ function tZeichnen() {
         <label for="to${i}">Ort (optional)</label><input id="to${i}" data-f="ort" maxlength="80" value="${esc(t.ort)}" placeholder="z. B. Leitwarte"></div>
     </div>
     <label class="wahl"><input type="checkbox" data-f="pflicht"${t.pflicht ? " checked" : ""}> <span>Pflichtteil</span></label>
-    ${t.pflicht ? "" : `<p class="meta">Optional: dieser Teil senkt die Gesamtstufe nicht. Der Prüfer kann ihn ablehnen.</p>`}
+    ${t.pflicht ? "" : `<p class="meta">Optional: dieser Teil senkt die Gesamtstufe nicht. Die prüfende Person kann ihn ablehnen.</p>`}
     ${tModell.length > 1 ? `<fieldset class="tf-ab"><legend>Abhängig von (Mehrfachauswahl)</legend>${tModell.filter(a => a !== t).map(a => `<div class="tf-abzeile">
         <label class="wahl"><input type="checkbox" data-ab="${esc(a.id)}" id="ta${i}_${tModell.indexOf(a)}"${a.id in t.ab ? " checked" : ""}> <span data-abl="${esc(a.id)}">${esc(a.titel || a.id)}</span></label>
         ${a.id in t.ab ? `<select data-bez="${esc(a.id)}" aria-label="Beziehung zu ${esc(a.titel || a.id)}">${TEIL_BEZ.map(([v, n]) => `<option value="${v}"${v === t.ab[a.id] ? " selected" : ""}>${n}</option>`).join("")}</select>` : ""}</div>`).join("")}</fieldset>` : ""}
@@ -794,7 +794,7 @@ $("lf").addEventListener("submit", e => {
     try {
       const r = await api("POST", `/v1/profile/${konto.id}/links`, { empfaenger: $("emp").value.trim(), empfaenger_art: $("eart").value, auswahl, tage: Number($("tage").value || 30) }, konto.schluessel);
       $("emp").value = ""; await laden();
-      erfolg("Link erstellt: " + (r.adresse_link ? LESBAR_BASIS.replace(/^https?:\/\//, "") + "/" + r.adresse + "/" + r.kurz + ". " : "") + "Kopieren Sie ihn unten und schicken Sie ihn selbst an den Abnehmer.");
+      erfolg("Link erstellt: " + (r.adresse_link ? LESBAR_BASIS.replace(/^https?:\/\//, "") + "/" + r.adresse + "/" + r.kurz + ". " : "") + "Kopieren Sie ihn unten und schicken Sie ihn selbst an die abnehmende Person.");
       $("links").scrollIntoView({ block: "nearest" });
     } catch (err) { fehler(err); }
   });
@@ -871,7 +871,7 @@ function kennzahlen() {
   else window.addEventListener("scroll", () => { clearTimeout(festTimer); festTimer = setTimeout(festLoesen, 250); }, { passive: true });
   for (const ev of ["wheel", "touchmove", "keydown"]) window.addEventListener(ev, () => { fest = 0; }, { passive: true });
   function neuBerechnen() {
-    if ($("mit").hidden) return;
+    const mit = $("mit"); if (!mit || mit.hidden) return;   // Beobachter kann feuern, nachdem das Dokument ersetzt wurde (document.write/set_content): dann ist #mit weg
     const grenze = kopfH() + nav.offsetHeight + 40;
     const unten = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     let n = 1;

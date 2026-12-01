@@ -544,7 +544,7 @@ nav.schritte a[aria-current] .sz b{color:var(--brand)}
   .pb .po-std{background:var(--sunk);padding:var(--sp-2) var(--sp-3);margin:var(--sp-2) 0 var(--sp-2);font-size:var(--fs-s)}
   .pb .po-std ul{margin:var(--sp-1) 0 0;padding-left:1.2em}
   .pb .po-klartext{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:var(--sp-3) var(--sp-4);margin:var(--sp-3) 0}
-  .pb .po-klartext p{margin:var(--sp-1) 0;color:var(--ink)} .pb .po-klartext ul{margin:2px 0 var(--sp-2);padding-left:1.2em}
+  .pb .po-klartext p{margin:var(--sp-1) 0;color:var(--ink);overflow-wrap:anywhere} .pb .po-klartext ul{margin:2px 0 var(--sp-2);padding-left:1.2em} .pb .po-klartext li{overflow-wrap:anywhere}
   .pb #po-offen{margin:var(--sp-3) 0 0}
   .pb .auftrag{margin:var(--sp-3) 0}
   .pb .auftrag h3{margin:0 0 2px;font-size:var(--fs-m);overflow-wrap:anywhere}
@@ -637,3 +637,4 @@ nav.schritte#schritte a{min-width:0;white-space:normal;text-align:left;align-ite
 }
 /* Link-Zeilen haben bis zu vier Knöpfe: am Handy zwei Spalten statt 2fr 1fr 1fr (Gesamttest 2026-11-23) */
 @media (max-width:480px){#links .eintrag-zeile .knoepfe{grid-template-columns:1fr 1fr}}
+.nb{white-space:nowrap}
